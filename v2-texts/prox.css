@@ -1,0 +1,14 @@
+/* подзаголовок ближе к заголовку, чем к содержимому блока */
+#plans .plans-tabs,
+#interactive-plan .iplan-wrap,
+#unit-group .unitgrp-grid,
+.ss-facts{margin-top:40px}
+
+@media (max-width:860px){
+  .ss-head .lead{margin-top:16px}
+  #plans .plans-tabs,
+  #interactive-plan .iplan-wrap,
+  #unit-group .unitgrp-grid,
+  .ss-facts{margin-top:24px}
+  .final-stats{margin-top:40px}
+}

@@ -38,6 +38,9 @@ rx(r'<script>\nwindow\.bsoPixel=.*?</script>\n', '<script>window.bsoPixel=functi
 rx(r'<script type="application/ld\+json">.*?</script>\n', '')
 h = h.replace('href="/ru/#', 'href="v2-texts/#').replace('href="/ru/"', 'href="v2-texts/"')
 h = h.replace('href="/assets/', 'href="assets/')
+h, n = re.subn(r'(<link rel="stylesheet" href="css/v2\.css[^"]*">\n)', lambda m: m.group(1) + '<link rel="stylesheet" href="v2-texts/prox.css?v=1">\n', h)
+if n != 1:
+    sys.exit('v2.css не найден')
 
 # ---------- тексты (у изменённых снят data-i18n, иначе словарь вернёт старое)
 # виллы
@@ -58,17 +61,17 @@ rep('<p data-i18n="nuanu.stat4.p">до Аэропорта (Ngurah Rai)</p>', '<p
 rep('<p data-i18n="sig.p1">15-метровый арт-объект от известного архитектурного бюро, визуальная доминанта проекта</p>', '<p>15-метровый арт-объект у входа в комплекс</p>')
 
 # частная территория: карточки остаются, в каждой одна мысль
-rx(r'<h3 data-i18n="priv.card1.title">.*?</h3>\s*<p data-i18n="priv.card1.p">.*?</p>', '<h3>Единая архитектура</h3>\n        <p>Весь комплекс в одном стиле</p>')
-rx(r'<h3 data-i18n="priv.card2.title">.*?</h3>\s*<p data-i18n="priv.card2.p">.*?</p>', '<h3>Комфорт продуман заранее</h3>\n        <p>Простор и своя территория у каждой виллы</p>')
-rx(r'<h3 data-i18n="priv.card3.title">.*?</h3>\s*<p data-i18n="priv.card3.p">.*?</p>', '<h3>Разные форматы</h3>\n        <p>От студии до семейной резиденции</p>')
+rx(r'<h3 data-i18n="priv.card1.title">.*?</h3>\s*<p data-i18n="priv.card1.p">.*?</p>', nb('<h3>Единая архитектура</h3>\n        <p>Комплекс задуман целиком, а не собран из разных домов</p>'))
+rx(r'<h3 data-i18n="priv.card2.title">.*?</h3>\s*<p data-i18n="priv.card2.p">.*?</p>', nb('<h3>Без тесноты</h3>\n        <p>Расстояния между виллами продуманы ещё на плане</p>'))
+rx(r'<h3 data-i18n="priv.card3.title">.*?</h3>\s*<p data-i18n="priv.card3.p">.*?</p>', nb('<h3>Разные форматы</h3>\n        <p>От студии до семейной резиденции</p>'))
 
 # планировки
 rep('<p class="lead lead-wide reveal" data-i18n="plans.lead">В каждом формате ДНК проекта: архитектура, воздух, приватность. Для жизни, отдыха, workation и инвестиций</p>',
     '<p class="lead lead-wide reveal">Семь форматов от студии 31 м² до виллы 160 м²</p>')
 
 # как купить
-rep('<li data-i18n="stepsSticky.fact1">Возврат всех платежей, если лицензия PBG не получена</li>', '<li>Возврат платежей, если нет лицензии PBG</li>')
-rep('<li data-i18n="stepsSticky.fact2">Гарантия 25 лет на конструктив, 5 лет на инженерные сети, 1 год на отделку</li>', '<li>Гарантии 25, 5 и 1 год</li>')
+rep('<li data-i18n="stepsSticky.fact1">Возврат всех платежей, если лицензия PBG не получена</li>', '<li>Вернём все платежи, если не получим лицензию PBG</li>')
+rep('<li data-i18n="stepsSticky.fact2">Гарантия 25 лет на конструктив, 5 лет на инженерные сети, 1 год на отделку</li>', '<li>Гарантия: 25 лет на конструктив, 5 на сети, 1 год на отделку</li>')
 rep('<li data-i18n="stepsSticky.fact3">Стройка стартует в феврале 2026 и длится 24 месяца по договору</li>', '<li>Старт в феврале 2026, срок 24 месяца</li>')
 
 # почему бали
@@ -84,7 +87,7 @@ rep('<p data-i18n="fin.p">Цена входа, график платежей, п
 
 # группа UNIT.
 rep('<p class="lead reveal" data-i18n="unitgrp.lead">Стройку, производство, мебель и управление Black Sands Oasis ведёт вся группа <b class="u5">UNIT.</b> под одной крышей</p>',
-    '<p class="lead reveal">Стройка, производство, мебель и управление в одной группе</p>')
+    '<p class="lead reveal">От стройки до управления арендой всё делает одна группа <b class="u5">UNIT.</b></p>')
 rep('<p data-i18n="unitgrp.build">Строительная компания с лицензией на строительство и получение соответствующей документации (PBG/SLF)</p>', '<p>Стройка и разрешения PBG/SLF</p>')
 rep('<p data-i18n="unitgrp.frames">Высокотехнологичное автоматизированное производство домовых конструкций</p>', '<p>Своё производство конструкций</p>')
 rep('<p data-i18n="unitgrp.furniture">Производство корпусной и мягкой мебели, прочных дверей и панорамных окон для домов <b class="u5">UNIT.</b></p>', '<p>Мебель, двери и окна</p>')
