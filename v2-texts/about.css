@@ -1,0 +1,81 @@
+/* нижней полосы с кнопкой больше нет, плашка куки встаёт к низу экрана */
+@media (max-width:860px){
+  .cookie-note{bottom:16px}
+}
+
+/* ===== блок «О Black Sands Oasis»: шапка с форматами, коллаж, карточка деталей ===== */
+.about-head h2{margin:0}
+.about-units{display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:24px}
+.about-units-t{font-size:18px; line-height:1.4; color:rgba(255,255,255,.72)}
+.about-chips{display:flex; flex-wrap:wrap; gap:8px}
+.about-chip{display:inline-flex; align-items:center; height:40px; padding:0 16px;
+  border:1px solid var(--line-strong); border-radius:var(--r-lg);
+  font-size:14px; font-weight:500; color:var(--white);
+  transition:color .3s, border-color .3s, background-color .3s;
+  -webkit-tap-highlight-color:transparent}
+@media (hover:hover){
+  .about-chip:hover{border-color:var(--clay); color:var(--clay)}
+}
+.about-chip:active{border-color:var(--clay); color:var(--clay)}
+.about-chip:focus-visible{outline:2px solid var(--clay); outline-offset:2px}
+
+/* ПК: три колонки. Слева 2×2 (фото, текст / фото, фото), справа карточка деталей на обе строки */
+.about-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:minmax(360px,auto) minmax(360px,auto); gap:32px; margin-top:40px}
+.about-cards{display:contents}
+.about-card--a{grid-area:1 / 1}
+.about-intro{grid-area:1 / 2}
+.about-card--c{grid-area:2 / 1}
+.about-card--d{grid-area:2 / 2}
+.about-amen{grid-area:1 / 3 / span 2}
+
+.about-intro,
+.about-amen{background:var(--surface); border-radius:var(--r-lg); box-shadow:var(--shadow-card); padding:32px}
+.about-intro{display:flex; flex-direction:column; gap:16px}
+/* плитки растягиваются на всю высоту карточки, без пустоты снизу */
+.about-amen{display:flex; flex-direction:column}
+.about-amen .about-tiles{flex:1; grid-auto-rows:1fr}
+.about-tiles li{display:flex; flex-direction:column}
+.about-tiles img{flex:1; min-height:96px}
+.about-intro p{margin:0; font-size:16px; line-height:1.5; color:rgba(255,255,255,.72)}
+
+/* у высокого фото тоже текст снизу, как у соседних карточек */
+.about-card .vcard-text{top:auto; bottom:0}
+
+.about-amen h3{margin:0; font-family:'Prata',Georgia,serif; font-weight:400; font-size:32px; line-height:1.15; color:var(--white)}
+.about-tiles{list-style:none; margin:24px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.about-tiles li{background:var(--surface-2); border-radius:12px; padding:8px}
+.about-tiles img{display:block; width:100%; height:auto; object-fit:cover; border-radius:4px}
+.about-tiles span{display:block; padding:8px 0 0; font-size:16px; line-height:1.4; color:rgba(255,255,255,.86)}
+
+/* до 1365 колонка в три ряда узкая, плитки в ней вытягиваются вверх:
+   2 колонки, карточка деталей во всю ширину снизу, плитки в три ряда */
+@media (max-width:1365px){
+  .about-grid{grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(320px,auto) minmax(320px,auto) auto}
+  .about-amen{grid-area:3 / 1 / auto / span 2}
+  .about-tiles{grid-template-columns:repeat(3,1fr)}
+  .about-amen .about-tiles{flex:none; grid-auto-rows:auto}
+  .about-tiles img{flex:none; aspect-ratio:16/10; min-height:0}
+}
+
+/* телефон: заголовок, текст, форматы, лента фото, детали; как у Спейса */
+@media (max-width:860px){
+  .about .container{display:flex; flex-direction:column}
+  .about-head,
+  .about-grid{display:contents}
+  .about-head h2{order:1}
+  .about-intro{order:2; background:none; box-shadow:none; padding:0; margin-top:16px}
+  .about-units{order:3; display:block; margin-top:24px; padding:24px; background:var(--surface);
+    border-radius:var(--r-lg); box-shadow:var(--shadow-card)}
+  .about-chips{margin-top:16px}
+  .about-cards{order:4; display:flex; gap:16px; margin:24px -16px 0; padding:0 16px;
+    overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 16px;
+    overscroll-behavior-x:contain; scrollbar-width:none}
+  .about-cards::-webkit-scrollbar{display:none}
+  /* старое правило ленты вилл задаёт .vcard высоту 440, здесь своя пропорция */
+  .about-cards .about-card{flex:0 0 min(84%,400px); height:auto; aspect-ratio:11/10; scroll-snap-align:start}
+  .about-amen{order:5; margin-top:24px; padding:24px}
+  .about-amen h3{font-size:24px}
+  .about-tiles{grid-template-columns:1fr 1fr; gap:16px; margin-top:16px}
+  .about-tiles span{font-size:14px}
+}
