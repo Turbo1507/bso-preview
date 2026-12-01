@@ -103,13 +103,15 @@ rx(r'<script src="js/bso3d-embed\.js[^"]*"></script>',
    '<script src="v2-texts/bso3d-embed.js?v=1"></script>')
 
 # ---------- правки Владимира 23.11
-# второй блок: «Минимализм…» и «Виллы в комплексе будущего» сливаются в один блок «О проекте» как у Спейса
+# новый второй блок «О Black Sands Oasis» как у Спейса, сразу после хиро; «Минимализм…» и «Виллы» остаются
 about = nb((out / 'about.html').read_text(encoding='utf-8'))
-rx(r'<section class="section" id="architecture">.*?<section class="section villas" id="villas">.*?</section>\n', about)
-h = h.replace('href="v2-texts/#architecture"', 'href="v2-texts/#about"')
+anchor = '<section class="section" id="architecture">'
+if h.count(anchor) != 1:
+    sys.exit('нет #architecture')
+h = h.replace(anchor, about + '\n' + anchor)
 # нижняя липкая полоса «Получить презентацию» + WhatsApp на телефоне убрана
 rx(r'<!-- mobile cta -->\n<div class="mob-cta">.*?\n</div>\n', '')
-rep('<link rel="stylesheet" href="v2-texts/prox.css?v=1">', '<link rel="stylesheet" href="v2-texts/prox.css?v=1">\n<link rel="stylesheet" href="v2-texts/about.css?v=1">')
+rep('<link rel="stylesheet" href="v2-texts/prox.css?v=1">', '<link rel="stylesheet" href="v2-texts/prox.css?v=1">\n<link rel="stylesheet" href="v2-texts/about.css?v=2">')
 rep('<script src="v2-texts/bso3d-embed.js?v=1"></script>', '<script src="v2-texts/bso3d-embed.js?v=1"></script>\n<script src="v2-texts/about.js?v=1"></script>')
 
 (out / 'index.html').write_text(h, encoding='utf-8')

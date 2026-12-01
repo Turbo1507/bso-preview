@@ -79,3 +79,9 @@
   .about-tiles{grid-template-columns:1fr 1fr; gap:16px; margin-top:16px}
   .about-tiles span{font-size:14px}
 }
+
+/* телефон: первым после хиро теперь идёт этот блок, ему и отступ 60 сверху; «Минимализм…» встаёт в общий шаг */
+@media (max-width:760px){
+  #about.section{padding-top:60px}
+  #architecture.section{padding-top:30px}
+}
