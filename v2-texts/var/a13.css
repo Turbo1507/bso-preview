@@ -73,3 +73,20 @@
   .a13 .a13-units{margin-top:16px}
   .a13-lead{margin-top:19px}
 }
+/* полировка после финального круга: подписи пунктов светлее, кадр кухни ниже, на планшете без пустой ячейки */
+.a13-list dt{font-size:15px; color:rgba(255,255,255,.78)}
+.a13-s2 .ph{object-position:50% 70%}
+@media (min-width:861px) and (max-width:1180px){
+  .a13-list > div:last-child{grid-column:1 / -1}
+  .a13-btn{width:100%; align-self:stretch}
+}
+/* поле карточки сделки ≥ любого зазора внутри (мерено по буквам): ПК поле 32 → зазоры 24, телефон поле 24 → зазоры 20 */
+@media (min-width:861px){
+  .a13-card{justify-content:center}
+  .a13 .a13-list{margin-top:21px; margin-bottom:21px}
+  .a13 .a13-btn{margin-top:0}
+}
+@media (max-width:860px){
+  .a13 .a13-list{margin-top:16px; margin-bottom:17px}
+  .a13 .a13-btn{margin-top:0}
+}
