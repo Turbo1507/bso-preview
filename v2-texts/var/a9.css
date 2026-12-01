@@ -1,0 +1,55 @@
+/* R3a: структура Спейса. Шапка с форматами, коллаж из трёх кадров и карточка-паспорт с кнопкой на 3D-карту */
+.a9-head h2{margin:0}
+.a9-lead{margin:16px 0 0; font-size:20px; line-height:1.4; color:rgba(255,255,255,.78)}
+.a9-units{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:24px}
+.a9-units > span{margin-right:8px; font-size:16px; line-height:1.4; color:rgba(255,255,255,.78)}
+
+.a9-grid{display:grid; grid-template-columns:minmax(0,8fr) minmax(0,4fr); gap:32px; margin-top:40px; align-items:stretch}
+.a9-shots{display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); grid-template-rows:repeat(2,minmax(0,1fr)); gap:32px; min-height:600px}
+.a9-big{grid-column:1; grid-row:1 / span 2}
+.a9-s1{grid-column:2; grid-row:1}
+.a9-s2{grid-column:2; grid-row:2}
+.a9-shots .vcard{height:auto; width:auto}
+
+.a9-card{display:flex; flex-direction:column; padding:40px; border-radius:var(--r-lg);
+  background:var(--surface); box-shadow:var(--shadow-card)}
+.a9-card h3{margin:0; font-size:24px; font-weight:500; line-height:1.2; color:var(--white)}
+.a9-list{margin:24px 0 0; display:flex; flex-direction:column; gap:20px}
+.a9-list dt{font-size:14px; line-height:1.4; color:rgba(255,255,255,.7)}
+.a9-list dd{margin:4px 0 0; font-size:17px; line-height:1.4; color:var(--white)}
+.a9-btn{margin-top:32px; width:100%; font-size:17px; padding:17px 20px; white-space:normal; text-align:center}
+
+@media (max-width:1365px){
+  .a9-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:24px}
+  .a9-shots{gap:24px; min-height:0; grid-template-columns:1fr 1fr; grid-template-rows:auto auto}
+  .a9-big{grid-column:1 / span 2; grid-row:1; aspect-ratio:16 / 9}
+  .a9-s1{grid-column:1; grid-row:2; aspect-ratio:4 / 3}
+  .a9-s2{grid-column:2; grid-row:2; aspect-ratio:4 / 3}
+  .a9-card{padding:32px}
+}
+@media (max-width:1024px){
+  .a9-grid{grid-template-columns:1fr}
+  .a9-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+  .a9-btn{width:auto; align-self:flex-start}
+}
+@media (max-width:860px){
+  .a9-lead{font-size:16px}
+  .a9-units{margin-top:16px}
+  .a9-units > span{width:100%; margin:0 0 4px}
+  .a9-grid{margin-top:24px; gap:16px}
+  /* коллаж на телефоне лентой, как у Спейса */
+  .a9-shots{display:flex; gap:16px; margin:0 -16px; padding:0 16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-padding:0 16px; overscroll-behavior-x:contain; scrollbar-width:none; min-height:0}
+  .a9-shots::-webkit-scrollbar{display:none}
+  .a9-shots .vcard{flex:0 0 84%; height:auto; aspect-ratio:5 / 4; scroll-snap-align:start}
+  .a9-card{padding:24px}
+  .a9-list{display:flex; gap:16px}
+  .a9-btn{width:100%; align-self:stretch; font-size:16px; padding:15px 22px; margin-top:24px}
+}
+/* телефон: форматы одной лентой с прокруткой, подпись над ней */
+@media (max-width:860px){
+  .a9-units{flex-wrap:nowrap; overflow-x:auto; margin-left:-16px; margin-right:-16px; padding:0 16px; scrollbar-width:none; overscroll-behavior-x:contain}
+  .a9-units::-webkit-scrollbar{display:none}
+  .a9-units > span{flex:0 0 auto; width:auto; margin:0 4px 0 0; white-space:nowrap}
+  .a9-units .about-chip{flex:0 0 auto}
+}
