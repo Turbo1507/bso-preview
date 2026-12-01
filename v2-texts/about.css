@@ -85,3 +85,6 @@
   #about.section{padding-top:60px}
   #architecture.section{padding-top:30px}
 }
+
+/* слово или число с тире не рвётся между строк */
+#about .nw{white-space:nowrap}

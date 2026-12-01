@@ -111,7 +111,7 @@ if h.count(anchor) != 1:
 h = h.replace(anchor, about + '\n' + anchor)
 # нижняя липкая полоса «Получить презентацию» + WhatsApp на телефоне убрана
 rx(r'<!-- mobile cta -->\n<div class="mob-cta">.*?\n</div>\n', '')
-rep('<link rel="stylesheet" href="v2-texts/prox.css?v=1">', '<link rel="stylesheet" href="v2-texts/prox.css?v=1">\n<link rel="stylesheet" href="v2-texts/about.css?v=2">')
+rep('<link rel="stylesheet" href="v2-texts/prox.css?v=1">', '<link rel="stylesheet" href="v2-texts/prox.css?v=1">\n<link rel="stylesheet" href="v2-texts/about.css?v=3">')
 rep('<script src="v2-texts/bso3d-embed.js?v=1"></script>', '<script src="v2-texts/bso3d-embed.js?v=1"></script>\n<script src="v2-texts/about.js?v=1"></script>')
 
 (out / 'index.html').write_text(h, encoding='utf-8')

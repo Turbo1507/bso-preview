@@ -1,0 +1,41 @@
+/* R2a: структура Спейса — заголовок, форматы ссылками, коллаж из трёх кадров, строка фактов */
+.a6-head h2{margin:0}
+.a6-lead{margin:24px 0 0; max-width:760px; font-size:20px; line-height:1.4; color:rgba(255,255,255,.72)}
+.a6-formats{display:flex; flex-wrap:wrap; gap:8px 32px; margin-top:24px}
+.a6-formats a{font-size:16px; font-weight:500; line-height:1.4; color:var(--white);
+  text-decoration:underline; text-decoration-color:rgba(255,255,255,.28); text-underline-offset:6px; text-decoration-thickness:1px;
+  transition:color .3s, text-decoration-color .3s; -webkit-tap-highlight-color:transparent}
+.a6-formats a span{font-weight:400; color:rgba(255,255,255,.62); transition:color .3s}
+@media (hover:hover){ .a6-formats a:hover, .a6-formats a:hover span{color:var(--clay); text-decoration-color:var(--clay)} }
+.a6-formats a:active, .a6-formats a:active span{color:var(--clay); text-decoration-color:var(--clay)}
+.a6-formats a:focus-visible{outline:2px solid var(--clay); outline-offset:4px; border-radius:4px}
+
+.a6-grid{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); grid-template-rows:repeat(2,clamp(240px,19vw,340px));
+  gap:32px; margin-top:40px}
+.a6-big{grid-column:1 / span 7; grid-row:1 / span 2}
+.a6-s1{grid-column:8 / span 5; grid-row:1}
+.a6-s2{grid-column:8 / span 5; grid-row:2}
+.a6-big .vcard-text p{max-width:46ch}
+
+.a6-facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; margin:40px 0 0}
+.a6-facts div{min-width:0}
+.a6-facts dt{font-size:14px; font-weight:500; line-height:1.4; color:rgba(255,255,255,.62)}
+.a6-facts dd{margin:8px 0 0; font-size:20px; line-height:1.35; color:var(--white); max-width:24ch}
+
+@media (max-width:1024px){
+  .a6-grid{grid-template-rows:repeat(2,clamp(200px,24vw,280px)); gap:24px}
+  .a6-facts{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:32px}
+}
+@media (max-width:860px){
+  .a6-lead{margin-top:16px; font-size:16px}
+  .a6-formats{gap:8px 24px; margin-top:16px}
+  .a6-formats a{font-size:14px}
+  .a6-grid{grid-template-columns:1fr; grid-template-rows:auto; gap:16px; margin-top:24px}
+  .a6-big, .a6-s1, .a6-s2{grid-column:1; grid-row:auto}
+  .a6-big{aspect-ratio:4 / 3}
+  .a6-s1, .a6-s2{aspect-ratio:16 / 10}
+  .a6-facts{gap:24px 16px; margin-top:24px}
+  .a6-facts dd{font-size:16px}
+}
+/* старое мобильное правило ленты вилл задаёт .vcard высоту 440 — здесь размер от пропорции */
+@media (max-width:860px){ .a6-grid .vcard{height:auto; width:auto; flex:none} }

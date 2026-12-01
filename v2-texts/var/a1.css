@@ -42,3 +42,4 @@
   .a1-amen-list{gap:8px}
   .a1-amen-list li{font-size:20px}
 }
+@media (max-width:860px){ .a1-grid .vcard{height:auto; width:auto; flex:none} }
