@@ -1,7 +1,7 @@
 /* R6 (E + тексты H): структура Спейса. Шапка с форматами, коллаж из трёх кадров и карточка-паспорт с кнопкой на 3D-карту */
 .a13-head h2{margin:0}
-.a13-lead{margin:16px 0 0; max-width:680px; text-wrap:balance; font-size:20px; line-height:1.4; color:rgba(255,255,255,.78)}
-.a13-units{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:24px}
+.a13-lead{margin:22px 0 0; text-wrap:balance; font-size:20px; line-height:1.4; color:rgba(255,255,255,.78)}
+.a13-units{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:21px}
 .a13-units > span{margin-right:8px; font-size:16px; line-height:1.4; color:rgba(255,255,255,.78)}
 
 .a13-grid{display:grid; grid-template-columns:minmax(0,9fr) minmax(0,4fr); gap:32px; margin-top:40px; align-items:stretch}
@@ -64,4 +64,12 @@
 @media (min-width:1366px) and (max-width:1859px){
   .a13-shots{grid-template-columns:minmax(0,6fr) minmax(0,4fr)}
   .a13-list{gap:16px}
+}
+
+/* точки ленты коллажа: только на телефоне, стиль точек сайта */
+.a13-dots{display:none}
+@media (max-width:860px){
+  .a13-dots{display:flex; margin-top:0}
+  .a13 .a13-units{margin-top:16px}
+  .a13-lead{margin-top:19px}
 }
