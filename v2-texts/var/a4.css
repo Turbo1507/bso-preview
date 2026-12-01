@@ -1,0 +1,38 @@
+/* вариант 4: схема посёлка по склону — линия рельефа, точка-якорь и выноска к тексту, как на чертеже */
+.a4-head h2{margin:0}
+.a4-lead{margin:24px 0 0; max-width:720px; font-size:20px; line-height:1.4; color:rgba(255,255,255,.72)}
+
+.a4-slope{list-style:none; margin:40px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+.a4-stop{position:relative; padding:0 40px 0 0}
+.a4-ground{position:relative; display:block; height:160px}
+/* участок рельефа: линия от --y0 до --y1, под ней грунт до низа полосы */
+.a4-ground svg{position:absolute; left:0; top:var(--y0); width:100%; height:calc(var(--y1) - var(--y0)); overflow:visible}
+.a4-ground::after{content:''; position:absolute; left:0; right:0; top:var(--y1); bottom:0; background:var(--surface)}
+.a4-stop:not(:last-child) .a4-ground{margin-right:-40px}
+.a4-fill{fill:var(--surface)}
+.a4-line{fill:none; stroke:var(--clay); stroke-width:1.5}
+/* точка-якорь и тонкая выноска вниз к названию */
+.a4-dot{position:absolute; left:0; top:var(--y0); width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%; background:var(--clay)}
+.a4-ground::before{content:''; position:absolute; left:0; top:var(--y0); bottom:-24px; width:1px; background:rgba(217,174,69,.5); z-index:1}
+
+.a4-stop h3{margin:24px 0 0 24px; font-family:'Prata',Georgia,serif; font-weight:400; font-size:40px; line-height:1.05; color:var(--white)}
+.a4-stop p{margin:16px 0 0 24px; font-size:16px; line-height:1.5; color:rgba(255,255,255,.72); max-width:38ch}
+
+@media (max-width:1024px){
+  .a4-stop{padding-right:24px}
+  .a4-stop:not(:last-child) .a4-ground{margin-right:-24px}
+  .a4-stop h3{font-size:32px}
+}
+/* телефон: склон встаёт вертикально, слева одна линия с точками */
+@media (max-width:860px){
+  .a4-lead{margin-top:16px; font-size:16px}
+  .a4-slope{grid-template-columns:1fr; margin-top:24px; padding-left:24px; position:relative}
+  .a4-slope::before{content:''; position:absolute; left:4px; top:8px; bottom:8px; width:1px; background:rgba(217,174,69,.5)}
+  .a4-stop{padding:0 0 32px}
+  .a4-stop:last-child{padding-bottom:0}
+  .a4-ground{position:absolute; left:-24px; top:8px; width:9px; height:9px}
+  .a4-ground svg, .a4-ground::after, .a4-ground::before{display:none}
+  .a4-dot{top:0; left:4.5px}
+  .a4-stop h3{margin:0; font-size:24px}
+  .a4-stop p{margin:8px 0 0; font-size:14px}
+}

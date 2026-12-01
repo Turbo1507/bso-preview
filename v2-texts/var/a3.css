@@ -1,0 +1,31 @@
+/* вариант 3: один кадр во всю ширину с заголовком на фото, под ним строка из четырёх фактов */
+.a3-band{position:relative; margin:0; aspect-ratio:21 / 9; border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow-card)}
+.a3-band img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%}
+.a3-band::after{content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to top, rgba(11,12,11,.86) 0%, rgba(11,12,11,.55) 30%, rgba(11,12,11,0) 62%)}
+.a3-cap{position:absolute; left:0; right:0; bottom:0; z-index:2; padding:48px}
+.a3-cap h2{margin:0; color:var(--white)}
+.a3-cap p{margin:24px 0 0; max-width:640px; font-size:20px; line-height:1.4; color:rgba(255,255,255,.86)}
+
+.a3-facts{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; margin:40px 0 0}
+.a3-facts div{min-width:0}
+.a3-facts dt{font-size:40px; font-weight:500; line-height:1.05; letter-spacing:-.02em; color:var(--white)}
+.a3-facts dd{margin:16px 0 0; font-size:16px; line-height:1.5; color:rgba(255,255,255,.72); max-width:28ch}
+
+@media (max-width:1365px){
+  .a3-band{aspect-ratio:16 / 9}
+  .a3-cap{padding:40px}
+  .a3-facts dt{font-size:32px}
+}
+@media (max-width:1024px){
+  .a3-facts{grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:40px}
+}
+@media (max-width:860px){
+  .a3-band{aspect-ratio:1 / 1}
+  .a3-band img{object-position:30% 50%}
+  .a3-cap{padding:24px}
+  .a3-cap p{margin-top:16px; font-size:16px}
+  .a3-facts{gap:24px 16px; margin-top:24px}
+  .a3-facts dt{font-size:24px}
+  .a3-facts dd{margin-top:8px; font-size:14px}
+}

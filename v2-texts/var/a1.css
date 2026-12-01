@@ -1,0 +1,44 @@
+/* вариант 1: структура Спейса — заголовок с форматами, фото + удобства у ресепшена, три карточки фактов */
+.a1-head h2{margin:0}
+.a1-units{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:24px}
+.a1-units > span{margin-right:8px; font-size:18px; line-height:1.4; color:rgba(255,255,255,.72)}
+
+.a1-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; margin-top:40px}
+.a1-photo{grid-column:1 / span 2; grid-row:1; aspect-ratio:12 / 5}
+.a1-photo .vcard-text p{max-width:48ch}
+.a1-amen{grid-column:3; grid-row:1}
+.a1-time{grid-column:1; grid-row:2}
+.a1-law{grid-column:2; grid-row:2}
+.a1-sea{grid-column:3; grid-row:2}
+
+.a1-card{background:var(--surface); border-radius:var(--r-lg); box-shadow:var(--shadow-card); padding:32px}
+.a1-card h3{margin:0; font-size:24px; font-weight:500; line-height:1.15; color:var(--white)}
+.a1-card p{margin:16px 0 0; font-size:16px; line-height:1.5; color:rgba(255,255,255,.72)}
+
+/* удобства: обычный список, заголовок сверху, пункты прижаты к низу карточки */
+.a1-amen{display:flex; flex-direction:column; gap:24px}
+.a1-amen-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:16px}
+.a1-amen-list li{font-family:'Prata',Georgia,serif; font-size:32px; line-height:1.15; color:var(--white)}
+
+@media (max-width:1365px){
+  .a1-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a1-photo{grid-column:1 / span 2}
+  .a1-amen{grid-column:1; grid-row:2}
+  .a1-time{grid-column:2; grid-row:2}
+  .a1-law{grid-column:1; grid-row:3}
+  .a1-sea{grid-column:2; grid-row:3}
+  .a1-amen-list li{font-size:24px}
+}
+@media (max-width:860px){
+  .a1-units{margin-top:16px}
+  .a1-units > span{width:100%; margin:0 0 8px; font-size:16px}
+  .a1-grid{grid-template-columns:1fr; gap:16px; margin-top:24px}
+  .a1-photo, .a1-time, .a1-law, .a1-amen, .a1-sea{grid-column:1; grid-row:auto}
+  .a1-photo{aspect-ratio:1 / 1}
+  .a1-card{padding:24px}
+  .a1-card h3{font-size:20px}
+  .a1-card p{font-size:14px}
+  .a1-amen{gap:24px}
+  .a1-amen-list{gap:8px}
+  .a1-amen-list li{font-size:20px}
+}
