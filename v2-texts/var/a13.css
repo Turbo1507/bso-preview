@@ -1,0 +1,67 @@
+/* R6 (E + тексты H): структура Спейса. Шапка с форматами, коллаж из трёх кадров и карточка-паспорт с кнопкой на 3D-карту */
+.a13-head h2{margin:0}
+.a13-lead{margin:16px 0 0; max-width:680px; text-wrap:balance; font-size:20px; line-height:1.4; color:rgba(255,255,255,.78)}
+.a13-units{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:24px}
+.a13-units > span{margin-right:8px; font-size:16px; line-height:1.4; color:rgba(255,255,255,.78)}
+
+.a13-grid{display:grid; grid-template-columns:minmax(0,9fr) minmax(0,4fr); gap:32px; margin-top:40px; align-items:stretch}
+.a13-shots{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,4fr); grid-template-rows:repeat(2,minmax(200px,1fr)); gap:32px}
+.a13-big{grid-column:1; grid-row:1 / span 2}
+.a13-s1{grid-column:2; grid-row:1}
+.a13-s2{grid-column:2; grid-row:2}
+.a13-shots .vcard{height:auto; width:auto}
+.a13 .vcard-text p{color:var(--white); max-width:44ch; text-wrap:pretty}
+/* подписи на пёстрых кадрах: затемнение снизу плотнее, чем у карточек вилл */
+.a13 .vcard::after{background:linear-gradient(to top, rgba(11,12,11,.9) 0%, rgba(11,12,11,.62) 30%, rgba(11,12,11,.12) 58%, rgba(11,12,11,0) 100%)}
+.a13-s1 .ph{object-position:50% 25%}
+
+.a13-card{display:flex; flex-direction:column; padding:40px; border-radius:var(--r-lg);
+  background:var(--surface); box-shadow:var(--shadow-card)}
+.a13-card h3{margin:0; font-size:24px; font-weight:500; line-height:1.2; color:var(--white)}
+.a13-list{margin:24px 0 0; display:flex; flex-direction:column; gap:24px}
+.a13-list dt{font-size:14px; line-height:1.4; color:rgba(255,255,255,.7)}
+.a13-list dd{margin:4px 0 0; font-size:17px; line-height:1.4; color:var(--white)}
+.a13-btn{margin-top:32px; width:100%; font-size:17px; padding:17px 20px; white-space:normal; text-align:center}
+
+@media (max-width:1365px){
+  .a13-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:24px}
+  .a13-shots{gap:24px; min-height:0; grid-template-columns:1fr 1fr; grid-template-rows:auto auto}
+  .a13-big{grid-column:1 / span 2; grid-row:1; aspect-ratio:16 / 9}
+  .a13-s1{grid-column:1; grid-row:2; aspect-ratio:4 / 3}
+  .a13-s2{grid-column:2; grid-row:2; aspect-ratio:4 / 3}
+  .a13-card{padding:32px}
+}
+@media (max-width:1024px){
+  .a13-grid{grid-template-columns:minmax(0,1fr)}
+  .a13-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+  .a13-btn{width:auto; align-self:flex-start}
+}
+@media (max-width:860px){
+  .a13-lead{font-size:16px}
+  .a13-units{margin-top:16px}
+  .a13-units > span{width:100%; margin:0 0 4px}
+  .a13-units .about-chip{height:40px; padding:0 14px; font-size:14px}
+  .a13-units > span{line-height:1.4}
+  .a13-grid{margin-top:24px; gap:16px}
+  /* коллаж на телефоне лентой, как у Спейса */
+  .a13-shots{display:flex; gap:16px; margin:0 -16px; padding:0 16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-padding:0 16px; overscroll-behavior-x:contain; scrollbar-width:none; min-height:0}
+  .a13-shots::-webkit-scrollbar{display:none}
+  .a13-shots .vcard{flex:0 0 84%; height:auto; aspect-ratio:5 / 4; scroll-snap-align:start}
+  .a13-card{padding:24px}
+  .a13-list{display:flex; gap:16px}
+  .a13-btn{width:100%; align-self:stretch; font-size:16px; padding:15px 22px; margin-top:24px}
+}
+
+/* ПК: чипы крупнее (15px, высота 44), подпись по центру строки чипов; карточка сделки плотнее */
+@media (min-width:861px){
+  .a13-units .about-chip{height:44px; padding:0 18px; font-size:15px}
+  .a13-units > span{line-height:44px}
+  .a13-card{padding:32px}
+  .a13-list{gap:20px}
+}
+/* 1366–1859: большой кадр шире, чтобы видимая доля горизонтального рендера держалась от 60% */
+@media (min-width:1366px) and (max-width:1859px){
+  .a13-shots{grid-template-columns:minmax(0,6fr) minmax(0,4fr)}
+  .a13-list{gap:16px}
+}
