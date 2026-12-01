@@ -28,7 +28,7 @@
   .a9-card{padding:32px}
 }
 @media (max-width:1024px){
-  .a9-grid{grid-template-columns:1fr}
+  .a9-grid{grid-template-columns:minmax(0,1fr)}
   .a9-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
   .a9-btn{width:auto; align-self:flex-start}
 }

@@ -32,7 +32,7 @@
   .a10-list dd{font-size:16px}
 }
 @media (max-width:1024px){
-  .a10-wrap{grid-template-columns:1fr; grid-template-areas:"head" "photo" "body"; grid-template-rows:auto}
+  .a10-wrap{grid-template-columns:minmax(0,1fr); grid-template-areas:"head" "photo" "body"; grid-template-rows:auto}
   .a10-photo{min-height:0; aspect-ratio:5 / 4; margin-top:32px}
   .a10-body{margin-top:8px}
 }

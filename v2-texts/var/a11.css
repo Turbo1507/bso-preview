@@ -1,0 +1,57 @@
+/* R4: структура Спейса в равных колонках. Коллаж 2×2 (три кадра и текстовая карточка), справа паспорт сделки */
+.a11-head h2{margin:0}
+.a11-lead{margin:16px 0 0; font-size:20px; line-height:1.4; color:rgba(255,255,255,.78)}
+.a11-units{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:40px}
+.a11-units > span{margin-right:8px; font-size:16px; line-height:1.4; color:rgba(255,255,255,.78)}
+
+.a11-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; margin-top:40px}
+.a11-shots{grid-column:1 / span 2; display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,clamp(260px,19vw,280px)); gap:32px}
+.a11-shots .vcard{height:auto; width:auto}
+/* подписи на пёстрых кадрах: затемнение снизу плотнее, чем у карточек вилл */
+.a11 .vcard::after{background:linear-gradient(to top, rgba(11,12,11,.9) 0%, rgba(11,12,11,.62) 30%, rgba(11,12,11,.12) 58%, rgba(11,12,11,0) 100%)}
+.a11-c2 .ph{object-position:50% 30%}
+
+.a11-text{display:flex; flex-direction:column; justify-content:flex-end; padding:32px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-card)}
+.a11-text h3{margin:0; font-size:clamp(18px,1.75vw,25px); font-weight:500; line-height:1.15; color:var(--white)}
+.a11-text p{margin:12px 0 0; font-size:16px; font-weight:300; line-height:1.45; color:rgba(255,255,255,.8); max-width:36ch}
+
+.a11-card{display:flex; flex-direction:column; padding:40px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-card)}
+.a11-card h3{margin:0; font-size:clamp(18px,1.75vw,25px); font-weight:500; line-height:1.15; color:var(--white)}
+.a11-list{margin:32px 0 0; display:flex; flex-direction:column; gap:24px}
+.a11-list dt{font-size:14px; line-height:1.4; color:rgba(255,255,255,.7)}
+.a11-list dd{margin:4px 0 0; font-size:17px; line-height:1.4; color:var(--white)}
+.a11-btn{margin-top:auto; width:100%; font-size:17px; padding:17px 20px; white-space:normal; text-align:center}
+.a11-list{margin-bottom:40px}
+
+@media (max-width:1365px){
+  .a11-grid, .a11-shots{gap:24px}
+  .a11-shots{grid-template-rows:repeat(2,clamp(220px,22vw,300px))}
+  .a11-card{padding:32px}
+  .a11-list{margin-bottom:32px}
+  .a11-text{padding:24px}
+}
+@media (max-width:1180px){
+  .a11-grid{grid-template-columns:minmax(0,1fr)}
+  .a11-shots{grid-column:1; grid-template-rows:repeat(2,clamp(220px,30vw,320px))}
+  .a11-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+  .a11-btn{width:auto; align-self:flex-start; margin-top:0}
+}
+@media (max-width:860px){
+  .a11-lead{font-size:16px}
+  .a11-units{margin-top:24px}
+  .a11-units > span{width:100%; margin:0 0 4px}
+  .a11-units .about-chip{height:36px; padding:0 12px; font-size:13px}
+  .a11-grid{margin-top:24px; gap:16px}
+  /* коллаж на телефоне лентой, как у Спейса */
+  .a11-shots{display:flex; gap:16px; margin:0 -16px; padding:0 16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-padding:0 16px; overscroll-behavior-x:contain; scrollbar-width:none}
+  .a11-shots::-webkit-scrollbar{display:none}
+  .a11-shots > *{flex:0 0 84%; height:auto; aspect-ratio:5 / 4; scroll-snap-align:start}
+  .a11-text{padding:24px; justify-content:flex-end}
+  .a11-card{padding:24px}
+  .a11-card h3{font-size:20px}
+  .a11-list{display:flex; margin:24px 0 24px; gap:16px}
+  .a11-list dd{font-size:16px; margin-top:2px}
+  .a11-btn{width:100%; align-self:stretch; font-size:16px; padding:15px 22px}
+}
