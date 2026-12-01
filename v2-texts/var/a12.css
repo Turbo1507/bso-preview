@@ -1,0 +1,65 @@
+/* R5 (доводка E): структура Спейса. Шапка с форматами, коллаж из трёх кадров и карточка-паспорт с кнопкой на 3D-карту */
+.a12-head h2{margin:0}
+.a12-lead{margin:16px 0 0; max-width:680px; font-size:20px; line-height:1.4; color:rgba(255,255,255,.78)}
+.a12-units{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:40px}
+.a12-units > span{margin-right:8px; font-size:16px; line-height:1.4; color:rgba(255,255,255,.78)}
+
+.a12-grid{display:grid; grid-template-columns:minmax(0,9fr) minmax(0,4fr); gap:32px; margin-top:40px; align-items:stretch}
+.a12-shots{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,4fr); grid-template-rows:repeat(2,minmax(200px,1fr)) auto; gap:32px}
+.a12-big{grid-column:1; grid-row:1 / span 2}
+.a12-s1{grid-column:2; grid-row:1}
+.a12-s2{grid-column:2; grid-row:2}
+.a12-shots .vcard{height:auto; width:auto}
+.a12 .vcard-text p{color:var(--white); max-width:44ch; text-wrap:pretty}
+/* текстовая карточка Спейса: полоса под коллажем */
+.a12-strip{grid-column:1 / span 2; grid-row:3; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,4fr); gap:32px; align-items:center;
+  padding:32px; border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--shadow-card)}
+.a12-strip h3{margin:0; font-size:clamp(18px,1.75vw,25px); font-weight:500; line-height:1.15; color:var(--white)}
+.a12-strip p{margin:0; font-size:16px; font-weight:300; line-height:1.45; color:var(--white)}
+/* подписи на пёстрых кадрах: затемнение снизу плотнее, чем у карточек вилл */
+.a12 .vcard::after{background:linear-gradient(to top, rgba(11,12,11,.9) 0%, rgba(11,12,11,.62) 30%, rgba(11,12,11,.12) 58%, rgba(11,12,11,0) 100%)}
+.a12-s1 .ph{object-position:50% 25%}
+
+.a12-card{display:flex; flex-direction:column; padding:40px; border-radius:var(--r-lg);
+  background:var(--surface); box-shadow:var(--shadow-card)}
+.a12-card h3{margin:0; font-size:24px; font-weight:500; line-height:1.2; color:var(--white)}
+.a12-list{margin:24px 0 0; display:flex; flex-direction:column; gap:24px}
+.a12-list dt{font-size:14px; line-height:1.4; color:rgba(255,255,255,.7)}
+.a12-list dd{margin:4px 0 0; font-size:17px; line-height:1.4; color:var(--white)}
+.a12-btn{margin-top:32px; width:100%; font-size:17px; padding:17px 20px; white-space:normal; text-align:center}
+
+@media (max-width:1365px){
+  .a12-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:24px}
+  .a12-shots{gap:24px; min-height:0; grid-template-columns:1fr 1fr; grid-template-rows:auto auto}
+  .a12-big{grid-column:1 / span 2; grid-row:1; aspect-ratio:16 / 9}
+  .a12-strip{grid-row:3; grid-template-columns:1fr; gap:8px; padding:24px}
+  .a12-s1{grid-column:1; grid-row:2; aspect-ratio:4 / 3}
+  .a12-s2{grid-column:2; grid-row:2; aspect-ratio:4 / 3}
+  .a12-card{padding:32px}
+}
+@media (max-width:1024px){
+  .a12-grid{grid-template-columns:minmax(0,1fr)}
+  .a12-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+  .a12-btn{width:auto; align-self:flex-start}
+}
+@media (max-width:860px){
+  .a12-lead{font-size:16px}
+  .a12-units{margin-top:16px}
+  .a12-units > span{width:100%; margin:0 0 4px}
+  /* форматы лентой; у правого края затухание, чтобы было видно, что лента листается */
+  .a12-units{flex-wrap:nowrap; overflow-x:auto; margin-left:-16px; margin-right:-16px; padding:0 16px; scrollbar-width:none;
+    overscroll-behavior-x:contain; -webkit-mask-image:linear-gradient(to right,#000 82%,transparent); mask-image:linear-gradient(to right,#000 82%,transparent)}
+  .a12-units::-webkit-scrollbar{display:none}
+  .a12-units > span{flex:0 0 auto; width:auto; margin:0 4px 0 0; white-space:nowrap}
+  .a12-units .about-chip{flex:0 0 auto}
+  .a12-grid{margin-top:24px; gap:16px}
+  /* коллаж на телефоне лентой, как у Спейса */
+  .a12-shots{display:flex; gap:16px; margin:0 -16px; padding:0 16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-padding:0 16px; overscroll-behavior-x:contain; scrollbar-width:none; min-height:0}
+  .a12-shots::-webkit-scrollbar{display:none}
+  .a12-shots .vcard, .a12-strip{flex:0 0 84%; height:auto; aspect-ratio:5 / 4; scroll-snap-align:start}
+  .a12-strip{grid-template-columns:1fr; align-content:end; gap:12px; padding:24px}
+  .a12-card{padding:24px}
+  .a12-list{display:flex; gap:16px}
+  .a12-btn{width:100%; align-self:stretch; font-size:16px; padding:15px 22px; margin-top:24px}
+}
