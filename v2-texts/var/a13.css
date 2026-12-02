@@ -90,3 +90,8 @@
   .a13 .a13-list{margin-top:16px; margin-bottom:17px}
   .a13 .a13-btn{margin-top:0}
 }
+
+/* лид ближе к заголовку, чем к содержимому: визуально ~22/40 на ПК, ~14/26 на телефоне (Босс 02.12) */
+#about h2 + *{margin-top:2px}
+@media (max-width:860px){ #about h2 + *{margin-top:3px} }
+@media (min-width:861px){ #about .a13-units{margin-top:33px} }

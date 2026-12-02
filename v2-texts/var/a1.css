@@ -43,3 +43,7 @@
   .a1-amen-list li{font-size:20px}
 }
 @media (max-width:860px){ .a1-grid .vcard{height:auto; width:auto; flex:none} }
+
+/* лид ближе к заголовку, чем к содержимому: визуально ~22/40 на ПК, ~14/26 на телефоне (Босс 02.12) */
+#about h2 + *{margin-top:2px}
+@media (max-width:860px){ #about h2 + *{margin-top:3px} }

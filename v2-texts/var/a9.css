@@ -53,3 +53,9 @@
   .a9-units > span{flex:0 0 auto; width:auto; margin:0 4px 0 0; white-space:nowrap}
   .a9-units .about-chip{flex:0 0 auto}
 }
+
+/* лид ближе к заголовку, чем к содержимому: визуально ~22/40 на ПК, ~14/26 на телефоне (Босс 02.12) */
+#about h2 + *{margin-top:2px}
+@media (max-width:860px){ #about h2 + *{margin-top:3px} }
+@media (min-width:861px){ #about .a9-units{margin-top:33px} }
+@media (max-width:860px){ #about .a9-units{margin-top:18px} }

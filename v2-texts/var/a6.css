@@ -39,3 +39,8 @@
 }
 /* старое мобильное правило ленты вилл задаёт .vcard высоту 440 — здесь размер от пропорции */
 @media (max-width:860px){ .a6-grid .vcard{height:auto; width:auto; flex:none} }
+
+/* лид ближе к заголовку, чем к содержимому: визуально ~22/40 на ПК, ~14/26 на телефоне (Босс 02.12) */
+#about h2 + *{margin-top:2px}
+@media (max-width:860px){ #about h2 + *{margin-top:3px} }
+@media (min-width:861px){ #about .a6-formats{margin-top:29px} }

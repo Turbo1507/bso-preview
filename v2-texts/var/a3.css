@@ -29,3 +29,7 @@
   .a3-facts dt{font-size:24px}
   .a3-facts dd{margin-top:8px; font-size:14px}
 }
+
+/* лид ближе к заголовку, чем к содержимому: визуально ~22/40 на ПК, ~14/26 на телефоне (Босс 02.12) */
+#about h2 + *{margin-top:2px}
+@media (max-width:860px){ #about h2 + *{margin-top:3px} }

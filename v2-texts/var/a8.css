@@ -32,3 +32,7 @@
   .a8-note{margin-top:24px; font-size:16px}
 }
 @media (max-width:860px){ .a8-cap h2{font-size:30px; line-height:1.1} }
+
+/* лид ближе к заголовку, чем к содержимому: визуально ~22/40 на ПК, ~14/26 на телефоне (Босс 02.12) */
+#about h2 + *{margin-top:2px}
+@media (max-width:860px){ #about h2 + *{margin-top:3px} }

@@ -23,3 +23,7 @@
   .a5-list div{grid-template-columns:1fr; gap:4px; padding:16px}
   .a5-list dd{font-size:14px}
 }
+
+/* лид ближе к заголовку, чем к содержимому: визуально ~22/40 на ПК, ~14/26 на телефоне (Босс 02.12) */
+#about h2 + *{margin-top:2px}
+@media (max-width:860px){ #about h2 + *{margin-top:3px} }

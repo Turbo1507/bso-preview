@@ -45,3 +45,8 @@
   .a2-map{padding:24px}
   .a2-name, .a2-map-t{font-size:24px}
 }
+
+/* лид ближе к заголовку, чем к содержимому: визуально ~22/40 на ПК, ~14/26 на телефоне (Босс 02.12) */
+#about h2 + *{margin-top:2px}
+@media (max-width:860px){ #about h2 + *{margin-top:3px} }
+@media (min-width:861px) and (max-width:1180px){ #about h2 + *{margin-top:2px} }
