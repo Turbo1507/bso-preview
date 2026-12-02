@@ -1,0 +1,44 @@
+/* Прогулка по посёлку: шесть фишек проекта от въезда до своей виллы */
+.a18-head h2{margin:0}
+.a18-lead{margin:22px 0 0; max-width:60ch; text-wrap:balance; font-size:20px; line-height:1.4; color:rgba(255,255,255,.78)}
+
+.a18-walk{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; margin-top:40px}
+.a18-walk .vcard{aspect-ratio:3 / 2; height:auto; width:auto}
+.a18 .vcard-text p{color:var(--white); max-width:40ch; text-wrap:pretty}
+.a18 .vcard::after{background:linear-gradient(to top, rgba(11,12,11,.9) 0%, rgba(11,12,11,.6) 32%, rgba(11,12,11,.1) 62%, rgba(11,12,11,0) 100%)}
+.a18-lounge{object-position:50% 62%}
+.a18-stella{object-position:78% 50%}
+.a18-garden{object-position:50% 55%}
+
+/* заглушка, пока нет кадра: серая плашка с иконкой фото */
+.a18-empty{background:#2a2c2a}
+.a18-empty::after{display:none}
+.a18-ph{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding-bottom:64px; color:rgba(255,255,255,.32)}
+
+.a18-dots{display:none}
+
+@media (min-width:1600px){
+  .a18-lead{font-size:21px}
+}
+@media (max-width:1180px){
+  .a18-walk{gap:24px}
+  .a18-walk .vcard{aspect-ratio:4 / 3}
+  .a18 .vcard-text{padding:24px}
+}
+@media (max-width:860px){
+  .a18-lead{font-size:16px; margin-top:19px}
+  .a18-walk{display:flex; gap:16px; margin:24px -16px 0; padding:0 16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-padding:0 16px; overscroll-behavior-x:contain; scrollbar-width:none}
+  .a18-walk::-webkit-scrollbar{display:none}
+  .a18-walk .vcard{flex:0 0 56%; aspect-ratio:4 / 3; scroll-snap-align:start}
+  .a18-stella{object-position:86% 50%}
+  .a18 .vcard-text{padding:24px}
+  .a18-dots{display:flex}
+}
+@media (max-width:600px){
+  .a18-walk .vcard{flex-basis:84%; aspect-ratio:4 / 5}
+}
+
+/* лид ближе к заголовку, чем к содержимому (как в v13) */
+#about h2 + *{margin-top:2px}
+@media (max-width:860px){ #about h2 + *{margin-top:3px} }
