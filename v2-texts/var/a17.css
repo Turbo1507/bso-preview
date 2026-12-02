@@ -1,0 +1,15 @@
+@import url("a13.css");
+/* v17: факт крупно шрифтом заголовков, пояснение мельче; без иконок, плашек и цветных цифр */
+.k17-list{margin:0; display:flex; flex-direction:column; gap:20px}
+.k17-list dt{font-family:'Prata',Georgia,serif; font-weight:400; font-size:20px; line-height:1.2; color:var(--white)}
+.k17-list dd{margin:4px 0 0; font-size:15px; line-height:1.4; color:rgba(255,255,255,.72); text-wrap:pretty}
+@media (min-width:861px){ .a13 .k17-list{margin:28px 0 24px} }
+@media (min-width:1366px) and (max-width:1859px){ .k17-list{gap:16px} }
+@media (min-width:861px) and (max-width:1024px){
+  .k17-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
+  .k17-list > div:last-child{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  .a13 .k17-list{margin:22px 0 20px; gap:16px}
+  .k17-list dt{font-size:19px}
+}
