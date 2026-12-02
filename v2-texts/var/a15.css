@@ -1,0 +1,32 @@
+@import url("a13.css");
+@import url("dk.css");
+/* v15: шкала стройки и сдачи */
+.dk-time{list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:20px}
+.dk-time li{position:relative; padding-left:28px}
+.dk-time li::before{content:""; position:absolute; left:0; top:5px; width:12px; height:12px; border-radius:50%; border:1.5px solid var(--clay); box-sizing:border-box}
+.dk-time li.now::before{background:var(--clay)}
+.dk-time li:not(:last-child)::after{content:""; position:absolute; left:5.25px; top:23px; bottom:-16px; width:1.5px; background:rgba(217,174,69,.35)}
+.dk-time b{display:block; font-family:'Prata',Georgia,serif; font-weight:400; font-size:22px; line-height:1.15; color:var(--white)}
+.dk-time .now b{color:var(--clay)}
+.dk-time span{display:block; margin-top:4px; font-size:15px; line-height:1.4; color:rgba(255,255,255,.78)}
+.dk-pair{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:24px 0 0}
+.dk-pair div{padding:16px; border-radius:14px; background:var(--surface-2)}
+.dk-pair dt{font-size:13px; line-height:1.3; color:rgba(255,255,255,.7)}
+.dk-pair dd{margin:6px 0 0; font-family:'Prata',Georgia,serif; font-size:26px; line-height:1.1; color:var(--clay)}
+.dk-note{margin:12px 0 24px; font-size:14px; line-height:1.4; color:rgba(255,255,255,.7)}
+@media (max-width:860px){
+  .dk-time{margin-top:20px; gap:16px}
+  .dk-time b{font-size:20px}
+  .dk-pair{margin-top:20px; gap:12px}
+  .dk-pair dd{font-size:22px}
+  .dk-note{margin:12px 0 20px}
+}
+/* планшет: шкала слева, сроки и гарантии справа */
+@media (min-width:600px) and (max-width:1024px){
+  .dk15{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:32px; align-items:start}
+  .dk15 > h3, .dk15 > .dk-safe, .dk15 > .a13-btn{grid-column:1 / -1}
+  .dk15 > .dk-time{grid-column:1; grid-row:3 / span 2}
+  .dk15 > .dk-pair{grid-column:2; grid-row:3}
+  .dk15 > .dk-note{grid-column:2; grid-row:4}
+  .a13 .dk15 .a13-btn{margin-top:0}
+}

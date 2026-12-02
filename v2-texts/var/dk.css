@@ -1,0 +1,20 @@
+/* карточка «Коротко о сделке», варианты оформления v14–v16 (поверх a13.css) */
+.a13 .dk{justify-content:flex-start}
+.dk-safe{display:flex; gap:12px; align-items:flex-start; margin:20px 0 0; padding:16px; border-radius:14px;
+  background:rgba(217,174,69,.12); color:var(--white); font-size:16px; line-height:1.4}
+.dk-safe svg{flex:0 0 24px; width:24px; height:24px; color:var(--clay)}
+.dk-stats{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr)); gap:24px 20px; margin:24px 0}
+.dk-stats dt{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.6)}
+.dk-stats dd{margin:8px 0 0}
+.dk-stats b{display:flex; align-items:center; gap:10px; font-family:'Prata',Georgia,serif; font-weight:400; font-size:30px; line-height:1.1; color:var(--clay)}
+.dk-stats span{display:block; margin-top:6px; font-size:14px; line-height:1.4; color:rgba(255,255,255,.78); text-wrap:pretty}
+.dk-live i{flex:0 0 10px; width:10px; height:10px; border-radius:50%; background:var(--clay); animation:dkp 2s ease-out infinite}
+@keyframes dkp{0%{box-shadow:0 0 0 0 rgba(217,174,69,.55)}70%,100%{box-shadow:0 0 0 10px rgba(217,174,69,0)}}
+@media (prefers-reduced-motion:reduce){.dk-live i{animation:none}}
+.a13 .dk .a13-btn{margin-top:auto}
+@media (max-width:1024px) and (min-width:861px){ .a13 .dk .a13-btn{width:100%; align-self:stretch} }
+@media (max-width:860px){
+  .dk-safe{margin-top:16px; font-size:15px; padding:14px}
+  .dk-stats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 16px; margin:20px 0}
+  .dk-stats b{font-size:24px}
+}
