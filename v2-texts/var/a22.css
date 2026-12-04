@@ -1,0 +1,26 @@
+/* Бенто 3×2 из четырёх фото-карточек; отступы и поля как у остальных секций сайта */
+.a22-head h2{margin:0}
+.a22-lead{max-width:64ch; text-wrap:balance}
+
+.a22-bento{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:clamp(240px,20vw,360px); gap:32px; margin-top:40px}
+.a22-bento .vcard{height:auto; width:auto}
+.a22-wide{grid-column:span 2}
+.a22 .vcard-text p{color:var(--white); max-width:44ch; text-wrap:pretty}
+.a22 .vcard::after{background:linear-gradient(to top, rgba(11,12,11,.9) 0%, rgba(11,12,11,.62) 34%, rgba(11,12,11,.12) 64%, rgba(11,12,11,0) 100%)}
+.a22-court .ph{object-position:50% 70%}
+.a22-nuanu .ph{object-position:40% 50%}
+.a22-trees .ph{object-position:50% 30%}
+.a22-ready .ph{object-position:50% 80%}
+
+.a22-dots{display:none}
+
+@media (max-width:1100px){
+  .a22-bento{display:flex; gap:12px; margin:24px -16px 0; padding:0 16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-padding:0 16px; overscroll-behavior-x:contain; scrollbar-width:none}
+  .a22-bento::-webkit-scrollbar{display:none}
+  .a22-bento > *{flex:0 0 42%; aspect-ratio:4 / 3; scroll-snap-align:start}
+  .a22-dots{display:flex}
+}
+@media (min-width:861px) and (max-width:1100px){ .a22-bento{gap:32px; margin:40px -40px 0; padding:0 40px; scroll-padding:0 40px} }
+@media (max-width:860px){ .a22-bento > *{flex-basis:56%} .a22 .vcard-text{padding:20px} }
+@media (max-width:600px){ .a22-bento > *{flex-basis:84%; aspect-ratio:4 / 5} }
