@@ -9,7 +9,7 @@
 .a25-hero{grid-column:1 / span 2; grid-row:1 / span 2}
 .a25 .vcard-text p{color:var(--white); max-width:44ch; text-wrap:pretty}
 .a25 .vcard::after{background:linear-gradient(to top, rgba(11,12,11,.9) 0%, rgba(11,12,11,.62) 34%, rgba(11,12,11,.12) 64%, rgba(11,12,11,0) 100%)}
-.a25-court .ph{object-position:60% 70%}
+.a25-court .ph{object-position:60% 40%}
 .a25-nuanu .ph{object-position:45% 45%}
 .a25-hero .vcard-text p{max-width:48ch}
 .a25-trees .ph{object-position:40% 45%}
