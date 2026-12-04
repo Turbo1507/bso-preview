@@ -1,0 +1,29 @@
+/* Бенто 4×2 из четырёх фото-карточек; отступы и поля как у остальных секций сайта */
+.a25-head h2{margin:0}
+.a25-lead{max-width:64ch; text-wrap:balance}
+
+.a25-bento{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:clamp(240px,20vw,360px); gap:32px; margin-top:40px}
+.a25-bento .vcard{height:auto; width:auto}
+.a25-wide{grid-column:span 2}
+/* главный кадр — Nuanu, на два ряда слева */
+.a25-hero{grid-column:1 / span 2; grid-row:1 / span 2}
+.a25 .vcard-text p{color:var(--white); max-width:44ch; text-wrap:pretty}
+.a25 .vcard::after{background:linear-gradient(to top, rgba(11,12,11,.9) 0%, rgba(11,12,11,.62) 34%, rgba(11,12,11,.12) 64%, rgba(11,12,11,0) 100%)}
+.a25-court .ph{object-position:60% 70%}
+.a25-nuanu .ph{object-position:45% 45%}
+.a25-hero .vcard-text p{max-width:48ch}
+.a25-trees .ph{object-position:40% 45%}
+.a25-ready .ph{object-position:50% 78%}
+
+.a25-dots{display:none}
+
+@media (max-width:1100px){
+  .a25-bento{display:flex; gap:12px; margin:24px -16px 0; padding:0 16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-padding:0 16px; overscroll-behavior-x:contain; scrollbar-width:none}
+  .a25-bento::-webkit-scrollbar{display:none}
+  .a25-bento > *{flex:0 0 42%; aspect-ratio:4 / 3; scroll-snap-align:start}
+  .a25-dots{display:flex}
+}
+@media (min-width:861px) and (max-width:1100px){ .a25-bento{gap:32px; margin:40px -40px 0; padding:0 40px; scroll-padding:0 40px} }
+@media (max-width:860px){ .a25-bento > *{flex-basis:56%} .a25 .vcard-text{padding:20px} }
+@media (max-width:600px){ .a25-bento > *{flex-basis:84%; aspect-ratio:4 / 5} }
