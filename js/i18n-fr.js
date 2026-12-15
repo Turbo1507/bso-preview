@@ -174,6 +174,7 @@ window.I18N = window.I18N || {}; window.I18N.fr = {
  "cookie.text": "Nous utilisons des cookies et le stockage local du navigateur pour retenir votre langue et vos réglages d’affichage. En cliquant sur « J’ai compris », vous nous permettez de compter les visites et de mesurer nos publicités (Meta Pixel).",
  "cookie.more": "En savoir plus sur les cookies",
  "cookie.accept": "J’ai compris",
+ "cookie.close": "Fermer",
  "sig.photo_alt": "Œuvre d’art Stella Solaris",
  "invest.photo_alt": "Coucher de soleil sur la côte de Nuanu, Bali",
  "stepsSticky.fact1": "Remboursement intégral de tous les paiements si le permis PBG n’est pas obtenu",

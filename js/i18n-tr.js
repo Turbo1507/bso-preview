@@ -174,6 +174,7 @@ window.I18N = window.I18N || {}; window.I18N.tr = {
  "cookie.text": "Dilinizi ve görüntüleme ayarlarınızı hatırlamak için çerezler ve tarayıcının yerel depolamasını kullanıyoruz. “Anladım”a tıklayarak ziyaretleri saymamıza ve reklamlarımızı ölçmemize (Meta Pixel) izin vermiş olursunuz.",
  "cookie.more": "Çerezler hakkında daha fazla bilgi",
  "cookie.accept": "Anladım",
+ "cookie.close": "Kapat",
  "sig.photo_alt": "Stella Solaris sanat eseri",
  "invest.photo_alt": "Nuanu kıyısında gün batımı, Bali",
  "stepsSticky.fact1": "PBG izni alınamazsa tüm ödemelerin tam iadesi",

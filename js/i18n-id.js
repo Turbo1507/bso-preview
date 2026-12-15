@@ -174,6 +174,7 @@ window.I18N = window.I18N || {}; window.I18N.id = {
  "cookie.text": "Kami menggunakan cookie dan penyimpanan lokal browser untuk mengingat bahasa dan pengaturan tampilan Anda. Dengan mengklik “Mengerti”, Anda mengizinkan kami menghitung kunjungan dan mengukur iklan kami (Meta Pixel).",
  "cookie.more": "Selengkapnya tentang cookie",
  "cookie.accept": "Mengerti",
+ "cookie.close": "Tutup",
  "sig.photo_alt": "Objek seni Stella Solaris",
  "invest.photo_alt": "Matahari terbenam di pesisir Nuanu, Bali",
  "stepsSticky.fact1": "Pengembalian penuh semua pembayaran jika izin PBG tidak diperoleh",

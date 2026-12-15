@@ -606,6 +606,14 @@ html.js .reveal.in{opacity:1; transform:none}
   transition:opacity .35s var(--ease), transform .35s var(--ease), visibility .35s;
 }
 .cookie-note.is-open{opacity:1; visibility:visible; transform:translateY(0)}
+/* крестик: закрыть без согласия, текст не залезает под него */
+.cookie-note p{padding-right:28px}
+.cookie-x{position:absolute; top:8px; right:8px; width:36px; height:36px; display:grid; place-items:center;
+  border:0; border-radius:8px; background:transparent; color:var(--muted); cursor:pointer;
+  -webkit-tap-highlight-color:transparent; transition:color .3s var(--ease), background-color .3s var(--ease)}
+@media (hover:hover){.cookie-x:hover{color:var(--ink); background:var(--line)}}
+.cookie-x:active{color:var(--ink); background:var(--line)}
+.cookie-x:focus-visible{outline:2px solid var(--clay); outline-offset:2px}
 .cookie-note p{font-size:13px; line-height:1.5; color:var(--muted)}
 /* кнопку иногда выдавлевало за край на широком шрифте, теперь не сжимается,
    ссылка переносится а кнопка остается справа */

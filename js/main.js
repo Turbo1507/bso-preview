@@ -13,6 +13,8 @@
     r.style.setProperty('--vh', (h / 100) + 'px');
     r.classList.toggle('vh-700', h <= 700); // вместо @media (max-height) в v2.css
     r.classList.toggle('vh-600', h <= 600);
+    // ноутбук: экран ниже 900, размеры по ширине там выходят как при масштабе 200%
+    r.classList.toggle('vh-lap', fine && innerWidth > 1024 && h <= 900);
   };
   set();
   addEventListener('resize', () => { if (fine || innerWidth !== w) { w = innerWidth; set(); } });
@@ -1100,16 +1102,23 @@ if (window.setLang) window.setLang(document.documentElement.lang || 'en');
    и уступает модалке заявки. */
 const cookieNote = document.getElementById('cookieNote');
 if (cookieNote) {
-  let accepted = false;
-  try { accepted = localStorage.getItem('bso_cookie_ok') === '1'; } catch (e) {}
-  if (!accepted) {
+  // '1' согласился, '0' закрыл крестиком: пиксель не грузим, плашку больше не показываем
+  let answered = false;
+  try { answered = localStorage.getItem('bso_cookie_ok') !== null; } catch (e) {}
+  if (!answered) {
     setTimeout(() => cookieNote.classList.add('is-open'), 1800);
-    const okBtn = document.getElementById('cookieOk');
-    if (okBtn) okBtn.addEventListener('click', () => {
+    const answer = (v) => {
       cookieNote.classList.remove('is-open');
-      try { localStorage.setItem('bso_cookie_ok', '1'); } catch (e) {}
-      if (window.bsoPixel) window.bsoPixel();
-    });
+      try { localStorage.setItem('bso_cookie_ok', v); } catch (e) {}
+      if (v === '1' && window.bsoPixel) window.bsoPixel();
+    };
+    const okBtn = document.getElementById('cookieOk');
+    if (okBtn) okBtn.addEventListener('click', () => answer('1'));
+    const xBtn = document.getElementById('cookieX');
+    if (xBtn) {
+      xBtn.addEventListener('click', () => answer('0'));
+      xBtn.addEventListener('touchstart', () => {}, { passive: true });
+    }
   }
 }
 

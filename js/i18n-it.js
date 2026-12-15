@@ -174,6 +174,7 @@ window.I18N = window.I18N || {}; window.I18N.it = {
  "cookie.text": "Usiamo i cookie e la memoria locale del browser per ricordare la tua lingua e le impostazioni di visualizzazione. Facendo clic su «Ho capito», ci permetti di contare le visite e misurare i nostri annunci (Meta Pixel).",
  "cookie.more": "Scopri di più sui cookie",
  "cookie.accept": "Ho capito",
+ "cookie.close": "Chiudi",
  "sig.photo_alt": "Opera d’arte Stella Solaris",
  "invest.photo_alt": "Tramonto sulla costa di Nuanu, Bali",
  "stepsSticky.fact1": "Rimborso integrale di tutti i pagamenti se il permesso PBG non viene ottenuto",

@@ -712,6 +712,9 @@ body{overflow-x:clip}
    белое по белому, плашка читалась пустой. */
 .cookie-note{background:var(--surface); border-color:var(--line-strong)}
 .cookie-note p{color:var(--muted)}
+.cookie-x{color:var(--muted)}
+@media (hover:hover){.cookie-x:hover{color:var(--white); background:rgba(255,255,255,.08)}}
+.cookie-x:active{color:var(--white); background:rgba(255,255,255,.08)}
 /* z-index плашки (150) выше оверлея меню (90), и она закрывала переключатель
    RU/EN. Прячем плашку, пока меню открыто. */
 body.menu-open .cookie-note{opacity:0; visibility:hidden; pointer-events:none}
@@ -1470,13 +1473,15 @@ section p:not(.lead):not(.nuanu-caption):not(.plans-from), section li, .footer-b
   #architecture .block-head-split .lead-sm{text-align:left; max-width:760px; margin-top:24px}
 }
 html body .iplan-chip, html body .iplan-count{font-size:var(--fs-label)}
-/* меню на остальных языках длиннее EN: на 1000–1199 шапка вылезала за экран, бургер до 1199 */
-@media (max-width:1199px){
+/* меню на остальных языках длиннее EN: на 1000–1279 шапка вылезала за экран, бургер до 1279 */
+@media (max-width:1279px){
   html:not([lang="en"]) .nav, html:not([lang="en"]) .header-cta .btn-ghost{display:none}
   html:not([lang="en"]) .burger{display:flex}
 }
-/* EN на 1000–1024 тоже упиралось в край — бургер до 1099 */
-@media (max-width:1099px){
+/* на 1200–1439 с прокруткой (шапка с кнопкой) меню не влезало и кнопка уходила за край */
+@media (max-width:1439px){ .nav{gap:12px} }
+/* EN на 1000–1199 тоже упиралось в край — бургер до 1199 */
+@media (max-width:1199px){
   .nav, .header-cta .btn-ghost{display:none}
   .burger{display:flex}
 }
@@ -1708,3 +1713,26 @@ html body .iplan-chip, html body .iplan-count{font-size:var(--fs-label)}
   #plans .plans-map-btn{width:56px; height:56px}
   html.vh-700 #plans .plans-map-btn{width:48px; height:48px}
 }
+
+/* ==========================================================================
+   Ноутбуки (MacBook 13" и похожие): экран ниже 900 px. Размеры считались только
+   от ширины, и на 1440×789 всё выглядело как при масштабе 200%. Здесь крупное
+   считаем и от высоты. Класс vh-lap ставит main.js (вместо @media max-height).
+   ========================================================================== */
+@media (min-width:1025px){
+  html.vh-lap{--fs-hero-sub:20px}
+  html.vh-lap body .hero-h1 .hero-title{font-size:clamp(64px, min(9.5vw, calc(var(--vh)*12.5)), 137px)}
+  html.vh-lap body section h2{font-size:clamp(32px, min(4.45vw, calc(var(--vh)*6)), 64px)}
+  html.vh-lap body .section, html.vh-lap body #villas.section, html.vh-lap body .section.villas{padding-top:80px; padding-bottom:80px}
+  html.vh-lap.vh-700 body .section, html.vh-lap.vh-700 body #villas.section, html.vh-lap.vh-700 body .section.villas{padding-top:64px; padding-bottom:64px}
+  html.vh-lap body .hero-in .btn{font-size:18px; padding:14px 24px}
+  html.vh-lap body .plans-cta-row .btn{height:auto; min-height:0}
+  /* блок от заголовка до кнопки в один экран: фото забирают остаток высоты */
+  html.vh-lap body #plans .plans-viewer{height:clamp(240px, calc(var(--vh)*100 - 460px), 600px)}
+  /* ряды бенто main.js ставит инлайном по 293px, тут делим высоту окна поровну */
+  html.vh-lap body #plans .plans-collage--bento{height:100%; grid-template-rows:1fr 1fr !important}
+  /* у фото пропорция: при ограничении высоты оно сужалось, тут ширина полная, высота от экрана */
+  html.vh-lap body #invest .invest-photo{aspect-ratio:auto; height:clamp(420px, calc(var(--vh)*100 - 260px), 900px)}
+  html.vh-lap body #architecture .min-gallery{height:clamp(360px, calc(var(--vh)*100 - 300px), 900px)}
+}
+

@@ -171,6 +171,7 @@ window.I18N = {
     "cookie.text": "Мы используем куки и локальное хранилище браузера, чтобы запомнить язык и настройки отображения. Нажав «Понятно», вы разрешаете считать посещения и измерять рекламу (Meta Pixel).",
     "cookie.more": "Подробнее об использовании cookie",
     "cookie.accept": "Понятно",
+    "cookie.close": "Закрыть",
     "sig.photo_alt": "Арт-объект Stella Solaris",
     "invest.photo_alt": "Закат над побережьем Nuanu, Бали"
   },
@@ -339,6 +340,7 @@ window.I18N = {
     "cookie.text": "We use cookies and browser local storage to remember your language and display settings. By clicking “Got it”, you allow us to count visits and measure our ads (Meta Pixel).",
     "cookie.more": "Learn more about cookies",
     "cookie.accept": "Got it",
+    "cookie.close": "Close",
     "sig.photo_alt": "Stella Solaris art object",
     "invest.photo_alt": "Sunset over the Nuanu coastline, Bali"
   }

@@ -174,6 +174,7 @@ window.I18N = window.I18N || {}; window.I18N.es = {
  "cookie.text": "Usamos cookies y el almacenamiento local del navegador para recordar tu idioma y tus ajustes de visualización. Al pulsar «Entendido», nos permites contar las visitas y medir nuestros anuncios (Meta Pixel).",
  "cookie.more": "Más sobre las cookies",
  "cookie.accept": "Entendido",
+ "cookie.close": "Cerrar",
  "sig.photo_alt": "Obra de arte Stella Solaris",
  "invest.photo_alt": "Atardecer sobre la costa de Nuanu, Bali",
  "stepsSticky.fact1": "Reembolso íntegro de todos los pagos si no se obtiene la licencia PBG",

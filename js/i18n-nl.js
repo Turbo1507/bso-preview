@@ -174,6 +174,7 @@ window.I18N = window.I18N || {}; window.I18N.nl = {
  "cookie.text": "We gebruiken cookies en de lokale opslag van de browser om je taal en weergave-instellingen te onthouden. Door op ‘Begrepen’ te klikken, sta je ons toe bezoeken te tellen en onze advertenties te meten (Meta Pixel).",
  "cookie.more": "Meer over cookies",
  "cookie.accept": "Begrepen",
+ "cookie.close": "Sluiten",
  "sig.photo_alt": "Kunstobject Stella Solaris",
  "invest.photo_alt": "Zonsondergang boven de kust van Nuanu, Bali",
  "stepsSticky.fact1": "Volledige terugbetaling van alle betalingen als de PBG-vergunning niet wordt verkregen",
