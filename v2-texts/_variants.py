@@ -23,6 +23,18 @@ for n in nums:
     js = root / 'var' / f'a{n}.js'
     if js.exists():
         h = h.replace('<script src="v2-texts/about.js', f'<script src="v2-texts/var/a{n}.js?v={js.stat().st_mtime_ns % 100000}"></script>\n<script src="v2-texts/about.js', 1)
+    cut = root / 'var' / f'a{n}.cut'
+    if cut.exists():
+        # вариант заменяет эти секции: вырезаем их и ведём ссылки на блок 2
+        for sid in cut.read_text(encoding='utf-8').split():
+            m = re.search(r'<section[^>]*id="' + sid + r'"[\s\S]*?</section>\s*', h)
+            if m: h = h[:m.start()] + h[m.end():]
+            h = h.replace('href="#' + sid + '"', 'href="#about"')
+    sig = root / 'var' / f'a{n}.sig.html'
+    if sig.exists():
+        # свой вариант блока Stella Solaris
+        m = re.search(r'<section class="section signature">[\s\S]*?</section>', h)
+        if m: h = h[:m.start()] + nb(sig.read_text(encoding='utf-8')).strip() + h[m.end():]
     out = root / f'v{n}'
     out.mkdir(exist_ok=True)
     (out / 'index.html').write_text(h, encoding='utf-8')
