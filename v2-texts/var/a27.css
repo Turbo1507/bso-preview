@@ -66,9 +66,9 @@
 
 /* Stella Solaris как отдельный юнит (ТЗ 15.12 BSO 04): башня слева, справа текст, 4 факта и три кадра интерьера */
 .a27-sig .a26-sig-text h2{font-size:clamp(32px, min(3.6vw, calc(var(--vh)*6)), 56px)}
+.a27-sig .a26-sig-text .lead{max-width:none}
 .a27-tower{object-position:58% 50%}
-.a27-eyebrow{margin:0 0 8px; font-size:var(--fs-label); letter-spacing:.12em; text-transform:uppercase; color:var(--gold-2)}
-.a27-facts{grid-template-columns:1fr 1fr; gap:12px; margin-top:24px}
+.a27-facts{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px}
 .a27-facts div{padding:16px 20px}
 .a27-facts dd{margin-top:4px}
 .a27-strip{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
@@ -76,5 +76,5 @@
 .a27-strip img{width:100%; height:100%; object-fit:cover; display:block}
 .a27-strip li::after{content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(11,12,11,.8), rgba(11,12,11,0) 55%); pointer-events:none}
 .a27-strip span{position:absolute; left:12px; right:12px; bottom:12px; z-index:1; font-size:var(--fs-label); line-height:1.3; color:var(--white)}
-@media (max-width:1100px){ .a27-sig .a26-sig-photo{order:2} .a27-strip{order:3} }
-@media (max-width:600px){ .a27-strip{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none} .a27-strip li{flex:0 0 62%; scroll-snap-align:start; max-height:none} }
+@media (max-width:1100px){ .a27-sig .a26-sig-grid{grid-template-columns:minmax(0,1fr)} .a27-sig .a26-sig-photo{order:2} .a27-strip{order:3} }
+@media (max-width:600px){ .a27-facts div{padding:16px} .a27-strip{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none} .a27-strip li{flex:0 0 62%; scroll-snap-align:start; max-height:none} }

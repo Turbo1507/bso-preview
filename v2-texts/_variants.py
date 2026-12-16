@@ -29,12 +29,16 @@ for n in nums:
         for sid in cut.read_text(encoding='utf-8').split():
             m = re.search(r'<section[^>]*id="' + sid + r'"[\s\S]*?</section>\s*', h)
             if m: h = h[:m.start()] + h[m.end():]
-            h = h.replace('href="#' + sid + '"', 'href="#about"')
+            h = h.replace('href="v2-texts/#' + sid + '"', 'href="v2-texts/#about"')
+        if 'architecture' in cut.read_text(encoding='utf-8').split():
+            h = h.replace('data-i18n="nav.architecture">Архитектура<', 'data-i18n="nav.about">О проекте<')
     sig = root / 'var' / f'a{n}.sig.html'
     if sig.exists():
         # свой вариант блока Stella Solaris
         m = re.search(r'<section class="section signature">[\s\S]*?</section>', h)
         if m: h = h[:m.start()] + nb(sig.read_text(encoding='utf-8')).strip() + h[m.end():]
+    # из-за <base> ссылки вида v2-texts/#id уводят на базовую страницу, ведём их внутрь варианта
+    h = h.replace('href="v2-texts/#', f'href="v2-texts/v{n}/#')
     out = root / f'v{n}'
     out.mkdir(exist_ok=True)
     (out / 'index.html').write_text(h, encoding='utf-8')
