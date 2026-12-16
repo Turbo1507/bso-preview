@@ -112,3 +112,4 @@
   .a27-p-bed .vcard-text p,.a27-p-court .vcard-text p{font-size:14px; line-height:1.4; margin-top:6px}
 }
 @media (min-width:1101px) and (max-width:1365px){ .a27-stat{padding:24px} }
+.a27-walk{object-position:50% 45%}
