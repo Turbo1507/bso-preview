@@ -14,7 +14,7 @@
     r.classList.toggle('vh-700', h <= 700); // вместо @media (max-height) в v2.css
     r.classList.toggle('vh-600', h <= 600);
     // ноутбук: экран ниже 900, размеры по ширине там выходят как при масштабе 200%
-    r.classList.toggle('vh-lap', fine && innerWidth > 1024 && h <= 900);
+    r.classList.toggle('vh-lap', fine && innerWidth >= 900 && innerWidth > h && h <= 900);
   };
   set();
   addEventListener('resize', () => { if (fine || innerWidth !== w) { w = innerWidth; set(); } });
