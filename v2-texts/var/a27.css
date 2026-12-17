@@ -185,3 +185,21 @@
   html body #team .team-card h3{grid-column:2; grid-row:3; margin:8px 0}
   html body #team .team-card p{grid-column:2; grid-row:4; margin:0}
 }
+
+/* «Частная территория» (Вова 17.12): фото меньше, пункты плашками 2×2 со значками */
+.pv-ic{width:28px; height:28px; color:var(--gold-1); display:block; margin-bottom:16px}
+@media (min-width:1025px){
+  html body .pv-grid{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);
+    grid-template-rows:repeat(2, clamp(170px, calc((var(--vh)*100 - 320px)/2), 260px)); gap:16px}
+  html body .pv-photo{grid-row:1 / span 2}
+  html body .pv-card{align-content:end; padding:24px 28px}
+  html body .pv-card h3{margin:0 0 6px}
+  html body .pv-card p{font-size:15px; line-height:1.45}
+  html body .pv-photo-text h3{font-size:20px}
+}
+@media (max-width:1024px){ .pv-ic{width:24px; height:24px; margin-bottom:12px} }
+@media (min-width:1025px){
+  html body .pv-card{display:flex; flex-direction:column; justify-content:flex-end}
+  html body .pv-card .pv-ic{margin:0 0 auto}
+  html body .pv-card h3{margin-top:16px}
+}
