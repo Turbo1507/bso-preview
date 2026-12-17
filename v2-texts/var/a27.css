@@ -173,3 +173,15 @@
   html body #nuanu .stat-card{display:flex; flex-direction:column; justify-content:center; padding:16px 24px}
   html body #nuanu .stat-grid-4 .stat-card .stat-v{font-size:26px}
 }
+
+/* «Команда»: квадратные фото 620px не влезали в экран — карточка горизонтальная,
+   фото слева (размер от высоты окна), текст справа по центру. */
+@media (min-width:1025px){
+  html body #team .team-card{display:grid; column-gap:28px; padding:24px; align-items:start;
+    grid-template-columns:minmax(0, min(48%, calc(var(--vh)*100 - 340px))) minmax(0,1fr);
+    grid-template-rows:1fr auto auto auto 1fr}
+  html body #team .team-photo{grid-column:1; grid-row:1 / -1; margin:0}
+  html body #team .team-role{grid-column:2; grid-row:2}
+  html body #team .team-card h3{grid-column:2; grid-row:3; margin:8px 0}
+  html body #team .team-card p{grid-column:2; grid-row:4; margin:0}
+}
