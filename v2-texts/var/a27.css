@@ -140,3 +140,36 @@
   html body #plans .plans-map-btn{padding:0 18px; font-size:15px}
   html body #plans .plans-toggle-ic{width:22px; height:22px}
 }
+
+/* токены размеров мельче на десктопе (Вова 17.12: «шрифт крупный») */
+@media (min-width:901px){
+  :root{ --fs-h3:26px; --fs-h4:20px; --fs-h5:18px; --fs-stat:26px; --fs-q:17px; --fs-tab:16px }
+}
+
+/* «Как купить» (Вова 17.12): заголовок слева, шаги справа, всё в один экран.
+   Карточки-строки: цифра 40, паддинг 20/28, без min-height 176. */
+@media (min-width:1025px){
+  html body #steps-sticky .ss-grid{grid-template-columns:minmax(300px,380px) minmax(0,1fr); gap:clamp(40px,5vw,80px)}
+  html body #steps-sticky .ss-list{gap:10px}
+  html body #steps-sticky .ss-card{min-height:0; padding:clamp(14px,calc(var(--vh)*2.2),22px) 28px; gap:24px}
+  html body #steps-sticky .ss-card .num{font-size:40px}
+  html body #steps-sticky .ss-card h3{margin:0 0 4px}
+  html body #steps-sticky .ss-head{top:100px}
+  html body #steps-sticky .ss-head .lead{margin-top:16px}
+  html body #steps-sticky .ss-facts{margin-top:20px; gap:10px}
+  html body #steps-sticky .ss-cta{margin-top:28px}
+}
+
+/* «Локация» (Вова 17.12): карта не влезала в экран. Карта слева высотой от окна
+   (2:1, пины в % — не съезжают), справа колонка из 4 карточек расстояний. */
+@media (min-width:1025px){
+  html body #nuanu .container{display:grid; column-gap:24px;
+    grid-template-columns:minmax(0, min(72%, calc((var(--vh)*100 - 300px)*2))) minmax(0,1fr)}
+  html body #nuanu h2, html body #nuanu .lead{grid-column:1 / -1}
+  html body #nuanu .nuanu-photo{grid-column:1; align-self:start}
+  html body #nuanu .nuanu-divider{display:none}
+  html body #nuanu .stat-grid-4{grid-column:2; margin-top:40px; align-self:stretch;
+    grid-template-columns:1fr; grid-auto-rows:1fr; gap:12px}
+  html body #nuanu .stat-card{display:flex; flex-direction:column; justify-content:center; padding:16px 24px}
+  html body #nuanu .stat-grid-4 .stat-card .stat-v{font-size:26px}
+}
