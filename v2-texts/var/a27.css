@@ -380,3 +380,5 @@ html body .stat-grid-4 .stat-card p, html body .ss-card .ss-card-body p{font-wei
 @media (min-width:901px){
   html body #team .team-card{grid-template-columns:minmax(0, min(34%, calc(var(--vh)*100 - 340px))) minmax(0,1fr); padding:20px}
 }
+/* галерея: кадры встают по левому краю контента, иначе «назад» останавливается на срезанном первом фото */
+@media (min-width:861px){ .gal-track{scroll-padding-left:var(--edge)} .gal-track .gal-slide{scroll-snap-align:start} }
