@@ -23,3 +23,8 @@ document.querySelectorAll('.a26-bento').forEach(function (track) {
   window.addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; build(); } });
   w = innerWidth; build();
 });
+
+/* в превью готовы RU и EN, список языков ведёт на их адреса */
+document.querySelectorAll('[data-lang-opt="ru"],[data-lang-opt="en"]').forEach(function (a) {
+  a.href = '/bso-preview/v2-texts/v27/' + (a.getAttribute('data-lang-opt') === 'en' ? 'en/' : '');
+});

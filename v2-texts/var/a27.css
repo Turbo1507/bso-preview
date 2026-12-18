@@ -19,7 +19,7 @@
 .a26-dots{display:none}
 /* главные цифры блока строкой, крупно */
 .a26-stats{display:flex; flex-wrap:wrap; gap:24px 56px; margin:24px 0 0}
-.a26-stats dt{font-family:'Prata',Georgia,serif; font-size:var(--fs-stat); line-height:1.1; color:var(--white)}
+.a26-stats dt{font-weight:500; font-size:var(--fs-stat); line-height:1.1; color:var(--white)}
 .a26-stats dd{margin:8px 0 0; font-size:var(--fs-label); line-height:1.4; color:rgba(255,255,255,.72)}
 
 @media (max-width:1100px){
@@ -42,7 +42,7 @@
 .a26-sig-text .lead{margin-top:16px; max-width:40ch}
 .a26-sig-facts{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:40px 0 0}
 .a26-sig-facts div{background:var(--surface); border-radius:var(--r-md); padding:24px}
-.a26-sig-facts dt{font-family:'Prata',Georgia,serif; font-size:var(--fs-stat); line-height:1.1; color:var(--white)}
+.a26-sig-facts dt{font-weight:500; font-size:var(--fs-stat); line-height:1.1; color:var(--white)}
 .a26-sig-facts dd{margin:8px 0 0; font-size:var(--fs-label); line-height:1.4; color:rgba(255,255,255,.72)}
 .a26-sig-small{position:relative; margin:24px 0 0; border-radius:var(--r-md); overflow:hidden; aspect-ratio:16 / 9; max-height:calc(var(--vh)*100 - 480px); min-height:200px; width:100%}
 .a26-sig-small img{width:100%; height:100%; object-fit:cover; display:block}
@@ -65,7 +65,6 @@
 .a27-bed{object-position:40% 55%}
 
 /* Stella Solaris как отдельный юнит (ТЗ 15.12 BSO 04): башня слева, справа текст, 4 факта и три кадра интерьера */
-.a27-sig .a26-sig-text h2{font-size:clamp(32px, min(3.6vw, calc(var(--vh)*6)), 56px)}
 .a27-sig .a26-sig-text .lead{max-width:none}
 .a27-tower{object-position:58% 50%}
 .a27-facts{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px}
@@ -83,7 +82,7 @@
    ПК 4×3: фото 2×2 | 83 | спальня / двор | 20 / 8 | фактура 2 | 3 мин. Телефон: лента фото, цифры плитками 2×2 под лидом */
 .a27-stat{display:flex; flex-direction:column; justify-content:flex-end; gap:8px; padding:32px;
   background:var(--surface); border-radius:var(--r-lg); box-shadow:var(--shadow-card); min-width:0}
-.a27-stat b{font-family:'Prata',Georgia,serif; font-weight:400; font-size:clamp(44px, min(4.2vw, calc(var(--vh)*7)), 72px); line-height:1; color:var(--white); white-space:nowrap}
+.a27-stat b{font-weight:500; font-size:clamp(44px, min(4.2vw, calc(var(--vh)*7)), 72px); line-height:1; color:var(--white); white-space:nowrap}
 .a27-stat span{font-size:var(--fs-label); line-height:1.4; color:rgba(255,255,255,.72)}
 @media (min-width:1101px){
   .a27 .a26-bento{grid-template-rows:repeat(3, clamp(190px, min(15vw, calc((var(--vh)*100 - 260px) / 3)), 300px)); grid-auto-rows:auto}
@@ -148,7 +147,7 @@
 
 /* «Как купить» (Вова 17.12): заголовок слева, шаги справа, всё в один экран.
    Карточки-строки: цифра 40, паддинг 20/28, без min-height 176. */
-@media (min-width:1025px){
+@media (min-width:901px){
   html body #steps-sticky .ss-grid{grid-template-columns:minmax(300px,380px) minmax(0,1fr); gap:clamp(40px,5vw,80px)}
   html body #steps-sticky .ss-list{gap:10px}
   html body #steps-sticky .ss-card{min-height:0; padding:clamp(14px,calc(var(--vh)*2.2),22px) 28px; gap:24px}
@@ -162,7 +161,7 @@
 
 /* «Локация» (Вова 17.12): карта не влезала в экран. Карта слева высотой от окна
    (2:1, пины в % — не съезжают), справа колонка из 4 карточек расстояний. */
-@media (min-width:1025px){
+@media (min-width:901px){
   html body #nuanu .container{display:grid; column-gap:24px;
     grid-template-columns:minmax(0, min(72%, calc((var(--vh)*100 - 300px)*2))) minmax(0,1fr)}
   html body #nuanu h2, html body #nuanu .lead{grid-column:1 / -1}
@@ -176,7 +175,7 @@
 
 /* «Команда»: квадратные фото 620px не влезали в экран — карточка горизонтальная,
    фото слева (размер от высоты окна), текст справа по центру. */
-@media (min-width:1025px){
+@media (min-width:901px){
   html body #team .team-card{display:grid; column-gap:28px; padding:24px; align-items:start;
     grid-template-columns:minmax(0, min(48%, calc(var(--vh)*100 - 340px))) minmax(0,1fr);
     grid-template-rows:1fr auto auto auto 1fr}
@@ -188,7 +187,7 @@
 
 /* «Частная территория» (Вова 17.12): фото меньше, пункты плашками 2×2 со значками */
 .pv-ic{width:28px; height:28px; color:var(--gold-1); display:block; margin-bottom:16px}
-@media (min-width:1025px){
+@media (min-width:901px){
   html body .pv-grid{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);
     grid-template-rows:repeat(2, clamp(170px, calc((var(--vh)*100 - 320px)/2), 260px)); gap:16px}
   html body .pv-photo{grid-row:1 / span 2}
@@ -197,9 +196,187 @@
   html body .pv-card p{font-size:15px; line-height:1.45}
   html body .pv-photo-text h3{font-size:20px}
 }
-@media (max-width:1024px){ .pv-ic{width:24px; height:24px; margin-bottom:12px} }
-@media (min-width:1025px){
+@media (max-width:900px){ .pv-ic{width:24px; height:24px; margin-bottom:12px} }
+@media (min-width:901px){
   html body .pv-card{display:flex; flex-direction:column; justify-content:flex-end}
   html body .pv-card .pv-ic{margin:0 0 auto}
   html body .pv-card h3{margin-top:16px}
+}
+
+/* Шрифт: Helvetica вместо Prata. Заголовки и цифры Medium, текст Regular, Light не используем */
+html body h2, html body h3, html body .stat-v, html body .stat-grid-4 .stat-card .stat-v, html body .final-stats .stat .stat-v, html body .plans-info h3, html body .plans-stat .v,
+html body .ss-card .num, html body .about-amen h3, html body .spec-num, html body .a26-stats dt, html body .a27-obs-facts dt{
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-weight:500}
+html body h2{letter-spacing:-.02em; text-wrap:balance}
+html body .ss-card .num, html body .stat-v, html body .plans-stat .v{letter-spacing:-.01em}
+html body section .lead, html body section p, html body footer p, html body .vcard-text p, html body .team-card p, html body .pv-card p, html body li, html body dd, html body small, html body .team-role,
+html body .plans-stat .k, html body .gal-cap{font-weight:400}
+
+/* «О проекте»: цифры низкими плашками, фото получают остаток. Сетка 8 колонок на 5 рядов в один экран */
+@media (min-width:1101px){
+  .a27 .a26-bento{grid-template-columns:repeat(8,minmax(0,1fr)); gap:16px;
+    grid-template-rows:repeat(5, clamp(80px, calc((var(--vh)*100 - 290px) / 5), 136px))}
+  .a27 .a26-hero{grid-area:1 / 1 / span 3 / span 4}
+  .a27 .a27-p-bed{grid-area:1 / 5 / span 3 / span 2}
+  .a27 .a27-s1{grid-area:1 / 7 / auto / span 2}
+  .a27 .a27-s2{grid-area:2 / 7 / auto / span 2}
+  .a27 .a27-p-duo{grid-area:4 / 1 / span 2 / span 4}
+  .a27 .a27-s3{grid-area:4 / 5 / auto / span 2}
+  .a27 .a27-s4{grid-area:5 / 5 / auto / span 2}
+  .a27 .a27-p-court{grid-area:3 / 7 / span 3 / span 2}
+  .a27 .a27-stat{flex-direction:row; align-items:center; justify-content:flex-start; gap:16px; padding:16px 24px}
+  .a27 .a27-stat b{font-size:clamp(30px, 2.4vw, 40px); letter-spacing:-.02em}
+  .a27 .a27-stat span{font-size:15px; line-height:1.25}
+}
+
+/* «Именно Бали и Nuanu»: тот же коллаж, что в «О проекте» */
+.inv-bento{display:grid; gap:16px; margin-top:40px}
+.inv-bento .vcard{height:auto; width:auto; min-height:0}
+.inv-bento .vcard::after{background:linear-gradient(to top, rgba(11,12,11,.88) 0%, rgba(11,12,11,.55) 28%, rgba(11,12,11,0) 62%)}
+.inv-bento .vcard-text p{color:var(--white)}
+.inv-sea img{object-position:72% 40%}
+.inv-city img{object-position:40% 45%}
+.inv-stat{display:flex; flex-direction:column; justify-content:flex-end; gap:12px; padding:24px 28px; min-width:0;
+  background:var(--surface); border-radius:var(--r-lg); box-shadow:var(--shadow-card)}
+.inv-stat b{font-weight:500; font-size:26px; line-height:1.1; letter-spacing:-.02em; color:var(--white)}
+.inv-stat span{font-size:15px; line-height:1.3; color:rgba(255,255,255,.72)}
+.inv-stat--gold{background-color:var(--gold-1); background-image:linear-gradient(135deg,var(--gold-1),var(--gold-2))}
+.inv-stat--gold b, .inv-stat--gold span{color:var(--on-gold)}
+@media (min-width:901px){
+  .inv-bento{grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2, clamp(190px, calc((var(--vh)*100 - 300px) / 2), 290px))}
+  .inv-sea{grid-area:1 / 1 / span 2 / span 2}
+  .inv-city{grid-area:1 / 4 / span 2 / auto}
+}
+@media (max-width:900px){
+  .inv-bento{grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:clamp(180px,48vw,360px) repeat(2,minmax(112px,auto)); gap:12px; margin-top:24px}
+  .inv-sea{grid-column:1 / -1}
+  .inv-city{grid-area:2 / 1 / span 2 / auto}
+  .inv-stat{padding:16px; gap:8px}
+  .inv-stat b{font-size:20px}
+  .inv-stat span{font-size:14px}
+}
+
+/* Observatory Suite: весь текст слева, фото справа: башня и три кадра интерьера */
+.a27-obs-ph{display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr))}
+.a27-obs-ph figure{position:relative; margin:0; min-width:0; border-radius:var(--r-lg); overflow:hidden; aspect-ratio:1; background:var(--surface)}
+.a27-obs-ph .a27-obs-main{grid-column:1 / -1; aspect-ratio:16 / 9}
+.a27-obs-ph img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.a27-obs-living{object-position:30% 55%}
+.a27-obs-bed{object-position:40% 45%}
+.a27-obs-ph figcaption{position:absolute; left:16px; right:16px; bottom:16px; z-index:1; font-size:var(--fs-label); line-height:1.25; color:var(--white)}
+.a27-obs-ph figure:not(.a27-obs-main)::after{content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(11,12,11,.82), rgba(11,12,11,0) 55%); pointer-events:none}
+.a27-obs-facts{margin:24px 0 0; display:grid; gap:12px}
+.a27-obs-facts div{display:grid; grid-template-columns:136px minmax(0,1fr); gap:16px; align-items:center; padding:20px 24px; background:var(--surface); border-radius:var(--r-md)}
+.a27-obs-facts dt{font-size:var(--fs-stat); line-height:1.1; letter-spacing:-.02em; color:var(--white); white-space:nowrap}
+.a27-obs-facts dd{margin:0; font-size:15px; line-height:1.3; color:rgba(255,255,255,.72)}
+@media (min-width:901px){
+  .a27-sig .a26-sig-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .a27-obs-ph{height:clamp(480px, calc(var(--vh)*100 - 170px), 760px); grid-template-rows:minmax(0,17fr) minmax(0,10fr)}
+  .a27-obs-ph figure, .a27-obs-ph .a27-obs-main{aspect-ratio:auto}
+}
+.a27-sig .a26-sig-text{order:1}
+.a27-obs-ph{order:2}
+@media (max-width:600px){
+  .a27-obs-facts{gap:8px; margin-top:16px}
+  .a27-obs-facts div{grid-template-columns:104px minmax(0,1fr); gap:12px; padding:14px 16px}
+  .a27-obs-facts dd{font-size:14px}
+  .a27-obs-ph{gap:8px}
+  .a27-obs-ph figure{aspect-ratio:3 / 4; border-radius:var(--r-md)}
+  .a27-obs-ph .a27-obs-main{border-radius:var(--r-lg)}
+  .a27-obs-ph figcaption{left:10px; right:10px; bottom:10px}
+}
+
+/* подпись на фото территории: плашка со значком */
+html body .pv-photo-text{left:16px; right:16px; bottom:16px; display:flex; align-items:center; gap:16px; padding:16px 20px;
+  background:rgba(19,19,19,.72); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-radius:var(--r-md)}
+html body .pv-photo-text .pv-ic{margin:0; flex:0 0 auto}
+html body .pv-photo-text h3{font-size:16px; line-height:1.25; max-width:none}
+
+/* планировки: название и характеристики мельче */
+@media (min-width:901px){
+  html body #plans .plans-info h3{font-size:22px}
+  html body #plans .plans-stat .v{font-size:18px; line-height:1.2}
+  html body #plans .plans-stat .k{font-size:13px}
+}
+
+/* галерея: стрелки по бокам, по центру высоты кадра */
+.gal-wrap{position:relative; --gal-h:clamp(300px, min(40vw, calc(var(--vh)*56)), 520px)}
+@media (min-width:861px){
+  .gal-wrap .carousel-arrow{position:absolute; z-index:3; top:calc(40px + var(--gal-h) / 2); transform:translateY(-50%);
+    width:56px; height:56px; padding:0; background:rgba(19,19,19,.78); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:var(--white)}
+  .gal-wrap .carousel-arrow:hover:not(:disabled){background:rgba(19,19,19,.94); color:var(--gold-1)}
+  .gal-wrap .carousel-arrow:disabled{opacity:0; pointer-events:none}
+  .gal-wrap #galPrev{left:16px}
+  .gal-wrap #galNext{right:16px}
+}
+
+/* низкие окна: финмодель и заявка целиком под шапкой */
+@media (min-width:901px){
+  html body .fin-card{min-height:clamp(300px, calc(var(--vh)*100 - 270px), 460px)}
+  html body .fin-card-copy h3{font-size:22px}
+  html body .final{min-height:clamp(520px, calc(var(--vh)*100 - 68px), 745px)}
+}
+html body .final-lead{text-wrap:balance}
+
+/* 901–1024: те же раскладки в один экран, что на ноутбуке */
+@media (min-width:901px) and (max-width:1024px){
+  html body #steps-sticky .ss-grid{grid-template-areas:"head list"; grid-template-columns:300px minmax(0,1fr); gap:32px}
+  html body #steps-sticky .ss-cta--desk{display:inline-flex}
+  html body #steps-sticky .ss-cta--mob{display:none}
+  html body .pv-photo{min-height:0}
+  html body .pv-card{padding:20px}
+  .a27-obs-facts div{grid-template-columns:104px minmax(0,1fr); padding:16px 20px}
+}
+@media (min-width:901px){
+  html body #team .team-card{grid-template-columns:minmax(0, min(40%, calc(var(--vh)*100 - 340px))) minmax(0,1fr); column-gap:24px}
+  html body #team .team-card p{font-size:15px; line-height:1.35}
+}
+
+/* телефон и планшет: смысловой блок в один экран, тексты не прячем */
+@media (max-width:900px){
+  .a27-obs-facts{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:16px}
+  .a27-obs-facts div{display:block; padding:12px}
+  .a27-obs-facts dt{font-size:18px}
+  .a27-obs-facts dd{margin-top:6px; font-size:13px; line-height:1.25}
+  .a27-obs-ph .a27-obs-main{aspect-ratio:2 / 1}
+  .a27-obs-ph figure{aspect-ratio:1}
+  .a27-sig .a26-sig-grid{gap:12px}
+}
+@media (max-width:760px){
+  html body section h2{font-size:28px; line-height:1.08}
+  .a27-stats-m{gap:8px}
+  .a27-stats-m div{display:flex; align-items:center; gap:10px; padding:12px 14px}
+  .a27-stats-m dd{margin:0; font-size:13px; line-height:1.2}
+  .a27 .a26-group{margin-top:8px}
+  html body .a27 .a26-bento > *{aspect-ratio:1}
+  html body #nuanu .nuanu-photo{margin-top:16px}
+  html body #nuanu .stat-grid-4{margin-top:8px; gap:8px}
+  html body #nuanu .stat-card{display:flex; align-items:baseline; gap:8px; padding:12px 14px}
+  html body #nuanu .stat-card .stat-v{margin:0; font-size:18px; white-space:nowrap}
+  html body #nuanu .stat-card p{margin:0; font-size:13px}
+  html body .pv-grid{grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:none; gap:8px; margin-top:20px}
+  html body .pv-photo{grid-column:1 / -1; grid-row:auto; min-height:0; height:clamp(140px, calc(var(--vh)*25), 200px); margin:0}
+  html body .pv-photo-text{left:8px; right:8px; bottom:8px; padding:12px 14px; gap:12px}
+  html body .pv-photo-text h3{font-size:15px}
+  html body .pv-card{display:block; padding:14px}
+  html body .pv-card .pv-ic{margin:0 0 10px; width:22px; height:22px}
+  html body .pv-card h3{font-size:15px; margin:0 0 6px}
+  html body .pv-card p{font-size:13px; line-height:1.3}
+  html body .unitgrp-card{display:grid; grid-template-columns:28px minmax(0,1fr); column-gap:14px; align-items:center; padding:14px 16px}
+  html body .unitgrp-card .card-ic{grid-row:1 / span 2; margin:0}
+  html body .unitgrp-card h3{margin:0 0 4px}
+  html body .unitgrp-card p{margin:0}
+}
+html body .stat-grid-4 .stat-card p, html body .ss-card .ss-card-body p{font-weight:400}
+@media (max-width:760px){ html body #nuanu .stat-grid-4 .stat-card{flex-direction:row; align-items:baseline; justify-content:flex-start; min-height:0} }
+@media (min-width:601px) and (max-width:900px){
+  html body #nuanu .container{display:grid; grid-template-columns:minmax(0,1fr) 180px; column-gap:16px}
+  html body #nuanu h2, html body #nuanu .lead{grid-column:1 / -1}
+  html body #nuanu .nuanu-photo{grid-column:1; margin-top:24px; align-self:start}
+  html body #nuanu .nuanu-divider{display:none}
+  html body #nuanu .stat-grid-4{grid-column:2; margin-top:24px; grid-template-columns:1fr; grid-auto-rows:1fr; gap:12px}
+  html body .pv-photo{min-height:0; height:clamp(200px, calc(var(--vh)*28), 300px)}
+}
+@media (min-width:901px){
+  html body #team .team-card{grid-template-columns:minmax(0, min(34%, calc(var(--vh)*100 - 340px))) minmax(0,1fr); padding:20px}
 }
