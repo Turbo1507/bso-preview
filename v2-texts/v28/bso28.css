@@ -1,0 +1,323 @@
+/* БСО v28: токены и компоненты. Правила и таблица в ДИЗАЙН-СИСТЕМА.md, числа брать только отсюда.
+   Файл стоит после v2.css, старые a20–a27.css к v28 не подключены. */
+:root{
+  --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s20:20px; --s24:24px; --s32:32px; --s40:40px; --s56:56px; --s80:80px;
+  --sec:80px;            /* поле секции сверху и снизу */
+  --head-gap:24px;       /* заголовок → лид */
+  --body-gap:40px;       /* шапка блока → содержимое */
+  --grid-gap:16px;       /* между карточками */
+  --pad:24px;            /* поле карточки */
+  --t-h2:40px; --l-h2:44px;
+  --t-lead:18px; --l-lead:24px;
+  --t-h3:20px; --l-h3:24px;
+  --t-body:16px; --l-body:20px;
+  --t-label:14px; --l-label:18px;
+  --t-stat:32px; --l-stat:36px;
+  --txt-2:rgba(255,255,255,.72);
+}
+@media (min-width:1600px){ :root{ --t-h2:48px; --l-h2:52px; --t-lead:20px; --l-lead:28px; --t-h3:22px; --l-h3:28px; --t-stat:36px; --l-stat:40px; --pad:28px } }
+@media (max-width:1279px){ :root{ --t-h2:36px; --l-h2:40px; --t-stat:28px; --l-stat:32px } }
+@media (min-width:901px){ html.vh-700{ --sec:64px; --body-gap:32px; --t-h2:36px; --l-h2:40px; --t-stat:28px; --l-stat:32px } }
+@media (max-width:900px){ :root{ --sec:40px; --head-gap:20px; --body-gap:32px; --grid-gap:12px; --pad:20px;
+  --t-h2:30px; --l-h2:34px; --t-lead:16px; --l-lead:22px; --t-h3:20px; --l-h3:24px; --t-body:15px; --l-body:20px; --t-stat:28px; --l-stat:32px } }
+@media (max-width:380px){ :root{ --t-h2:26px; --l-h2:30px } }
+
+/* ── база ── */
+html body section.section:not(#top):not(#contacts){padding:var(--sec) 0 !important}
+html body .b-head > *{margin:0 !important; padding:0}
+html body section h2, html body section h3, html body section .lead, html body section p, html body section li,
+html body .c-stat b, html body .c-stat span, html body .c-photo-t, html body .ct-stats b, html body .ct-stats span,
+html body .st-card .num, html body .tm-role, html body .pl-name, html body .plans-stat .k, html body .plans-stat .v{
+  font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; margin:0; text-box:trim-both cap alphabetic}
+html body section h2{font-size:var(--t-h2); line-height:var(--l-h2); font-weight:500; letter-spacing:-.02em; color:var(--white); text-wrap:balance}
+html body section .lead{font-size:var(--t-lead); line-height:var(--l-lead); font-weight:400; color:var(--txt-2); max-width:none; text-wrap:pretty}
+html body section h3{font-size:var(--t-h3); line-height:var(--l-h3); font-weight:500; letter-spacing:-.01em; color:var(--white)}
+html body section:not(#top) p:not(.lead){font-size:var(--t-body); line-height:var(--l-body); font-weight:400}
+html body section:not(#top) .btn{height:48px; min-height:48px; padding:0 24px; font-size:16px; line-height:20px; gap:8px; justify-content:center}
+.b-head{display:flex; flex-direction:column; gap:var(--head-gap); margin:0 0 var(--body-gap)}
+
+/* ── компонент: фото с подписью ── */
+.c-photo{position:relative; margin:0; min-width:0; overflow:hidden; border-radius:var(--r-lg); background:var(--surface)}
+.ob-photos .c-photo:not(.ob-main) img{object-position:50% 0}
+.c-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.c-photo:has(.c-photo-t)::after{content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to top, rgba(11,12,11,.88) 0%, rgba(11,12,11,.6) 30%, rgba(11,12,11,0) 70%)}
+.c-photo-t{position:absolute; z-index:1; left:var(--pad); right:var(--pad); bottom:var(--pad); display:flex; flex-direction:column; gap:var(--s12); color:var(--white)}
+figcaption.c-photo-t{display:block; font-size:var(--t-body); line-height:var(--l-body); font-weight:500}
+html body section .c-photo-t p{color:rgba(255,255,255,.88); font-size:15px; line-height:20px}
+
+/* ── компонент: карточка цифры, всегда столбиком ── */
+.c-stat{display:flex; flex-direction:column; justify-content:center; gap:var(--s12); min-width:0; padding:var(--s20) var(--s24);
+  background:var(--surface); border-radius:var(--r-lg)}
+.c-stat b{font-size:var(--t-stat); line-height:var(--l-stat); font-weight:500; letter-spacing:-.02em; color:var(--white); white-space:nowrap}
+.c-stat span{font-size:var(--t-label); line-height:var(--l-label); color:var(--txt-2)}
+.c-stat--gold{background-color:var(--gold-1); background-image:linear-gradient(135deg,var(--gold-1),var(--gold-2))}
+.c-stat--gold b, .c-stat--gold span{color:var(--on-gold)}
+
+/* ── компонент: строка «иконка слева, тезис и подзаголовок справа» ── */
+.c-row{display:flex; align-items:center; gap:var(--s20); min-width:0; padding:var(--s20) var(--pad); background:var(--surface); border-radius:var(--r-lg); list-style:none}
+.c-row-ic{flex:0 0 32px; width:32px; height:32px; color:var(--gold-1)}
+.c-row-t{display:flex; flex-direction:column; gap:var(--s12); min-width:0}
+html body section .c-row-t p{color:var(--txt-2)}
+
+/* ── точки ленты ── */
+.c-dots{display:none}
+.c-dots span{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.3)}
+.c-dots span.on{background:var(--white)}
+
+html body #galDots{display:flex; justify-content:center; gap:10px; margin-top:var(--s20)}
+html body #galDots span{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.3)}
+html body #galDots span.on{width:6px; background:var(--white)}
+
+/* ══ 02 О проекте ══ фото слева на всю высоту, по центру четыре цифры квадратом */
+@media (min-width:901px){
+  .ab-grid{display:grid; gap:var(--grid-gap); grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2, clamp(208px, calc((var(--vh)*100 - 280px) / 2), 320px))}
+  .ab-photos{display:contents}
+  .ab-pool{grid-area:1 / 1 / span 2 / span 2}
+  .ab-stats{grid-area:1 / 3; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:var(--grid-gap)}
+  .ab-bed{grid-area:1 / 4}
+  .ab-walk{grid-area:2 / 3}
+  .ab-court{grid-area:2 / 4}
+}
+
+/* ══ 03 Nuanu ══ */
+.nu-map-in{position:relative; aspect-ratio:2 / 1}
+.nu-map-in img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:var(--r-lg)}
+.nu-pins{position:absolute; inset:0}
+.nu-pin{position:absolute; width:0; height:0}
+.nu-chip{position:absolute; white-space:nowrap; padding:0 8px; height:24px; font-size:12px; line-height:24px; font-weight:400; color:var(--white);
+  background:rgba(19,19,19,.78); border-radius:4px}
+.nu-stem{position:absolute; left:0; width:1px; background:rgba(255,255,255,.8)}
+.nu-dot{position:absolute; left:-3px; top:-3px; width:7px; height:7px; border-radius:50%; background:var(--white)}
+.nu-pin--bso{z-index:2}
+.nu-pin--bso .nu-chip{height:32px; line-height:32px; padding:0 12px; font-size:14px; font-weight:500; background:var(--gold-2); color:var(--on-gold)}
+.nu-pin--bso .nu-stem, .nu-pin--bso .nu-dot{background:var(--gold-2)}
+@media (min-width:901px){
+  .nu-grid{display:grid; gap:var(--grid-gap); grid-template-columns:minmax(0, min(1016px, 78%, calc((var(--vh)*100 - 264px)*2))) minmax(0,1fr)}
+  .nu-stats{display:grid; grid-auto-rows:1fr; gap:var(--grid-gap)}
+}
+@media (min-width:1600px){ .nu-grid{grid-template-columns:minmax(0, min(1136px, calc((var(--vh)*100 - 264px)*2))) minmax(0,1fr)} }
+
+/* ══ 04 Observatory Suite ══ */
+.ob-grid{display:grid}
+.ob-photos{display:grid; gap:var(--grid-gap); grid-template-columns:repeat(3,minmax(0,1fr))}
+.ob-main{grid-column:1 / -1}
+html body section .ob-text{font-size:var(--t-lead); line-height:var(--l-lead); color:var(--txt-2)}
+.ob-stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--grid-gap); margin-top:var(--s32)}
+.ob-stats .c-stat:last-child{grid-column:1 / -1}
+@media (min-width:901px){
+  .ob-grid{grid-template-columns:minmax(0,5fr) minmax(0,8fr); column-gap:var(--s40); grid-template-rows:1fr auto auto 1fr}
+  .ob-head{grid-row:2; margin-bottom:var(--s24)}
+  .ob-photos{grid-column:2; grid-row:1 / span 4; height:clamp(456px, calc(var(--vh)*100 - 200px), 720px); grid-template-rows:minmax(0,2fr) minmax(0,1fr)}
+  .ob-more{grid-row:3}
+}
+
+/* ══ 05 Частная территория ══ */
+.tr-list{margin:0; padding:0}
+@media (min-width:901px){
+  .tr-grid{display:grid; gap:var(--grid-gap); grid-template-columns:minmax(0,1fr) minmax(0,1fr); height:clamp(400px, calc(var(--vh)*100 - 240px), 600px)}
+  .tr-list{display:grid; grid-auto-rows:1fr; gap:var(--grid-gap)}
+  .c-row{padding:var(--s16) var(--s32); gap:var(--s32)}
+}
+
+/* ══ 07 Планировки ══ одна сетка 4×2, параметры строкой в две линии */
+html body #plans .plans-tabs{display:flex; gap:var(--s8); margin:0 0 var(--grid-gap)}
+html body #plans .plans-tab{height:40px; min-height:40px; padding:0 16px; font-size:16px; line-height:20px; margin:0}
+html body #plans .plans-collage--bento{gap:var(--grid-gap)}
+html body #plans .pl-name{font-size:28px; line-height:32px; font-weight:500; letter-spacing:-.02em; color:var(--white); text-decoration:none}
+html body #plans .plans-stat[hidden]{display:none}
+html body #plans .plans-stat > div{display:flex; flex-direction:column; gap:var(--s12)}
+html body #plans .plans-stat .k{font-size:var(--t-label); line-height:var(--l-label); font-weight:400; letter-spacing:0; text-transform:none; color:var(--txt-2)}
+html body #plans .plans-stat .v{font-size:18px; line-height:20px; font-weight:500; letter-spacing:-.01em; color:var(--white)}
+html body #plans .plans-cta-row .btn, html body #plans .plans-map-btn, html body #plans .plans-toggle-btn--icon{height:48px; min-height:48px; margin:0; font-size:16px}
+html body #plans .plans-toggle-btn--icon{width:48px; padding:0}
+html body #plans .plans-toggle-ic{width:24px; height:24px}
+@media (min-width:901px){
+  html body #plans .plans-viewer{height:clamp(240px, calc(var(--vh)*100 - 408px), 560px)}
+  html body #plans .plans-collage--bento{height:100%; grid-template-columns:repeat(4,minmax(0,1fr)) !important; grid-template-rows:1fr 1fr !important}
+  html body #plans .plans-info{display:flex; flex-direction:row; align-items:center; gap:var(--s40); margin:var(--grid-gap) 0 0; padding:var(--s16) var(--s16) var(--s16) var(--pad); background:var(--surface); border-radius:var(--r-lg)}
+  html body #plans .plans-cta-row{display:flex; gap:var(--s8); margin:0 0 0 auto}
+  html body #plans .plans-map-btn{padding:0 20px}
+}
+@media (min-width:901px) and (max-width:1365px){ html body #plans .plans-info{gap:var(--s24)} html body #plans .plans-cta-row .btn{padding:0 16px} }
+
+/* ══ 08 Как купить ══ */
+.st-grid{display:grid}
+.st-list{display:flex; flex-direction:column; gap:var(--grid-gap); margin:0; padding:0; list-style:none}
+.st-card{display:flex; align-items:center; gap:var(--s32); padding:var(--s20) var(--s32); background:var(--surface); border-radius:var(--r-lg)}
+.st-card .num{flex:0 0 48px; font-size:var(--t-stat); line-height:var(--l-stat); font-weight:500; letter-spacing:-.02em; color:var(--gold-1)}
+.st-card-t{display:flex; flex-direction:column; gap:var(--s12)}
+html body section .st-card-t p{color:var(--txt-2)}
+.st-facts{display:flex; flex-direction:column; gap:var(--s16); margin:0; padding:0; list-style:none}
+html body section .st-facts li{position:relative; padding-left:28px; font-size:var(--t-body); line-height:var(--l-body); color:var(--txt-2)}
+.st-facts li::before{content:''; position:absolute; left:2px; top:1px; width:11px; height:6px; border:solid var(--gold-1); border-width:0 0 2px 2px; transform:rotate(-45deg)}
+.st-cta{justify-self:start}
+@media (min-width:901px){
+  .st-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr); column-gap:var(--s56); grid-template-rows:auto auto 1fr}
+  .st-head{margin-bottom:var(--s32)}
+  .st-facts{grid-column:1; grid-row:2}
+  .st-cta{grid-column:1; grid-row:3; align-self:start; margin-top:var(--s32)}
+  .st-list{grid-column:2; grid-row:1 / span 3}
+}
+
+/* ══ 09 Инвестиции ══ цифра живёт на фото, пустых плиток нет */
+.iv-grid{display:grid; gap:var(--grid-gap)}
+.iv-grid h3{color:var(--white)}
+html body section .iv-grid h3{font-size:var(--t-stat); line-height:var(--l-stat); letter-spacing:-.02em}
+@media (min-width:901px){ .iv-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); height:clamp(360px, calc(var(--vh)*100 - 280px), 520px)} }
+@media (min-width:901px) and (max-width:1440px){ html body section .iv-grid h3{font-size:28px; line-height:32px} }
+
+/* ══ 10 Финмодель ══ */
+.fi-card{position:relative; overflow:hidden; border-radius:var(--r-lg); background:var(--surface); display:flex; align-items:flex-end; height:clamp(320px, calc(var(--vh)*100 - 280px), 440px)}
+.fi-card img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; filter:blur(4px) saturate(.85); transform:scale(1.06)}
+.fi-card::after{content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(19,19,19,.96) 0%, rgba(19,19,19,.88) 34%, rgba(19,19,19,.1) 78%)}
+.fi-body{position:relative; z-index:1; width:100%; display:flex; align-items:flex-end; justify-content:space-between; gap:var(--s24); padding:var(--s32)}
+.fi-t{display:flex; flex-direction:column; gap:var(--s16)}
+html body section .fi-t p{color:rgba(255,255,255,.8)}
+
+/* ══ 11 Команда ══ */
+.tm-grid{display:grid; gap:var(--grid-gap); margin:0}
+.tm-card{display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto 1fr; column-gap:var(--s32); padding:var(--pad); background:var(--surface); border-radius:var(--r-lg)}
+.tm-photo{grid-row:1 / -1; width:208px; height:208px; border-radius:var(--r-xs); overflow:hidden; filter:grayscale(1)}
+.tm-photo img{width:100%; height:100%; object-fit:cover; display:block}
+.tm-card h3{align-self:end; padding-top:var(--s8)}
+.tm-role{display:block; margin-top:var(--s12) !important; font-size:var(--t-body); line-height:var(--l-body); font-weight:400; color:var(--txt-2)}
+.tm-card p{padding-top:var(--s24); color:var(--txt-2)}
+@media (min-width:901px){ .tm-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:901px) and (max-width:1279px){ .tm-photo{width:160px; height:160px} .tm-card{column-gap:var(--s24)} }
+
+/* ══ 12 Группа UNIT. ══ четыре этапа одной цепочки: фото процесса, под ним кто и что делает */
+.gr-grid{display:grid; gap:var(--grid-gap); margin:0; padding:0; list-style:none}
+.gr-item img{width:100%; aspect-ratio:16 / 10; object-fit:cover; display:block; border-radius:var(--r-lg)}
+.gr-t{display:flex; flex-direction:column; gap:var(--s12); padding-top:var(--s20)}
+html body section .gr-t h3{white-space:nowrap}
+html body section .gr-t p{color:var(--txt-2)}
+@media (min-width:901px){ .gr-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (min-width:901px) and (max-width:1279px){ html body section .gr-t h3{font-size:17px} }
+
+/* ══ 13 Галерея ══ */
+.gal-wrap{position:relative; --gal-h:clamp(304px, min(40vw, calc(var(--vh)*100 - 280px)), 520px)}
+html body .gal-track{margin-top:0; gap:var(--grid-gap)}
+html body .gal-slide img{height:var(--gal-h)}
+html body .gal-cap{margin-top:var(--s16); font-size:var(--t-label); line-height:var(--l-label); font-weight:400; color:var(--txt-2)}
+@media (min-width:861px){
+  .gal-track{scroll-padding-left:var(--edge)} .gal-track .gal-slide{scroll-snap-align:start}
+  .gal-wrap .carousel-arrow{position:absolute; z-index:3; top:calc(var(--gal-h) / 2); transform:translateY(-50%); width:56px; height:56px; padding:0; border:0; background:rgba(19,19,19,.78); color:var(--white)}
+  .gal-wrap .carousel-arrow:hover:not(:disabled){background:rgba(19,19,19,.94); color:var(--gold-1)}
+  .gal-wrap .carousel-arrow:disabled{opacity:0; pointer-events:none}
+  .gal-wrap #galPrev{left:16px} .gal-wrap #galNext{right:16px}
+}
+
+/* ══ 15 Контакты ══ всё по левому краю, снизу затемнение под текст */
+.ct{position:relative; overflow:hidden; display:flex; align-items:flex-end; min-height:clamp(560px, calc(var(--vh)*100 - 68px), 760px); padding:var(--sec) 0; background:#131313}
+.ct-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%}
+.ct-shade{position:absolute; inset:0; background:linear-gradient(to top, rgba(11,12,11,.94) 0%, rgba(11,12,11,.86) 48%, rgba(11,12,11,.3) 82%, rgba(11,12,11,.2) 100%)}
+.ct-in{position:relative; z-index:1; width:100%; display:flex; flex-direction:column; align-items:flex-start}
+.ct-in .b-head{margin-bottom:var(--s32)}
+html body .ct .b-head h2{max-width:900px}
+html body .ct .lead{color:rgba(255,255,255,.88)}
+.ct-stats{display:grid; gap:var(--s32); width:100%; margin-top:var(--s56)}
+.ct-stats > div{display:flex; flex-direction:column; gap:var(--s12)}
+.ct-stats b{font-size:var(--t-stat); line-height:var(--l-stat); font-weight:500; letter-spacing:-.02em; color:var(--white)}
+.ct-stats span{font-size:var(--t-body); line-height:var(--l-body); color:rgba(255,255,255,.8); max-width:340px}
+@media (min-width:901px){ .ct-stats{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+/* ══════════ телефон и планшет ══════════ */
+@media (max-width:900px){
+  .c-track{display:flex; gap:var(--grid-gap); margin:0 calc(var(--edge-m)*-1); padding:0 var(--edge-m); overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-padding:0 var(--edge-m); overscroll-behavior-x:contain; scrollbar-width:none; --edge-m:16px}
+  .c-track::-webkit-scrollbar{display:none}
+  .c-track > *{flex:0 0 84%; scroll-snap-align:start}
+  .c-dots{display:flex; justify-content:center; gap:10px; margin-top:var(--s20)}
+  .c-stat{padding:var(--s20)}
+
+  .ab-stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--grid-gap); margin-bottom:var(--grid-gap)}
+  .ab-photos > *{height:clamp(228px, calc(var(--vh)*100 - 428px), 300px)}
+
+  /* мастер-план листается вбок, подписи остаются читаемыми */
+  .nu-map{margin:0 -16px; padding:0 16px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none}
+  .nu-map::-webkit-scrollbar{display:none}
+  .nu-map-in{width:calc(var(--nu-h)*2); height:var(--nu-h); aspect-ratio:auto; --nu-h:clamp(328px, calc(var(--vh)*100 - 336px), 400px)}
+  .nu-stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--grid-gap); margin-top:var(--grid-gap)}
+
+  .ob-photos .c-photo{aspect-ratio:1}
+  .ob-photos .ob-main{aspect-ratio:3 / 2}
+  .ob-photos figcaption{left:12px; right:12px; bottom:12px; font-size:13px; line-height:16px; font-weight:400}
+  .ob-photos .c-photo:not(.ob-main) figcaption{left:10px; right:4px}
+  .ob-more{margin-top:var(--s32)}
+
+  .tr-photo{height:clamp(288px, calc(var(--vh)*100 - 356px), 440px)}
+  .tr-list{margin-top:var(--grid-gap)}
+  .tr-list .c-row{flex-direction:column; align-items:flex-start; gap:var(--s24); padding:var(--s24)}
+
+  .st-cta{margin-top:var(--s24); justify-self:stretch}
+  .st-facts{order:3; margin-top:var(--s32)}
+  .st-list{order:1} .st-cta{order:2} .st-head{order:0}
+  .st-card{gap:var(--s20); padding:var(--s20)}
+  .st-card .num{flex-basis:40px}
+
+  .iv-grid{grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:clamp(204px, calc((var(--vh)*100 - 256px) / 2), 232px)}
+  .iv-1{grid-column:1 / -1}
+  html body section .iv-grid h3{font-size:22px; line-height:26px}
+  .iv-grid .c-photo-t{left:16px; right:16px; bottom:16px}
+
+  .fi-card{height:440px}
+  .fi-body{flex-direction:column; align-items:stretch; gap:var(--s24); padding:var(--s24)}
+
+  .tm-card{grid-template-columns:96px minmax(0,1fr); grid-template-rows:auto auto auto; column-gap:var(--s20); padding:var(--s24)}
+  .tm-photo{width:96px; height:96px; grid-row:1 / span 2}
+  .tm-card h3{align-self:end; padding:0}
+  .tm-card p{grid-column:1 / -1}
+
+  /* группа: список, фото слева */
+  .gr-grid{gap:var(--s24)}
+  .gr-item{display:flex; align-items:center; gap:var(--s20)}
+  .gr-item img{flex:0 0 120px; width:120px; height:96px; aspect-ratio:auto}
+  .gr-t{padding:0}
+  html body section .gr-t h3{white-space:normal; font-size:18px; line-height:22px}
+
+  html body section .gal-track{padding:0 16px; scroll-padding:0 16px}
+  html body section .gal-slide{flex:0 0 84%; scroll-snap-align:start}
+  html body section .gal-slide img{width:100%; height:auto; aspect-ratio:4 / 5; max-height:calc(var(--vh)*64); object-fit:cover}
+  .ct{min-height:0; padding:200px 0 var(--s56)}
+  .ct .btn{width:100%}
+  .ct-stats{gap:var(--s24); margin-top:var(--s40)}
+}
+@media (min-width:601px) and (max-width:900px){
+  .c-track > *{flex-basis:44%}
+  .ab-stats, .nu-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .iv-grid{grid-auto-rows:320px}
+  .tr-photo{height:480px}
+}
+
+/* ══ 01 хиро на телефоне ══ текст одной группой внизу кадра, без пустых полей */
+@media (max-width:760px){
+  html body .hero{height:auto; min-height:0}
+  html body .hero .hero-bg{object-position:50% 50% !important}
+  html body .hero .hero-in{display:flex; flex-direction:column; justify-content:flex-end; min-height:clamp(540px, calc(var(--vh)*82), 680px); padding-top:96px; padding-bottom:24px}
+  html body .hero .hero-h1{margin:0; display:flex; flex-direction:column; gap:20px}
+  html body .hero .hero-title{font-size:84px; line-height:72px; letter-spacing:-.04em; text-box:trim-both cap alphabetic}
+  html body .hero .hero-sub{margin:0; font-size:18px; line-height:24px; text-box:trim-both cap alphabetic; max-width:280px}
+  html body .hero .hero-btns{display:grid; gap:8px; margin:24px 0 0; width:100%}
+  html body .hero .hero-btns .btn{width:100%; height:52px; min-height:52px; justify-content:center}
+  html body .hero .hero-scroll{display:none}
+}
+
+/* планировки на телефоне */
+@media (max-width:900px){
+  html body #plans .container{height:auto; min-height:0; display:block}
+  html body #plans .plans-tabs{overflow-x:auto; width:auto !important; max-width:none !important; margin:0 -16px var(--grid-gap) !important; padding:0 16px !important; scroll-padding:0 16px; scrollbar-width:none}
+  html body #plans .plans-viewer{flex:none; height:clamp(112px, calc(var(--vh)*100 - 490px), 320px) !important}
+  html body #plans .plans-info{display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; align-items:start; gap:var(--s24) var(--s16) !important; margin:var(--s20) 0 0 !important; padding:0 !important; background:none}
+  html body #plans .pl-name{grid-column:1 / span 2; align-self:end}
+  html body #plans #planPriceStat > div{flex-direction:row; align-items:baseline; justify-content:flex-end; gap:6px}
+  html body #plans .plans-cta-row{grid-column:1 / -1; display:flex; gap:var(--s8); width:100%; margin:0}
+  html body #plans .plans-cta-row .btn{flex:1 1 auto}
+}
+@media (max-width:900px){ html.vh-700 body #plans .b-head{margin-bottom:var(--s24)} }
+@media (max-width:380px){ html body #plans .plans-viewer{height:clamp(112px, calc(var(--vh)*100 - 512px), 320px) !important} }
+@media (min-width:901px) and (max-width:1599px){ .ab-grid{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.35fr) minmax(0,1fr)} }
+@media (min-width:601px) and (max-width:900px){ .ob-photos .ob-main{aspect-ratio:2 / 1} .ob-photos .c-photo:not(.ob-main){aspect-ratio:4 / 3} }
+.ab-stats .c-stat{padding:var(--s16)} html body .ab-stats .c-stat span{font-size:13px}
+@media (min-width:901px) and (max-width:1100px){ .ab-stats .c-stat{justify-content:flex-start} }
+html body .nw{white-space:nowrap; font-style:normal}
