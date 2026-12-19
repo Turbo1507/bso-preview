@@ -1,3 +1,16 @@
+/* Короткие слова и числа держим со следующим словом, чтобы не висели в конце строки. Работает для любого языка страницы */
+function bsoTypo(root) {
+  var N = '\u00a0', w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) {
+    if (!/\S \S/.test(n.data) || /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
+    var t = n.data
+      .replace(/(^|[\s\u00a0(«“])([A-Za-zА-Яа-яЁёÀ-ÿ]{1,2}|для|без|над|под|при|про|the|and|for) (?=\S)/g, '$1$2' + N)
+      .replace(/(\d) (?=[A-Za-zА-Яа-яЁё²]{1,9}(?![A-Za-zА-Яа-яЁё]))/g, '$1' + N);
+    if (t !== n.data) n.data = t;
+  }
+}
+document.querySelectorAll('section, footer').forEach(bsoTypo);
+
 /* Точки под лентами: одна на каждую позицию, до которой лента доезжает */
 document.querySelectorAll('.c-track').forEach(function (track) {
   var dots = document.getElementById(track.dataset.dots);

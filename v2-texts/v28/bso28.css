@@ -95,7 +95,7 @@ html body #galDots span.on{width:6px; background:var(--white)}
   .nu-grid{display:grid; gap:var(--grid-gap); grid-template-columns:minmax(0, min(1016px, 78%, calc((var(--vh)*100 - 264px)*2))) minmax(0,1fr)}
   .nu-stats{display:grid; grid-auto-rows:1fr; gap:var(--grid-gap)}
 }
-@media (min-width:1600px){ .nu-grid{grid-template-columns:minmax(0, min(1136px, calc((var(--vh)*100 - 264px)*2))) minmax(0,1fr)} }
+@media (min-width:1600px){ .nu-grid{grid-template-columns:minmax(0, min(1136px, calc(100% - 336px), calc((var(--vh)*100 - 264px)*2))) minmax(0,1fr)} }
 
 /* ══ 04 Observatory Suite ══ */
 .ob-grid{display:grid}
@@ -106,7 +106,7 @@ html body section .ob-text{font-size:var(--t-lead); line-height:var(--l-lead); c
 @media (min-width:901px){
   .ob-grid{grid-template-columns:minmax(0,5fr) minmax(0,8fr); column-gap:var(--s40); grid-template-rows:1fr auto auto 1fr}
   .ob-head{grid-row:2; margin-bottom:var(--s24)}
-  .ob-photos{grid-column:2; grid-row:1 / span 4; height:clamp(456px, calc(var(--vh)*100 - 200px), 720px); grid-template-rows:minmax(0,8fr) minmax(0,5fr)}
+  .ob-photos{grid-column:2; grid-row:1 / span 4; height:clamp(456px, calc(var(--vh)*100 - 200px), min(720px, 58vw)); grid-template-rows:minmax(0,8fr) minmax(0,5fr)}
   .ob-small{display:grid; gap:var(--grid-gap); grid-template-columns:repeat(3,minmax(0,1fr))}
   .ob-small .c-photo-t{left:20px; right:16px; bottom:20px} html body section .ob-small h3{font-size:18px; line-height:22px} html body section .ob-small p{font-size:14px; line-height:18px}
   .ob-stats .c-stat{padding:var(--s32)} html.vh-700 .ob-stats .c-stat{padding:var(--s24)}
@@ -118,7 +118,7 @@ html body section .tr-photo figcaption{font-size:24px; line-height:28px; letter-
 .tr-list .c-row-ic{flex-basis:36px; width:36px; height:36px}
 .tr-list{margin:0; padding:0}
 @media (min-width:901px){
-  .tr-grid{display:grid; gap:var(--grid-gap); grid-template-columns:minmax(0,1fr) minmax(0,1fr); height:clamp(400px, calc(var(--vh)*100 - 240px), 600px)}
+  .tr-grid{display:grid; gap:var(--grid-gap); grid-template-columns:minmax(0,1fr) minmax(0,1fr); height:clamp(380px, calc(var(--vh)*100 - 240px), min(600px, 52vw))}
   .tr-list{display:grid; grid-auto-rows:1fr; gap:var(--grid-gap)}
   .c-row{padding:var(--s16) var(--s32); gap:var(--s32)}
 }
@@ -243,13 +243,13 @@ html body .ct .lead{color:rgba(255,255,255,.88)}
   .nu-map-in{width:calc(var(--nu-h)*2); height:var(--nu-h); aspect-ratio:auto; --nu-h:clamp(328px, calc(var(--vh)*100 - 336px), 400px)}
   .nu-stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--grid-gap); margin-top:var(--grid-gap)}
 
-  .ob-main{aspect-ratio:3 / 2}
-  .ob-small .c-photo{height:220px}
+  .ob-main{height:clamp(152px, calc(var(--vh)*100 - 464px), 62vw)}
+  .ob-small .c-photo{height:clamp(180px, calc(var(--vh)*100 - 446px), 240px)}
   .ob-photos .c-dots{margin-top:var(--s8)}
   .ob-stats .c-stat{padding:var(--s24) var(--s20)}
   .ob-more{margin-top:var(--s32)}
 
-  .tr-photo{height:clamp(288px, calc(var(--vh)*100 - 356px), 440px)}
+  .tr-photo{height:clamp(200px, calc(var(--vh)*100 - 376px), 440px)}
   .tr-list{margin-top:var(--grid-gap)}
   .tr-list .c-row{flex-direction:column; align-items:flex-start; gap:var(--s24); padding:var(--s24)}
 
@@ -259,12 +259,12 @@ html body .ct .lead{color:rgba(255,255,255,.88)}
   .st-card{gap:var(--s20); padding:var(--s20)}
   .st-card .num{flex-basis:40px}
 
-  .iv-grid{grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:clamp(204px, calc((var(--vh)*100 - 256px) / 2), 232px)}
+  .iv-grid{grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:clamp(168px, calc((var(--vh)*100 - 262px) / 2), 232px)}
   .iv-1{grid-column:1 / -1}
   html body section .iv-grid h3{font-size:20px; line-height:24px}
   .iv-grid .c-photo-t{left:20px; right:12px; bottom:20px}
 
-  .fi-card{height:440px}
+  .fi-card{height:clamp(332px, calc(var(--vh)*100 - 230px), 440px)}
   .fi-body{flex-direction:column; align-items:stretch; gap:var(--s24); padding:var(--s24)}
 
   .tm-card{grid-template-columns:96px minmax(0,1fr); grid-template-rows:auto auto auto; column-gap:var(--s20); padding:var(--s24)}
@@ -289,8 +289,8 @@ html body .ct .lead{color:rgba(255,255,255,.88)}
 @media (min-width:601px) and (max-width:900px){
   .c-track > *{flex-basis:44%}
   .ab-stats, .nu-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .iv-grid{grid-auto-rows:320px}
-  .tr-photo{height:480px}
+  .iv-grid{grid-auto-rows:clamp(200px, calc((var(--vh)*100 - 250px) / 2), 320px)}
+  .tr-photo{height:clamp(240px, calc(var(--vh)*100 - 350px), 560px)}
 }
 
 /* ══ 01 хиро на телефоне ══ текст одной группой внизу кадра, без пустых полей */
@@ -310,7 +310,7 @@ html body .ct .lead{color:rgba(255,255,255,.88)}
 @media (max-width:900px){
   html body #plans .container{height:auto; min-height:0; display:block}
   html body #plans .plans-tabs{overflow-x:auto; width:auto !important; max-width:none !important; margin:0 -16px var(--grid-gap) !important; padding:0 16px !important; scroll-padding:0 16px; scrollbar-width:none}
-  html body #plans .plans-viewer{flex:none; height:clamp(112px, calc(var(--vh)*100 - 490px), 320px) !important}
+  html body #plans .plans-viewer{flex:none; height:clamp(120px, calc(var(--vh)*100 - 464px), 320px) !important}
   html body #plans .plans-info{display:grid; grid-template-columns:repeat(3,auto); justify-content:space-between; align-items:start; gap:var(--s24) var(--s16) !important; margin:var(--s20) 0 0 !important; padding:0 !important; background:none}
   html body #plans .pl-name{grid-column:1 / span 2; align-self:end}
   html body #plans #planPriceStat > div{flex-direction:row; align-items:baseline; justify-content:flex-end; gap:6px}
@@ -318,9 +318,9 @@ html body .ct .lead{color:rgba(255,255,255,.88)}
   html body #plans .plans-cta-row .btn{flex:1 1 auto}
 }
 @media (max-width:900px){ html.vh-700 body #plans .b-head{margin-bottom:var(--s24)} }
-@media (max-width:380px){ html body #plans .plans-viewer{height:clamp(112px, calc(var(--vh)*100 - 512px), 320px) !important} }
+@media (max-width:380px){ html body #plans .plans-viewer{height:clamp(120px, calc(var(--vh)*100 - 486px), 320px) !important} }
 @media (min-width:901px){ .ab-grid{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.35fr) minmax(0,1fr)} }
-@media (min-width:601px) and (max-width:900px){ .ob-main{aspect-ratio:5 / 2} .ob-small .c-photo{height:200px} }
+@media (min-width:601px) and (max-width:900px){ .ob-main{height:clamp(220px, calc(var(--vh)*100 - 496px), 46vw)} .ob-small .c-photo{height:clamp(180px, calc(var(--vh)*100 - 480px), 280px)} }
 @media (max-width:900px){ html body .c-stat span{font-size:13px} }
 @media (max-width:380px){ html body .c-stat{padding:var(--s16)} }
 @media (min-width:901px) and (max-width:1439px){ .ab-stats .c-stat{padding:var(--s16) var(--s20)} }
@@ -334,12 +334,11 @@ html body .ct .lead{color:rgba(255,255,255,.88)}
   html body #faq .faq-q{padding:var(--s20) var(--pad)}
   html body #faq .faq-a p{padding:var(--s20) var(--pad) var(--s12); max-width:none}
 }
-@media (min-width:901px) and (max-width:1100px){ .ab-stats .c-stat{justify-content:flex-start} }
+@media (min-width:901px) and (max-width:1100px){ .ab-stats .c-stat span{min-height:36px} .nu-grid{grid-template-columns:minmax(0, min(74%, calc((var(--vh)*100 - 264px)*2))) minmax(0,1fr)} }
 html body .nw{white-space:nowrap; font-style:normal}
 html body .footer-bottom{border-top:0}
 
 figcaption.c-photo-t:has(h3){display:flex}
-.ob-main .c-photo-t p{white-space:nowrap}
 /* крупные цифры: 02 и 03 */
 html body .ab-stats b, html body .nu-stats b{font-size:var(--t-stat-xl); line-height:var(--l-stat-xl); letter-spacing:-.03em}
 .c-stat{position:relative}
@@ -361,3 +360,74 @@ html body #plans .pl-name{color:var(--gold-line)}
 @media (min-width:901px) and (max-width:1100px){ .ob-stats .c-stat{padding:var(--s20) var(--s16)} .ob-stats b{font-size:28px; line-height:32px} }
 @media (min-width:901px) and (max-width:1279px){ html body .ab-stats .c-stat span{font-size:13px} .ab-stats .c-stat{padding:var(--s16) var(--s12)} }
 .ob-main.c-photo::after{background:linear-gradient(to top, rgba(11,12,11,.86) 0%, rgba(11,12,11,.5) 22%, rgba(11,12,11,0) 48%)}
+
+/* ══════════ устройства ══════════ */
+/* короткие тексты карточек делим на ровные строки, в длинных не оставляем одно слово */
+html body section h3, html body section .c-photo-t p, html body section .c-row-t p, html body section .st-card-t p, html body section .gr-t p, html body section .fi-t p,
+html body .ct-stats span, html body section .st-facts li, html body section figcaption, html body .ob-text, html body .faq-q span, html body footer a{text-wrap:balance}
+html body section p, html body footer p{text-wrap:pretty}
+
+/* под палец: видимый размер прежний, зона нажатия не меньше 44 */
+@media (hover:none), (max-width:900px){
+  #header .logo, .site-footer .logo, .footer-bottom a, #burger, #header .header-whatsapp, #header nav a{position:relative}
+  #header .logo::before, .site-footer .logo::before, .footer-bottom a::before, #burger::before, #header .header-whatsapp::before, #header nav a::before{content:''; position:absolute; left:-6px; right:-6px; top:50%; height:44px; transform:translateY(-50%)}
+  .footer-col ul{gap:0}
+  .footer-col a{display:flex; align-items:center; min-height:40px}
+}
+
+/* невысокое окно телефона: блок целиком на экране, поля карточек не меньше 16 */
+@media (max-width:900px){
+  html body .bso3d{height:clamp(300px, calc(var(--vh)*100 - 214px), min(118vw, 560px))}
+  html.vh-700 .b-head{margin-bottom:var(--s24)}
+  html.vh-700 .st-list{gap:var(--s8)} html.vh-700 .st-card{padding:var(--s16) var(--s20)}
+  html.vh-700 .gr-grid{gap:var(--s20)} html.vh-700 .gr-item img{height:80px}
+  html.vh-700 body #plans .plans-info{gap:var(--s16) !important}
+  html.vh-600 .tm-card{padding:var(--s20)} html.vh-600 .tm-card p{padding-top:var(--s16)}
+  html.vh-600 .ab-stats .c-stat{padding-top:var(--s16); padding-bottom:var(--s16)} html.vh-600 .ab-photos > *{height:200px}
+}
+/* узкие телефоны */
+@media (max-width:380px){ html body section:not(#top) .btn{padding:0 12px; font-size:15px} }
+@media (max-width:359px){
+  :root{--t-stat-xl:32px; --l-stat-xl:36px; --t-stat:24px; --l-stat:28px}
+  html body .c-stat{padding:var(--s16) var(--s12); justify-content:flex-start}
+  html body section:not(#top) .btn{font-size:14px}
+  html body .ct .b-head h2{font-size:32px; line-height:36px}
+  html body .hero .hero-title{font-size:72px; line-height:62px}
+  .st-card{gap:var(--s16); padding:var(--s16)}
+  html body section .c-photo-t p{font-size:14px; line-height:18px}
+}
+/* складной и малый планшет: четыре цифры в ряд без переноса подписи */
+@media (min-width:601px) and (max-width:759px){ html body .ab-stats .c-stat, html body .nu-stats .c-stat{padding:var(--s20) var(--s12)} }
+/* телефон боком: содержимое важнее высоты экрана */
+@media (max-width:960px) and (orientation:landscape) and (max-height:430px){
+  .ab-photos > *{height:240px} .tr-photo{height:300px} .fi-card{height:320px} .iv-grid{grid-template-columns:2fr 1fr 1fr; grid-auto-rows:240px} .iv-1{grid-column:auto}
+  html body .bso3d{height:280px} .ob-main{height:260px} .ob-small .c-photo{height:200px}
+  html body #plans .plans-viewer{height:220px !important}
+  html body section .gal-slide{flex-basis:44%} html body section .gal-slide img{max-height:none; height:260px; aspect-ratio:auto}
+  .ct{padding-top:80px}
+}
+/* MacBook 16" и мониторы от 1680: контент во всю ширину, как на 1920 */
+@media (min-width:1680px){ :root{--container:1680px} }
+/* план сверху вытянут по вертикали: в широкой плитке кладём его набок и показываем крупно */
+html body #plans .plans-collage-topview{container-type:size}
+@container (min-aspect-ratio:13/10){
+  html body #plans .plans-collage-topview-fg{inset:0}
+  html body #plans .plans-collage-topview-fg img{position:absolute; left:50%; top:50%; width:100cqh; height:100cqw; max-width:none; max-height:none; object-fit:contain; transform:translate(-50%,-50%) rotate(-90deg)}
+}
+/* планшет стоя: карта во всю ширину, цифры рядом под ней */
+@media (min-width:901px) and (max-width:1100px) and (orientation:portrait){
+  .nu-grid{grid-template-columns:minmax(0,1fr)}
+  .nu-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nu-stats .c-stat-ic{display:none}
+}
+@media (min-width:1280px) and (max-width:1439px){ .c-stat-ic{right:var(--s20); width:36px; height:36px; margin-top:-18px} }
+/* планшет и телефон боком: карта по ширине экрана, цифры в ряд, в планировках два кадра рядом */
+@media (min-width:601px) and (max-width:900px){
+  .nu-map{margin:0; padding:0; overflow:visible}
+  .nu-map-in{width:100%; height:auto; aspect-ratio:2 / 1}
+  .ob-stats, .ct-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ob-stats .c-stat:last-child{grid-column:auto}
+  html body #plans .plans-collage--bento .pc-bento-tile{flex:0 0 48%; width:48%; height:clamp(120px, calc(var(--vh)*100 - 464px), 320px); aspect-ratio:auto}
+  html body .ob-stats .c-stat{justify-content:flex-start}
+}
+@media (min-width:601px) and (max-width:960px) and (orientation:landscape) and (max-height:430px){ html body #plans .plans-collage--bento .pc-bento-tile{height:220px} }

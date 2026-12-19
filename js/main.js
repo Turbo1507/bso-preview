@@ -1183,7 +1183,9 @@ if (themeSwitch) {
   const tiles = () => Array.from(track.querySelectorAll('.pc-bento-tile'));
   const centerOf = t => t.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft + t.offsetWidth / 2;
   const sync = () => {
-    const c = track.scrollLeft + track.clientWidth / 2;
+    /* точка отсчёта едет от левого края к правому вместе с лентой: когда видно два кадра, первая и последняя точки тоже загораются */
+    const max = track.scrollWidth - track.clientWidth;
+    const c = track.scrollLeft + track.clientWidth * (max > 0 ? track.scrollLeft / max : 0);
     let best = 0, d = Infinity;
     tiles().forEach((t, i) => { const dd = Math.abs(centerOf(t) - c); if (dd < d) { d = dd; best = i; } });
     Array.from(dots.children).forEach((b, k) => b.classList.toggle('on', k === best));
