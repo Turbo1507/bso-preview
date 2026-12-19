@@ -4,6 +4,16 @@ global.window = {};
 await import('../js/i18n.js'); await import('../js/v2-i18n.js');
 const D = window.I18N.en;
 const T = {
+'Днём видна перфорация панелей':'Perforated panels seen by day',
+'Башня Stella Solaris':'Stella Solaris tower',
+'15 метров терракоты у входа в комплекс':'15 metres of terracotta at the entrance',
+'Вход в комплекс':'Arrival',
+'Гостей встречают у башни':'Guests are greeted by the tower',
+'Подсветка':'Evening light',
+'Вечером фасад светится изнутри':'At night the façade glows from within',
+'Каменная галерея':'Stone gallery',
+'Сад камней с метеоритом':'Rock garden with a meteorite',
+'Консьерж встречает гостью у башни Stella Solaris вечером':'A concierge greets a guest by the Stella Solaris tower in the evening',
 'Днём':'By day','Фасад':'Façade','Вечером':'At night',
 'Терракота, натуральный камень, терраццо в ванных':'Terracotta, natural stone, terrazzo in the bathrooms','Интерьер в гамме фасадов':'Interiors in the façade palette',
 'Перфорированная терракота, натуральный камень, терраццо в ванных':'Perforated terracotta, natural stone, terrazzo in the bathrooms',

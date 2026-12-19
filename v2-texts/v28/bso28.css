@@ -2,23 +2,23 @@
    Файл стоит после v2.css, старые a20–a27.css к v28 не подключены. */
 :root{
   --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s20:20px; --s24:24px; --s32:32px; --s40:40px; --s56:56px; --s80:80px;
-  --sec:60px;            /* поле секции: между блоками выходит 120, на телефоне 60 */
+  --sec:60px;            /* поле секции: между блоками выходит 120, на телефоне 80 */
   --head-gap:24px;       /* заголовок → лид */
   --body-gap:40px;       /* шапка блока → содержимое */
   --grid-gap:16px;       /* между карточками */
   --pad:24px;            /* поле карточки */
-  --t-h2:40px; --l-h2:44px;
+  --t-h2:52px; --l-h2:56px; --t-h2-xl:64px; --l-h2-xl:68px;
   --t-lead:18px; --l-lead:24px;
   --t-h3:20px; --l-h3:24px;
   --t-body:16px; --l-body:20px;
   --t-label:14px; --l-label:18px;
-  --t-stat:32px; --l-stat:36px;
+  --t-stat:40px; --l-stat:44px; --t-stat-xl:56px; --l-stat-xl:60px;
   --txt-2:rgba(255,255,255,.72);
 }
-@media (min-width:1600px){ :root{ --t-h2:48px; --l-h2:52px; --t-lead:20px; --l-lead:28px; --t-h3:22px; --l-h3:28px; --t-stat:36px; --l-stat:40px; --pad:28px } }
-@media (max-width:1279px){ :root{ --t-h2:36px; --l-h2:40px; --t-stat:28px; --l-stat:32px } }
-@media (min-width:901px){ html.vh-700{ --body-gap:32px; --t-h2:36px; --l-h2:40px; --t-stat:28px; --l-stat:32px } }
-@media (max-width:900px){ :root{ --sec:30px; --head-gap:20px; --body-gap:32px; --grid-gap:12px; --pad:20px;
+@media (min-width:1600px){ :root{ --t-h2:60px; --l-h2:64px; --t-h2-xl:72px; --l-h2-xl:76px; --t-stat-xl:64px; --l-stat-xl:68px; --t-lead:20px; --l-lead:28px; --t-h3:22px; --l-h3:28px; --t-stat:44px; --l-stat:48px; --pad:28px } }
+@media (max-width:1279px){ :root{ --t-h2:44px; --l-h2:48px; --t-h2-xl:52px; --l-h2-xl:56px; --t-stat:32px; --l-stat:36px; --t-stat-xl:40px; --l-stat-xl:44px } }
+@media (min-width:901px){ html.vh-700{ --body-gap:32px; --t-h2:40px; --l-h2:44px; --t-h2-xl:52px; --l-h2-xl:56px; --t-stat:32px; --l-stat:36px; --t-stat-xl:44px; --l-stat-xl:48px } }
+@media (max-width:900px){ :root{ --sec:40px; --t-h2-xl:36px; --l-h2-xl:40px; --t-stat-xl:36px; --l-stat-xl:40px; --head-gap:20px; --body-gap:32px; --grid-gap:12px; --pad:20px;
   --t-h2:30px; --l-h2:34px; --t-lead:16px; --l-lead:22px; --t-h3:20px; --l-h3:24px; --t-body:15px; --l-body:20px; --t-stat:28px; --l-stat:32px } }
 @media (max-width:380px){ :root{ --t-h2:26px; --l-h2:30px } }
 
@@ -29,7 +29,7 @@ html body section h2, html body section h3, html body section .lead, html body s
 html body .c-stat b, html body .c-stat span, html body .c-photo-t, html body .ct-stats b, html body .ct-stats span,
 html body .st-card .num, html body .tm-role, html body .pl-name, html body .plans-stat .k, html body .plans-stat .v{
   font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; margin:0; text-box:trim-both cap alphabetic}
-html body section h2{font-size:var(--t-h2); line-height:var(--l-h2); font-weight:500; letter-spacing:-.02em; color:var(--white); text-wrap:balance}
+html body section h2, html.vh-lap body section h2, html.vh-700 body section h2, html.vh-lap body #plans h2, html.vh-700 body #plans h2, html.vh-600 body #plans h2{font-size:var(--t-h2); line-height:var(--l-h2); font-weight:500; letter-spacing:-.02em; color:var(--white); text-wrap:balance}
 html body section .lead{font-size:var(--t-lead); line-height:var(--l-lead); font-weight:400; color:var(--txt-2); max-width:none; text-wrap:pretty}
 html body section h3{font-size:var(--t-h3); line-height:var(--l-h3); font-weight:500; letter-spacing:-.01em; color:var(--white)}
 html body section:not(#top) p:not(.lead){font-size:var(--t-body); line-height:var(--l-body); font-weight:400}
@@ -38,7 +38,6 @@ html body section:not(#top) .btn{height:48px; min-height:48px; padding:0 24px; f
 
 /* ── компонент: фото с подписью ── */
 .c-photo{position:relative; margin:0; min-width:0; overflow:hidden; border-radius:var(--r-lg); background:var(--surface)}
-.ob-photos .c-photo:not(.ob-main) img{object-position:50% 0}
 .c-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
 .c-photo:has(.c-photo-t)::after{content:''; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(to top, rgba(11,12,11,.88) 0%, rgba(11,12,11,.6) 30%, rgba(11,12,11,0) 70%)}
@@ -100,19 +99,23 @@ html body #galDots span.on{width:6px; background:var(--white)}
 
 /* ══ 04 Observatory Suite ══ */
 .ob-grid{display:grid}
-.ob-photos{display:grid; gap:var(--grid-gap); grid-template-columns:repeat(3,minmax(0,1fr))}
-.ob-main{grid-column:1 / -1}
+.ob-photos{display:grid; gap:var(--grid-gap); grid-template-columns:minmax(0,1fr)}
 html body section .ob-text{font-size:var(--t-lead); line-height:var(--l-lead); color:var(--txt-2)}
 .ob-stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--grid-gap); margin-top:var(--s32)}
 .ob-stats .c-stat:last-child{grid-column:1 / -1}
 @media (min-width:901px){
   .ob-grid{grid-template-columns:minmax(0,5fr) minmax(0,8fr); column-gap:var(--s40); grid-template-rows:1fr auto auto 1fr}
   .ob-head{grid-row:2; margin-bottom:var(--s24)}
-  .ob-photos{grid-column:2; grid-row:1 / span 4; height:clamp(456px, calc(var(--vh)*100 - 200px), 720px); grid-template-rows:minmax(0,2fr) minmax(0,1fr)}
+  .ob-photos{grid-column:2; grid-row:1 / span 4; height:clamp(456px, calc(var(--vh)*100 - 200px), 720px); grid-template-rows:minmax(0,8fr) minmax(0,5fr)}
+  .ob-small{display:grid; gap:var(--grid-gap); grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ob-small .c-photo-t{left:20px; right:16px; bottom:20px} html body section .ob-small h3{font-size:18px; line-height:22px} html body section .ob-small p{font-size:14px; line-height:18px}
+  .ob-stats .c-stat{padding:var(--s32)} html.vh-700 .ob-stats .c-stat{padding:var(--s24)}
   .ob-more{grid-row:3}
 }
 
 /* ══ 05 Частная территория ══ */
+html body section .tr-photo figcaption{font-size:24px; line-height:28px; letter-spacing:-.01em}
+.tr-list .c-row-ic{flex-basis:36px; width:36px; height:36px}
 .tr-list{margin:0; padding:0}
 @media (min-width:901px){
   .tr-grid{display:grid; gap:var(--grid-gap); grid-template-columns:minmax(0,1fr) minmax(0,1fr); height:clamp(400px, calc(var(--vh)*100 - 240px), 600px)}
@@ -214,11 +217,11 @@ html body .gal-cap{margin-top:var(--s16); font-size:var(--t-label); line-height:
 .ct-shade{position:absolute; inset:0; background:linear-gradient(to top, rgba(11,12,11,.94) 0%, rgba(11,12,11,.86) 48%, rgba(11,12,11,.3) 82%, rgba(11,12,11,.2) 100%)}
 .ct-in{position:relative; z-index:1; width:100%; display:flex; flex-direction:column; align-items:flex-start}
 .ct-in .b-head{margin-bottom:var(--s32)}
-html body .ct .b-head h2{max-width:900px}
+html body .ct .b-head h2, html.vh-lap body .ct .b-head h2, html.vh-700 body .ct .b-head h2{max-width:1120px; font-size:var(--t-h2-xl); line-height:var(--l-h2-xl)}
 html body .ct .lead{color:rgba(255,255,255,.88)}
 .ct-stats{display:grid; gap:var(--s32); width:100%; margin-top:var(--s56)}
 .ct-stats > div{display:flex; flex-direction:column; gap:var(--s12)}
-.ct-stats b{font-size:var(--t-stat); line-height:var(--l-stat); font-weight:500; letter-spacing:-.02em; color:var(--white)}
+.ct-stats b{font-size:24px; line-height:28px; font-weight:500; letter-spacing:-.02em; color:var(--white)}
 .ct-stats span{font-size:var(--t-body); line-height:var(--l-body); color:rgba(255,255,255,.8); max-width:340px}
 @media (min-width:901px){ .ct-stats{grid-template-columns:repeat(3,minmax(0,1fr))} }
 
@@ -240,10 +243,10 @@ html body .ct .lead{color:rgba(255,255,255,.88)}
   .nu-map-in{width:calc(var(--nu-h)*2); height:var(--nu-h); aspect-ratio:auto; --nu-h:clamp(328px, calc(var(--vh)*100 - 336px), 400px)}
   .nu-stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--grid-gap); margin-top:var(--grid-gap)}
 
-  .ob-photos .c-photo{aspect-ratio:1}
-  .ob-photos .ob-main{aspect-ratio:3 / 2}
-  .ob-photos figcaption{left:12px; right:12px; bottom:12px; font-size:13px; line-height:16px; font-weight:400}
-  .ob-photos .c-photo:not(.ob-main) figcaption{left:16px; right:8px; bottom:16px}
+  .ob-main{aspect-ratio:3 / 2}
+  .ob-small .c-photo{height:220px}
+  .ob-photos .c-dots{margin-top:var(--s8)}
+  .ob-stats .c-stat{padding:var(--s24) var(--s20)}
   .ob-more{margin-top:var(--s32)}
 
   .tr-photo{height:clamp(288px, calc(var(--vh)*100 - 356px), 440px)}
@@ -316,8 +319,8 @@ html body .ct .lead{color:rgba(255,255,255,.88)}
 }
 @media (max-width:900px){ html.vh-700 body #plans .b-head{margin-bottom:var(--s24)} }
 @media (max-width:380px){ html body #plans .plans-viewer{height:clamp(112px, calc(var(--vh)*100 - 512px), 320px) !important} }
-@media (min-width:901px) and (max-width:1599px){ .ab-grid{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.35fr) minmax(0,1fr)} }
-@media (min-width:601px) and (max-width:900px){ .ob-photos .ob-main{aspect-ratio:2 / 1} .ob-photos .c-photo:not(.ob-main){aspect-ratio:4 / 3} }
+@media (min-width:901px){ .ab-grid{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,1.35fr) minmax(0,1fr)} }
+@media (min-width:601px) and (max-width:900px){ .ob-main{aspect-ratio:5 / 2} .ob-small .c-photo{height:200px} }
 @media (max-width:900px){ html body .c-stat span{font-size:13px} }
 @media (max-width:380px){ html body .c-stat{padding:var(--s16)} }
 @media (min-width:901px) and (max-width:1439px){ .ab-stats .c-stat{padding:var(--s16) var(--s20)} }
@@ -334,3 +337,27 @@ html body .ct .lead{color:rgba(255,255,255,.88)}
 @media (min-width:901px) and (max-width:1100px){ .ab-stats .c-stat{justify-content:flex-start} }
 html body .nw{white-space:nowrap; font-style:normal}
 html body .footer-bottom{border-top:0}
+
+figcaption.c-photo-t:has(h3){display:flex}
+.ob-main .c-photo-t p{white-space:nowrap}
+/* крупные цифры: 02 и 03 */
+html body .ab-stats b, html body .nu-stats b{font-size:var(--t-stat-xl); line-height:var(--l-stat-xl); letter-spacing:-.03em}
+.c-stat{position:relative}
+.nu-stats .c-stat:not(.c-stat--gold) b{color:var(--gold-line)}
+:root{--gold-line:#e0b64c}
+.c-stat-ic{position:absolute; right:var(--s32); top:50%; width:48px; height:48px; margin-top:-24px; color:var(--gold-line); stroke-width:1.25}
+.c-stat--gold .c-stat-ic{color:var(--on-gold)}
+@media (min-width:1280px){ html body .ab-stats .c-stat span, html body .nu-stats .c-stat span{font-size:16px; line-height:20px} }
+@media (min-width:901px) and (max-width:1279px){ .c-stat-ic{right:var(--s20); width:32px; height:32px; margin-top:-16px} }
+@media (max-width:900px){ .c-stat-ic{display:none} html body section .tr-photo figcaption{font-size:20px; line-height:24px} }
+/* формат золотом, цена на одной линии с ним */
+html body #plans .pl-name{color:var(--gold-line)}
+@media (max-width:900px){
+  html body #plans .pl-name, html body #plans #planPriceStat{align-self:baseline}
+  html body #plans #planPriceStat{justify-self:end}
+  html body #plans #planPriceStat .v{font-size:22px; line-height:26px} html body #plans #planPriceStat .k{font-size:16px; line-height:20px}
+}
+@media (min-width:901px) and (max-width:1439px){ html body .ab-stats .c-stat span{font-size:14px; line-height:18px} .ab-stats .c-stat{padding:var(--s16)} }
+@media (min-width:901px) and (max-width:1100px){ .ob-stats .c-stat{padding:var(--s20) var(--s16)} .ob-stats b{font-size:28px; line-height:32px} }
+@media (min-width:901px) and (max-width:1279px){ html body .ab-stats .c-stat span{font-size:13px} .ab-stats .c-stat{padding:var(--s16) var(--s12)} }
+.ob-main.c-photo::after{background:linear-gradient(to top, rgba(11,12,11,.86) 0%, rgba(11,12,11,.5) 22%, rgba(11,12,11,0) 48%)}
