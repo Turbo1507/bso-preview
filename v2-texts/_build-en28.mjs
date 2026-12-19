@@ -4,6 +4,7 @@ global.window = {};
 await import('../js/i18n.js'); await import('../js/v2-i18n.js');
 const D = window.I18N.en;
 const T = {
+'Днём':'By day','Фасад':'Façade','Вечером':'At night',
 'Терракота, натуральный камень, терраццо в ванных':'Terracotta, natural stone, terrazzo in the bathrooms','Интерьер в гамме фасадов':'Interiors in the façade palette',
 'Перфорированная терракота, натуральный камень, терраццо в ванных':'Perforated terracotta, natural stone, terrazzo in the bathrooms',
 'Интерьер в той же тёплой гамме, что фасады':'Interiors in the same warm palette as the façades',
