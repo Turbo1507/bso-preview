@@ -20,7 +20,7 @@ const T = {
 'Интерьер в той же тёплой гамме, что фасады':'Interiors in the same warm palette as the façades',
 'Двор закрыт от соседей и улицы':'Screened from neighbours and the street',
 'Мастер-план Nuanu с расположением Black Sands Oasis':'Nuanu master plan showing the location of Black Sands Oasis',
-'Единственная в своём роде обсерватория в терракотовой башне Stella Solaris у входа в Black Sands Oasis':'A one-of-a-kind observatory in the terracotta Stella Solaris tower at the entrance to Black Sands Oasis',
+'Единственная в своём роде вилла в терракотовой башне Stella Solaris у входа в Black Sands Oasis':'A one-of-a-kind villa in the terracotta Stella Solaris tower at the entrance to Black Sands Oasis',
 'Башня Stella Solaris и входная группа Black Sands Oasis на закате':'Stella Solaris tower and the Black Sands Oasis entrance building at sunset',
 'Терракотовая башня Stella Solaris днём на фоне неба':'Terracotta Stella Solaris tower by day against the sky',
 'Силуэт днём':'By day',
@@ -47,7 +47,7 @@ const T = {
 'Песочные и карамельные оттенки':'Sand and caramel tones','Интерьер в той же тёплой гамме, что и терракотовые фасады':'Interiors share the warm palette of the terracotta façades',
 'Свой сад и бассейн':'Private garden and pool','Двор закрыт от соседей и улицы. Есть у каждой виллы, от 1BD до 4BD':'Screened from neighbours and the street. Every villa has one, from 1BD to 4BD',
 'Культурный кластер Nuanu: 45 гектаров у океана с единым мастер-планом':'Nuanu cultural district: 45 hectares by the ocean under a single master plan',
-'Единственная в своём роде обсерватория в терракотовой башне Stella Solaris у входа в Black Sands Oasis. Четыре уровня: от каменной галереи до спальни с окном в небо':'A one-of-a-kind observatory in the terracotta Stella Solaris tower at the entrance to Black Sands Oasis. Four levels, from a stone gallery to a bedroom with a window to the sky',
+'Единственная в своём роде вилла в терракотовой башне Stella Solaris у входа в Black Sands Oasis. Четыре уровня: от каменной галереи до спальни с окном в небо':'A one-of-a-kind villa in the terracotta Stella Solaris tower at the entrance to Black Sands Oasis. Four levels, from a stone gallery to a bedroom with a window to the sky',
 '15 м':'15 m','высота башни':'tower height','4 уровня':'4 levels','вход, галерея, гостиная, спальня':'entrance, gallery, living room, bedroom','66,24 м²':'66.24 m²','внутри башни':'inside the tower',
 'Галерея с метеоритом':'Meteorite gallery','Гостиная с телескопом':'Living room with a telescope','Спальня, «окно в небо»':'Bedroom, “window to the sky”',
 'Двор виллы за терракотовым экраном':'Villa courtyard behind a terracotta screen',
@@ -71,7 +71,7 @@ let h = readFileSync('v2-texts/v28/index.html', 'utf8').replace(/<!--[\s\S]*?-->
 h = h.replace(/(<([a-zA-Z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g, (m, o, t, k, _i, c) => !/^meta\./.test(k) && k in D ? o + D[k] + c : m);
 h = h.replace(/<[^>]*\bdata-i18n-alt="([^"]+)"[^>]*>/g, (m, k) => k in D ? m.replace(/\balt="[^"]*"/, `alt="${A(D[k])}"`) : m);
 h = h.replace(/<[^>]*\bdata-i18n-aria="([^"]+)"[^>]*>/g, (m, k) => k in D ? m.replace(/\baria-label="[^"]*"/, `aria-label="${A(D[k])}"`) : m);
-h = h.replace(/>([^<>]*[А-Яа-яЁё][^<>]*)</g, (m, t) => norm(t) in T ? `>${T[norm(t)]}<` : m);
+h = h.replace(/>([^<>]*[А-Яа-яЁё][^<>]*)</g, (m, t) => norm(t) in T ? `>${t.match(/^\s*/)[0]}${T[norm(t)]}${t.match(/\s*$/)[0]}<` : m);
 h = h.replace(/\b(alt|aria-label)="([^"]*[А-Яа-яЁё][^"]*)"/g, (m, a, t) => norm(t) in T ? `${a}="${A(T[norm(t)])}"` : m);
 h = h.replace(/<html\b[^>]*>/, '<html lang="en">').replaceAll('v2-texts/v28/#', 'v2-texts/v28/en/#')
   .replace('content="ru_RU"', 'content="en_US"').replace('blacksandsoasis.com/ru/"', 'blacksandsoasis.com/"');

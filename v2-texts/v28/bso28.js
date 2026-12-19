@@ -11,6 +11,16 @@ function bsoTypo(root) {
 }
 document.querySelectorAll('section, footer').forEach(bsoTypo);
 
+/* Единицы в плитках с цифрами мельче числа: «3 мин», «15 м», «4 уровня» */
+document.querySelectorAll('.c-stat b').forEach(function (b) {
+  var m = /^([\d.,+]+)[\s\u00a0]+(\D.*)$/.exec(b.textContent.trim());
+  if (!m) return;
+  var u = document.createElement('small');
+  u.textContent = '\u00a0' + m[2];
+  b.textContent = m[1];
+  b.appendChild(u);
+});
+
 /* Точки под лентами: одна на каждую позицию, до которой лента доезжает */
 document.querySelectorAll('.c-track').forEach(function (track) {
   var dots = document.getElementById(track.dataset.dots);

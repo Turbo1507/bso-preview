@@ -456,3 +456,27 @@ html body .hero .hero-btns .btn{height:52px; min-height:52px}
 /* ноутбук: карта и цифры Nuanu одной высоты, подпись «виллы с бассейнами» в строку */
 @media (min-width:901px) and (max-width:1100px){ .nu-stats .c-stat{padding:var(--s8) var(--s20); gap:var(--s12)} html body .ab-stats .c-stat span{white-space:nowrap; letter-spacing:-.01em} }
 html body #header .btn-header{height:40px; min-height:40px}
+
+/* Единица рядом с числом: половина кегля, не мельче 16 */
+html body .c-stat b small{font-size:max(.5em,16px); line-height:1; letter-spacing:0; font-weight:500}
+
+/* Телефон, раунд 6: строки подзаголовков ровные (переносы Босса в рамке 02), номер шага ближе к тексту */
+@media (max-width:600px){
+  #interactive-plan .lead{max-width:340px}
+  #invest .lead, #unit-group .lead, html body section .fi-t p{text-wrap:balance !important}
+  .st-card{gap:var(--s16)}
+}
+/* Планировки на телефоне: метрики чипами, подпись слева, значение справа. Высота одна на все форматы */
+@media (max-width:600px){
+  html body #plans .plans-info, html.vh-700 body #plans .plans-info{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s8) !important}
+  html body #plans .pl-name{grid-column:1; margin-bottom:var(--s8); white-space:nowrap}
+  html body #plans #planPriceStat{grid-column:2; justify-self:end; white-space:nowrap}
+  html body #plans .plans-stat:not(#planPriceStat){display:flex; align-items:center; box-sizing:border-box; min-width:0; height:36px; padding:0 var(--s12) var(--s4); background:var(--surface); border-radius:8px}
+  html body #plans .plans-stat:has(#planWho){grid-column:1 / -1}
+  html body #plans .plans-stat:not(#planPriceStat) > div{flex:1 1 auto; flex-direction:row; align-items:baseline; justify-content:space-between; gap:var(--s8)}
+  html body #plans .plans-stat:not(#planPriceStat) .k{font-size:13px; line-height:16px}
+  html body #plans .plans-stat:not(#planPriceStat) .v{font-size:15px; line-height:20px; white-space:nowrap}
+  html body #plans .plans-cta-row{margin-top:var(--s8)}
+  html body #plans .plans-viewer{height:clamp(120px, calc(var(--vh)*100 - 485px), 320px) !important}
+}
+@media (max-width:380px){ html body #plans .plans-viewer{height:clamp(108px, calc(var(--vh)*100 - 507px), 320px) !important} }

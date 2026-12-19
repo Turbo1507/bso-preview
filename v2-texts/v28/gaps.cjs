@@ -14,7 +14,7 @@ const L = { ru: [''], en: ['en/'], all: ['', 'en/'] }[process.argv[2] || 'ru'];
       const T = [...document.querySelectorAll('section :is(h1,h2,h3,h4,p,b,span,li,figcaption,a), footer :is(p,h4,a)')]
         .filter(e => e.offsetParent && [...e.childNodes].some(x => x.nodeType === 3 && x.data.trim()) && !e.closest('.nu-pins,.btn,button,[hidden],.faq-item:not(.is-open)') && !e.parentElement.closest('h1,h2,h3,p,li:not(:has(h3)),figcaption:not(:has(h3))'));
       const I = T.map(e => {
-        const c = getComputedStyle(e), g = document.createRange(); g.selectNodeContents(e);
+        const c = getComputedStyle(e), g = document.createRange(); e.querySelector('small') ? g.selectNode(e.firstChild) : g.selectNodeContents(e);
         cv.font = c.fontWeight + ' ' + c.fontSize + ' ' + c.fontFamily;
         const m = cv.measureText('Н'), k = (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
         const bs = [...new Set([...g.getClientRects()].filter(q => q.width > 1).map(q => Math.round((q.top + q.bottom) / 2 + k)))].sort((a, b) => a - b);
