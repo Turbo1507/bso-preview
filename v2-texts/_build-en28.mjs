@@ -4,9 +4,9 @@ global.window = {};
 await import('../js/i18n.js'); await import('../js/v2-i18n.js');
 const D = window.I18N.en;
 const T = {
-'лучших направлений для туризма':'travel destinations worldwide','туристов Бали Nuanu ждёт к 2030 году':'of Bali’s tourists expected in Nuanu by 2030','территории отдано под застройку':'of the land is built on',
+'направлений для туризма':'travel destinations worldwide','туристов Бали Nuanu ждёт к 2030 году':'of Bali’s tourists expected in Nuanu by 2030','территории отдано под застройку':'of the land is built on',
 'Статус резидента Nuanu':'Nuanu resident status',
-'Парки, арт-объекты и набережная, скидки на события и в ресторанах, охрана, шаттлы и приоритет в школе ProEd':'Parks, art installations and the promenade, discounts on events and in restaurants, security, shuttles and priority at ProEd school',
+'Парки, арт-объекты и набережная, скидки на события и в ресторанах, охрана, шаттлы и приоритет в школе ProEd':'Parks, art installations and the promenade, discounts on events and in\u00a0restaurants, security, shuttles and priority at ProEd school',
 'Отдельная вилла в терракотовой башне у входа в Black Sands Oasis':'A standalone villa in the terracotta tower at the entrance to Black Sands Oasis',
 'Оставить заявку':'Send a request',
 'Башня Observatory Suite и входная группа Black Sands Oasis на закате':'The Observatory Suite tower and the Black Sands Oasis entrance at sunset',
@@ -20,8 +20,8 @@ const T = {
 'Срок реализации проекта 2 года':'Project delivered in 2 years',
 '11–16% годовых':'11–16% a year','Арендный поток вилл на Бали':'Rental cash flow from Bali villas',
 'ТОП-5':'TOP 5','Бали в пятёрке лучших направлений для туризма':'Bali ranks among the top five travel destinations',
-'120 000+ визитов':'120,000+ visits','в месяц в Nuanu, поток растёт на 3% ежемесячно':'a month to Nuanu, growing 3% every month',
-'до 10%':'up to 10%','всех туристов Бали Nuanu рассчитывает принимать к 2030 году':'of all Bali tourists Nuanu expects to welcome by 2030',
+'120 000+ визитов':'120,000+ visits','в месяц в Nuanu, рост 3% ежемесячно':'a month to Nuanu, up 3% every month',
+'до 10%':'≤10%','всех туристов Бали Nuanu рассчитывает принимать к 2030 году':'of all Bali tourists Nuanu expects to welcome by 2030',
 'территории Nuanu отдано под застройку':'of Nuanu’s land is given to buildings',
 'Входная группа комплекса среди пальм':'The complex entrance among palm trees','Входная группа':'Entrance building',
 'Рабочий стол у терракотовой стены':'Desk by a terracotta wall','Зона для работы':'Work area',
