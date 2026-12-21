@@ -500,3 +500,5 @@ html body .ob-stats .c-stat:last-child{grid-column:auto}
 @media (min-width:1440px) and (max-width:1759px){ html body .ab-stats .c-stat{padding-left:var(--s20); padding-right:var(--s20)} html body .ab-stats .c-stat span{white-space:nowrap} }
 @media (min-width:1101px){ html body .st-grid{grid-template-columns:minmax(min-content,4fr) minmax(0,8fr)} html body #steps-sticky h2{white-space:nowrap} }
 html body .faq-a p{text-wrap:pretty}
+/* Кнопки: текст по центру на глаз (верх заглавной и низ хвостов «у», «д» на равном расстоянии), Босс 21.12 «ниже, чем нужно» */
+html body .btn:not(#_){padding-top:.06em !important}
