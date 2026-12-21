@@ -510,3 +510,52 @@ html body .lead-modal .btn:not(#_), html body form .btn:not(#_){height:52px; min
 @media (min-width:901px){ html.vh-700 body .nu-stats{grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); grid-auto-rows:1fr} }
 /* 01 на низком окне ноутбука первый экран целиком (было не меньше 680, кнопки уходили за край) */
 @media (min-width:901px){ html body .hero{min-height:480px} }
+
+/* ══ правки Вовы 21.12 ══ */
+/* Nuanu: справа 4 кубика 2×2, под ними статус резидента */
+.nu-side{display:flex; flex-direction:column; gap:var(--grid-gap)}
+html body .nu-side .nu-stats{margin-top:0}
+.nu-res{display:flex; flex-direction:column; gap:var(--s12); padding:var(--s24); background:var(--surface); border-radius:var(--r-lg)}
+html body section .nu-res h3{font-size:18px; line-height:22px; font-weight:500; color:var(--white)}
+html body section .nu-res p{font-size:var(--t-body); line-height:var(--l-body); color:var(--txt-2)}
+@media (min-width:901px){
+  .nu-grid{align-items:start; grid-template-columns:minmax(0, min(1016px, 68%, calc((var(--vh)*100 - 264px)*2))) minmax(0,1fr)}
+  html body .nu-stats{grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:auto}
+  html body .nu-stats .c-stat{padding:var(--s20)}
+  html body .nu-stats b{font-size:32px; line-height:36px}
+}
+@media (min-width:1600px){ .nu-grid{grid-template-columns:minmax(0, min(1136px, calc(100% - 440px), calc((var(--vh)*100 - 264px)*2))) minmax(0,1fr)} }
+@media (min-width:901px) and (max-width:1100px) and (orientation:portrait){ html body .nu-stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
+/* Observatory: кнопка заявки */
+.ob-cta{align-self:flex-start; margin-top:var(--s24)}
+/* Планировки: параметры над фото, внизу две кнопки по центру */
+html body #plans .plans-panel{display:flex; flex-direction:column}
+html body #plans .plans-viewer{position:relative}
+html body #plans .plans-toggle-btn--over{position:absolute; top:var(--s16); right:var(--s16); z-index:3; display:inline-flex; align-items:center; gap:var(--s8); height:40px; padding:0 var(--s16); border:0; border-radius:var(--r-lg); background:rgba(19,19,19,.78); color:var(--white); font:500 14px/1 inherit; font-family:inherit; cursor:pointer; transition:background .3s, color .3s; -webkit-tap-highlight-color:transparent}
+html body #plans .plans-toggle-btn--over svg{width:20px; height:20px; flex:none}
+@media (hover:hover){ html body #plans .plans-toggle-btn--over:hover{background:var(--gold-2); color:var(--on-gold)} }
+html body #plans .plans-toggle-btn--over:active{background:var(--gold-2); color:var(--on-gold)}
+html body #plans .plans-toggle-btn--over:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
+html body #plans .plans-toggle-btn--over .pt-l--open, html body #plans .plans-toggle-btn--over[aria-expanded="true"] .pt-l--closed{display:none}
+html body #plans .plans-toggle-btn--over[aria-expanded="true"] .pt-l--open{display:inline}
+html body #plans .plans-cta-row{display:flex; justify-content:center; gap:var(--s8)}
+html body #plans .plans-cta-row .btn, html body #plans .plans-map-btn{height:48px; min-height:48px; margin:0; font-size:16px}
+@media (min-width:901px){
+  html body #plans .plans-info{order:-1; margin:0 0 var(--s24); padding:0; background:none; gap:var(--s40)}
+  html body #plans .plans-stat .v{font-size:16px; line-height:20px}
+  html body #plans .plans-cta-row{margin:var(--s24) 0 0}
+  html body #plans .plans-map-btn{padding:0 24px}
+  html body #plans .plans-viewer{height:clamp(240px, calc(var(--vh)*100 - 440px), 600px)}
+}
+@media (max-width:900px){ html body #plans .plans-cta-row{margin-top:var(--s24); width:100%} }
+/* Как купить: четыре шага 2×2, пятый широкий снизу */
+@media (min-width:901px){
+  html body .st-list{display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .st-card--wide{grid-column:1 / -1}
+  html body .st-card{min-height:clamp(104px, calc((var(--vh)*100 - 300px) / 3), 160px)}
+}
+/* Почему Бали: две цифры под карточками */
+.iv-facts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--grid-gap); margin-top:var(--grid-gap)}
+@media (min-width:901px){ .iv-grid{height:clamp(280px, calc(var(--vh)*100 - 400px), 480px)} }
+/* подвал отделён от финального экрана своим фоном */
+html body .site-footer{background:var(--surface)}
