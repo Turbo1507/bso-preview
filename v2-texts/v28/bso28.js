@@ -83,28 +83,44 @@ document.querySelectorAll('.c-track').forEach(function (track) {
       it.el = e; it.cw = Math.ceil(e.firstChild.offsetWidth); it.ch = e.firstChild.offsetHeight;
       it.px = Math.round(it.x / 100 * W); it.py = Math.round(it.y / 100 * H);
     });
-    var G = 4, placed = [], dots = items.map(function (it) { return [it.px - 5, it.py - 5, it.px + 5, it.py + 5]; });
+    var G = 4, dots = items.map(function (it) { return [it.px - 5, it.py - 5, it.px + 5, it.py + 5]; });
     function hit(a, b, g) { return a[0] < b[2] + g && b[0] < a[2] + g && a[1] < b[3] + g && b[1] < a[3] + g; }
-    items.forEach(function (it, n) {
-      var best = null;
-      for (var k = 0; k < 12 && !best; k++) [-1, 1].some(function (dir) {
-        var stem = 10 + k * 8;
-        return [0, -.3, .3, -.5, .5].some(function (sh) {
-          var x = Math.max(8, Math.min(W - it.cw - 8, Math.round(it.px - it.cw / 2 + sh * (it.cw - 16))));
-          var y = dir < 0 ? it.py - stem - it.ch : it.py + stem;
-          var r = [x, y, x + it.cw, y + it.ch];
-          if (y < 8 || y + it.ch > H - 8 || x > it.px - 6 || x + it.cw < it.px + 6) return false;
-          if (placed.some(function (p) { return hit(r, p, G); }) || dots.some(function (d, j) { return j !== n && hit(r, d, 1); })) return false;
-          best = { r: r, dir: dir, stem: stem, x: x, y: y }; return true;
+    /* раскладка подписей: сначала строго, ножка не перечёркивает чужую подпись; не встали все — другой порядок */
+    function solve(order, strict) {
+      var placed = [], res = [];
+      order.forEach(function (n) {
+        var it = items[n], best = null;
+        for (var k = 0; k < 12 && !best; k++) [-1, 1].some(function (dir) {
+          var stem = 10 + k * 8;
+          return [0, -.3, .3, -.5, .5].some(function (sh) {
+            var x = Math.max(8, Math.min(W - it.cw - 8, Math.round(it.px - it.cw / 2 + sh * (it.cw - 16))));
+            var y = dir < 0 ? it.py - stem - it.ch : it.py + stem;
+            var r = [x, y, x + it.cw, y + it.ch];
+            if (y < 8 || y + it.ch > H - 8 || x > it.px - 6 || x + it.cw < it.px + 6) return false;
+            var leg = [it.px - 1, dir < 0 ? y + it.ch : it.py, it.px + 1, dir < 0 ? it.py : y];
+            if (placed.some(function (p) { return hit(r, p, G) || (strict && hit(leg, p, 1)); }) || dots.some(function (d, j) { return j !== n && hit(r, d, 1); })) return false;
+            best = { n: n, r: r, leg: leg, dir: dir, stem: stem, x: x, y: y }; return true;
+          });
         });
+        if (best) { res.push(best); placed.push(best.r, best.leg); }
       });
-      if (!best) { it.el.remove(); return; }
-      placed.push(best.r);
-      placed.push([it.px - 1, best.dir < 0 ? best.y + it.ch : it.py, it.px + 1, best.dir < 0 ? it.py : best.y]);
+      return res;
+    }
+    var base = items.map(function (_, n) { return n; }), out = solve(base, true), seed = 7;
+    for (var tr = 0; tr < 300 && out.length < items.length; tr++) {
+      var ord = base.slice();
+      for (var q = ord.length - 1; q > 1; q--) { seed = (seed * 1103515245 + 12345) % 2147483648; var m = 1 + seed % q, tmp = ord[q]; ord[q] = ord[m]; ord[m] = tmp; }
+      var alt = solve(ord, true); if (alt.length > out.length) out = alt;
+    }
+    if (out.length < items.length) { var soft = solve(base, false); if (soft.length > out.length) out = soft; }
+    var ok = {};
+    out.forEach(function (b) {
+      var it = items[b.n]; ok[b.n] = 1;
       it.el.style.left = it.px + 'px'; it.el.style.top = it.py + 'px';
-      it.el.children[0].style.left = (best.x - it.px) + 'px'; it.el.children[0].style.top = (best.y - it.py) + 'px';
-      it.el.children[1].style.height = best.stem + 'px'; it.el.children[1].style.top = (best.dir < 0 ? -best.stem : 0) + 'px';
+      it.el.children[0].style.left = (b.x - it.px) + 'px'; it.el.children[0].style.top = (b.y - it.py) + 'px';
+      it.el.children[1].style.height = b.stem + 'px'; it.el.children[1].style.top = (b.dir < 0 ? -b.stem : 0) + 'px';
     });
+    items.forEach(function (it, n) { if (!ok[n]) it.el.remove(); });
   }
   var w = -1, sync = window.__bsoSyncNuanuPins;
   window.__bsoSyncNuanuPins = function (l) { if (sync) sync(l); render(); };
@@ -113,6 +129,28 @@ document.querySelectorAll('.c-track').forEach(function (track) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
   go();
 })();
+
+/* Этажи на схеме стоят рядом, первый слева: в столбик схема не влезала в кадр по высоте */
+if (typeof buildFloorsSVG === 'function' && typeof FLOOR_LAYOUTS !== 'undefined') {
+  var bsoFloors = buildFloorsSVG;
+  buildFloorsSVG = function (layout, lang, labels) {
+    var svg = bsoFloors(layout, lang, labels);
+    var isPlan = Object.keys(FLOOR_LAYOUTS).some(function (k) { return FLOOR_LAYOUTS[k].plan === layout; });
+    if (!isPlan) return svg;
+    var a = layout.f1, b = layout.f2, gap = 120, H = Math.max(a.h, b.h), im = svg.querySelectorAll('image');
+    var names = FLOOR_LABEL_TEXT[lang] || { f1: window.bsoT('floor.f1'), f2: window.bsoT('floor.f2') };
+    svg.querySelectorAll('text').forEach(function (x) { x.remove(); });
+    [[im[1], a, 0, names.f1], [im[0], b, a.w + gap, names.f2]].forEach(function (r) {
+      r[0].setAttribute('x', r[2]); r[0].setAttribute('y', H - r[1].h);
+      var x = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      x.setAttribute('x', r[2] + r[1].w / 2); x.setAttribute('y', H + 64);
+      x.setAttribute('text-anchor', 'middle'); x.textContent = r[3];
+      svg.appendChild(x);
+    });
+    svg.setAttribute('viewBox', '0 0 ' + (a.w + b.w + gap) + ' ' + (H + 76));
+    return svg;
+  };
+}
 
 /* Планировки: у студии та же сетка 4×2, что у остальных форматов */
 if (typeof COLLAGE_LAYOUTS !== 'undefined') {
@@ -136,4 +174,19 @@ document.querySelectorAll('[data-lang-opt="ru"],[data-lang-opt="en"]').forEach(f
   if (!s) return;
   var src = s.getAttribute('src') || '';
   if (/^assets\/hero-tour/.test(src)) { s.setAttribute('src', 'v2-texts/v28/opt/' + src.replace('-2.mp4', '-3.mp4')); v.poster = 'v2-texts/v28/opt/assets/hero-tour-poster-mobile-3.jpg'; v.load(); v.play().catch(function () {}); }
+})();
+
+/* Планировки для скринридера: выбранный формат, что покажет кнопка, название схемы */
+(function () {
+  var btn = document.getElementById('plansToggleBtn'), tabs = document.getElementById('plansTabs'), box = document.getElementById('plansTogglePanel');
+  if (!btn || !tabs || !box) return;
+  function sync() {
+    var open = btn.getAttribute('aria-expanded') === 'true', tip = btn.querySelector(open ? '.pt-tip--open' : '.pt-tip--closed');
+    tabs.querySelectorAll('.plans-tab').forEach(function (t) { t.setAttribute('aria-pressed', t.classList.contains('is-active') || t.classList.contains('active') ? 'true' : 'false'); });
+    if (tip) btn.setAttribute('aria-label', tip.textContent);
+    var svg = box.querySelector('svg.plan-floors-svg'), n = document.getElementById('planName');
+    if (svg && n) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', n.textContent); }
+  }
+  [btn, tabs].forEach(function (e) { e.addEventListener('click', function () { setTimeout(sync, 0); }); });
+  sync();
 })();

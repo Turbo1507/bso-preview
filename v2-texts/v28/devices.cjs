@@ -54,7 +54,7 @@ const D = [
         if (!own.length) continue;
         const c = getComputedStyle(e), fs = parseFloat(c.fontSize), t = e.textContent.replace(/\s+/g, ' ').trim(), r = R(e);
         if (fs < 12 && !seen.has('m' + t)) { seen.add('m' + t); o.push('мелко ' + fs + ' «' + t.slice(0, 18) + '»'); }
-        if (!e.closest('.c-track,.gal-track,.nu-map,.plans-tabs,.plans-viewer') && (r.right > innerWidth - 6 || r.left < 6)) o.push('к краю «' + t.slice(0, 20) + '» ' + Math.round(r.left) + '–' + Math.round(r.right));
+        if (getComputedStyle(e).visibility !== 'hidden' && !e.closest('.c-track,.gal-track,.nu-map,.plans-tabs,.plans-viewer') && (r.right > innerWidth - 6 || r.left < 6)) o.push('к краю «' + t.slice(0, 20) + '» ' + Math.round(r.left) + '–' + Math.round(r.right));
         if (e.scrollWidth > e.clientWidth + 2 && c.display !== 'inline' && !e.closest('.nu-pins')) o.push('не влез «' + t.slice(0, 20) + '»');
         if (t.length < 12) continue;
         const g = document.createRange(), lines = [];
