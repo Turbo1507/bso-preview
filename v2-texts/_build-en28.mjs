@@ -17,7 +17,7 @@ const T = {
 "Башня у входа в комплекс":"The tower at the entrance",
 "Гостей встречает консьерж, вечером фасад светится изнутри":"A concierge greets guests, and the façade glows from within at night",
 "Студии и пентхаусы 31 м², виллы с бассейном от 71 до 160 м²":"Studios and penthouses of 31 m², pool villas from 71 to 160 m²",
-"№1 в мире":"No. 1 worldwide",
+"№1 в мире":"World No. 1",
 "Бали среди туристических направлений 2026 года, Tripadvisor":"Bali among 2026 travel destinations, Tripadvisor",
 "в месяц в Nuanu, +3% ежемесячно. К 2030 году здесь ждут до 10% туристов Бали":"a month to Nuanu, up 3% monthly. By 2030 it hopes to draw up to 10% of Bali’s tourists",
 "Пальмы и сад у терракотовой стены":"Palms and a garden by a terracotta wall",
