@@ -4,6 +4,12 @@ global.window = {};
 await import('../js/i18n.js'); await import('../js/v2-i18n.js');
 const D = window.I18N.en;
 const T = {
+'Башня Observatory Suite вечером, консьерж встречает гостью у входа':'The Observatory Suite tower in the evening, a concierge greets a guest at the entrance',
+'Гостиная Observatory Suite: телескоп, перфорированные стены и оникс':'Observatory Suite living room: a telescope, perforated walls and onyx',
+'Гостиная':'Living room','Телескоп и стена из оникса':'A telescope and an onyx wall',
+'Спальня Observatory Suite с окном в небо':'Observatory Suite bedroom with a skylight',
+'Спальня':'Bedroom','Окно в небо над кроватью':'A skylight above the bed',
+'Двор у ресепшена с площадкой для петанка':'The reception courtyard with a pétanque court','Двор у ресепшена':'Reception courtyard',
 'направлений для туризма':'travel destinations worldwide','туристов Бали Nuanu ждёт к 2030 году':'of Bali’s tourists expected in Nuanu by 2030','территории отдано под застройку':'of the land is built on',
 'Статус резидента Nuanu':'Nuanu resident status',
 'Парки, арт-объекты и набережная, скидки на события и в ресторанах, охрана, шаттлы и приоритет в школе ProEd':'Parks, art installations and the promenade, discounts on events and in\u00a0restaurants, security, shuttles and priority at ProEd school',
