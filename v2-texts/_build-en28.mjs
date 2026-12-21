@@ -48,7 +48,7 @@ const T = {
 'Свой сад и бассейн':'Private garden and pool','Двор закрыт от соседей и улицы. Есть у каждой виллы, от 1BD до 4BD':'Screened from neighbours and the street. Every villa has one, from 1BD to 4BD',
 'Культурный кластер Nuanu: 45 гектаров у океана с единым мастер-планом':'Nuanu cultural district: 45 hectares by the ocean under a single master plan',
 'Единственная в своём роде вилла в терракотовой башне Stella Solaris у входа в Black Sands Oasis. Четыре уровня: от каменной галереи до спальни с окном в небо':'A one-of-a-kind villa in the terracotta Stella Solaris tower at the entrance to Black Sands Oasis. Four levels, from a stone gallery to a bedroom with a window to the sky',
-'15 м':'15 m','высота башни':'tower height','66 м²':'66 m²','площадь виллы':'villa area','от входа до спальни':'from entrance to bedroom','4 уровня':'4 levels','вход, галерея, гостиная, спальня':'entrance, gallery, living room, bedroom','66,24 м²':'66.24 m²','внутри башни':'inside the tower',
+'15 м':'15 m','высота башни':'tower height','от входа до кровли':'entrance to roof','4 уровня':'4 levels','вход, галерея, гостиная, спальня':'entrance, gallery, living room, bedroom','66,24 м²':'66.24 m²','внутри башни':'inside the tower',
 'Галерея с метеоритом':'Meteorite gallery','Гостиная с телескопом':'Living room with a telescope','Спальня, «окно в небо»':'Bedroom, “window to the sky”',
 'Двор виллы за терракотовым экраном':'Villa courtyard behind a terracotta screen',
 'Свой двор и бассейн':'Private courtyard and pool','У каждой виллы забор, сад и бассейн. Двор закрыт от соседей и улицы':'Every villa has a fence, garden and pool. The courtyard is screened from neighbours and the street',

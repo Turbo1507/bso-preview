@@ -487,3 +487,16 @@ html body .c-stat b small{font-size:max(.5em,16px); line-height:1; letter-spacin
   html body .hero .hero-btns .btn-white:not(#_) > svg{grid-column:3; grid-row:1; justify-self:start}
   html body .hero .hero-btns .btn-ghost:not(#_) > svg{grid-column:1; grid-row:1; justify-self:end}
 }
+/* 04: два чипа, только то, что видно снаружи (Босс 21.12) */
+html body .ob-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .ob-stats .c-stat:last-child{grid-column:auto}
+/* Поля по бокам на ноутбуках: 40 на 1100, 60 на 1280, 80 на 1440 и до 1760 (Босс 21.12: «видит всё вплотную») */
+@media (min-width:1101px) and (max-width:1759px){
+  :root{--side:clamp(40px, calc(12.5vw - 100px), 80px)}
+  html body .container{padding-left:var(--side); padding-right:var(--side)}
+  html body .gal-track{--edge:max(var(--side), calc((100% - var(--container)) / 2 + var(--side))); padding-right:var(--side)}
+  html body .hero .hero-scroll{right:max(var(--side), calc((100% - var(--container)) / 2 + var(--side)))}
+}
+@media (min-width:1440px) and (max-width:1759px){ html body .ab-stats .c-stat{padding-left:var(--s20); padding-right:var(--s20)} html body .ab-stats .c-stat span{white-space:nowrap} }
+@media (min-width:1101px){ html body .st-grid{grid-template-columns:minmax(min-content,4fr) minmax(0,8fr)} html body #steps-sticky h2{white-space:nowrap} }
+html body .faq-a p{text-wrap:pretty}
