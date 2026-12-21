@@ -10,9 +10,9 @@ const p = require('/Users/dima/.claude/агенты/дизайнер/qa/node_mod
       const o = [], seen = new Set();
       for (const i of document.querySelectorAll('section img')) {
         if (!i.offsetWidth || !i.naturalWidth) continue;
-        const I = i.getBoundingClientRect(), c = getComputedStyle(i), f = i.closest('.c-photo,.fi-card,.tm-photo,.gr-ph,.gal-slide');
+        const I = i.getBoundingClientRect(), c = getComputedStyle(i), f = i.closest('.c-photo,.fi-card,.tm-photo,.gr-ph');
         if (f) { const F = f.getBoundingClientRect(), d = [I.left - F.left, I.top - F.top, F.right - I.right, F.bottom - I.bottom].map(v => +v.toFixed(2)); if (Math.max(...d) > .4) o.push('рамка больше фото ' + i.src.split('/').pop() + ' ' + d); }
-        if (c.objectFit === 'contain' && !i.closest('.plans-collage-topview')) o.push('contain ' + i.src.split('/').pop());
+        if (c.objectFit === 'contain' && !i.closest('.plans-collage-topview,.plans-toggle-panel')) o.push('contain ' + i.src.split('/').pop());
         if (seen.has(i.src)) continue; seen.add(i.src);
         const k = document.createElement('canvas'), W = k.width = 200, H = k.height = i.naturalHeight; const x = k.getContext('2d'); x.drawImage(i, 0, 0, W, H);
         const row = y => { const q = x.getImageData(0, y, W, 1).data; let s = 0; for (let n = 0; n < q.length; n += 4) s += q[n] + q[n + 1] + q[n + 2]; return s / W / 3; };

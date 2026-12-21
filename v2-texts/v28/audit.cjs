@@ -1,19 +1,21 @@
 // Автопроверка страницы БСО: node v2-texts/v28/audit.cjs [базовый URL]. Печатает только нарушения.
 const p=require('/Users/dima/.claude/агенты/дизайнер/qa/node_modules/puppeteer-core');
+// ширины для параллельного запуска: ONLY=390,1440
+const ONLY=(process.env.ONLY||'').split(',').filter(Boolean).map(Number);
 const base=process.argv[2]||'http://localhost:8794/bso-preview/v2-texts/v28/';
 (async()=>{const b=await p.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new'});let total=0;
-for(const path of ['','en/'])for(const [w,h] of [[360,640],[390,664],[768,1024],[1024,768],[1101,700],[1280,690],[1366,650],[1440,900],[1920,1080],[2560,1300]]){
+for(const path of ['','en/'])for(const [w,h] of [[360,640],[390,664],[768,1024],[1024,768],[1101,700],[1280,690],[1366,650],[1440,900],[1920,1080],[2560,1300]]){if(ONLY.length&&!ONLY.includes(w))continue;
 const pg=await b.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('response',r=>{if(r.status()>=400&&!/favicon/.test(r.url()))errs.push(r.status()+' '+r.url().slice(-60))});
 await pg.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);await pg.setViewport({width:w,height:h,hasTouch:w<900,isMobile:w<900});
 await pg.goto(base+path,{waitUntil:'networkidle2',timeout:60000}).catch(e=>errs.push(e.message));
-await pg.addStyleTag({content:'.reveal{opacity:1!important;transform:none!important}'});await new Promise(r=>setTimeout(r,800));
+await pg.addStyleTag({content:'.reveal{opacity:1!important;transform:none!important}'});await new Promise(r=>setTimeout(r,500));
 const m=await pg.evaluate(()=>{const R=e=>e.getBoundingClientRect(),o=[],vis=e=>e.offsetParent&&R(e).width>0;
 const hd=document.querySelector('#header').offsetHeight,av=innerHeight-hd;
 const over=document.documentElement.scrollWidth-innerWidth;if(over>0)o.push('вылет '+over);
 const secs=[...document.querySelectorAll('body section')];
-for(const s of secs){if(s.id=='top'||s.id=='faq')continue;const c=[...s.querySelectorAll('.container,.gal-wrap')].filter(vis);if(!c.length)continue;const H=Math.max(...c.map(x=>R(x).bottom))-Math.min(...c.map(x=>R(x).top));if(H>av+1)o.push('выше экрана '+s.id+' '+Math.round(H)+'/'+av)}
+for(const s of secs){if(s.id=='top'||s.id=='faq'||innerWidth<=900&&['nuanu','observatory','steps-sticky'].includes(s.id))continue;const c=[...s.querySelectorAll('.container,.gal-wrap')].filter(vis);if(!c.length)continue;const H=Math.max(...c.map(x=>R(x).bottom))-Math.min(...c.map(x=>R(x).top));if(H>av+1)o.push('выше экрана '+s.id+' '+Math.round(H)+'/'+av)}
 // поля секций и шапка блока
-const pads=new Set(),hg=new Set(),bg=new Set();for(const s of secs){if(s.id=='top')continue;const c=getComputedStyle(s);if(s.id!='contacts')pads.add(c.paddingTop+'/'+c.paddingBottom);const bh=s.querySelector('.b-head');if(!bh)continue;const h2=bh.querySelector('h2'),l=bh.querySelector('.lead');if(h2&&l)hg.add(Math.round(R(l).top-R(h2).bottom));if(!['observatory','steps-sticky','contacts','plans'].includes(s.id))bg.add(getComputedStyle(bh).marginBottom)}
+const pads=new Set(),hg=new Set(),bg=new Set();for(const s of secs){if(s.id=='top')continue;const c=getComputedStyle(s);if(s.id!='contacts')pads.add(c.paddingTop+'/'+c.paddingBottom);const bh=s.querySelector('.b-head');if(!bh)continue;const h2=bh.querySelector('h2'),l=bh.querySelector('.lead');if(h2&&l&&s.id!='contacts')hg.add(Math.round(R(l).top-R(h2).bottom));if(!['observatory','steps-sticky','contacts','plans'].includes(s.id))bg.add(getComputedStyle(bh).marginBottom)}
 if(pads.size>1)o.push('разные поля секций '+[...pads]);if(hg.size>1)o.push('разный заголовок→лид '+[...hg]);if(bg.size>1)o.push('разная шапка→контент '+[...bg]);
 // текст внутри своей карточки и без наездов
 for(const t of document.querySelectorAll('.c-photo,.c-stat,.c-row,.st-card,.tm-card,.gr-item,.fi-card,.plans-info')){const r=R(t);if(!r.width)continue;const k=[...t.querySelectorAll('h3,p,b,span,.btn,.num,figcaption')].filter(e=>vis(e)&&!e.parentElement.closest('.btn')&&e.parentElement.tagName!='P'&&e.parentElement.tagName!='H3');

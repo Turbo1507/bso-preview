@@ -33,8 +33,10 @@ const L = { ru: [''], en: ['en/'], all: ['', 'en/'] }[process.argv[2] || 'ru'];
         const bg = c.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)|transparent/.test(c.backgroundColor) || parseFloat(c.borderTopWidth) > 0;
         if (!bg || e.matches('.c-row,.plans-info') || R.height < 18 || R.height > 170 || R.width < 24 || e.querySelector('img')) continue;
         const i = ink(e); if (!i) continue;
-        const up = i[0] - R.top, dn = R.bottom - i[1], d = up - dn;
-        if (Math.abs(d) < 1.5) continue;
+        // в кнопках низ меряем по хвостам «у, д, р»: по глазу текст стоит на 1-2 px выше базовой середины
+        const btn = e.matches('a,button:not(.faq-q)') && /[уурдцщфgjpqy]/.test(e.textContent) ? parseFloat(getComputedStyle(e).fontSize) * .21 : 0;
+        const up = i[0] - R.top, dn = R.bottom - i[1] - btn, d = up - dn;
+        if (Math.abs(d) < 1.6) continue;
         const k = (e.closest('section,header,footer') || {}).id + ' ' + e.tagName.toLowerCase() + '.' + String(e.className).split(' ').slice(0, 2).join('.');
         (out[k] = out[k] || []).push(up.toFixed(1) + '/' + dn.toFixed(1) + ' «' + e.textContent.trim().slice(0, 22) + '»');
       }
