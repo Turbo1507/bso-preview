@@ -480,3 +480,10 @@ html body .c-stat b small{font-size:max(.5em,16px); line-height:1; letter-spacin
   html body #plans .plans-viewer{height:clamp(120px, calc(var(--vh)*100 - 485px), 320px) !important}
 }
 @media (max-width:380px){ html body #plans .plans-viewer{height:clamp(108px, calc(var(--vh)*100 - 507px), 320px) !important} }
+/* Раунд 7: текст кнопок хиро ровно по центру, иконка сбоку не сдвигает его (телефон и планшет, кнопки столбиком) */
+@media (max-width:900px){
+  html body .hero .hero-btns .btn:not(#_){display:inline-grid; grid-template-columns:1fr auto 1fr; align-items:center}
+  html body .hero .hero-btns .btn:not(#_) > span{grid-column:2; grid-row:1}
+  html body .hero .hero-btns .btn-white:not(#_) > svg{grid-column:3; grid-row:1; justify-self:start}
+  html body .hero .hero-btns .btn-ghost:not(#_) > svg{grid-column:1; grid-row:1; justify-self:end}
+}
