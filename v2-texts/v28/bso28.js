@@ -126,3 +126,11 @@ if (typeof COLLAGE_LAYOUTS !== 'undefined') {
 document.querySelectorAll('[data-lang-opt="ru"],[data-lang-opt="en"]').forEach(function (a) {
   a.href = '/bso-preview/v2-texts/v28/' + (a.getAttribute('data-lang-opt') === 'en' ? 'en/' : '');
 });
+
+/* Лёгкое видео хиро на телефоне: v2.js ставит общий ролик, подменяем на ужатую копию */
+(function () {
+  var v = document.getElementById('heroVideo'), s = v && v.querySelector('source');
+  if (!s) return;
+  var src = s.getAttribute('src') || '';
+  if (/^assets\/hero-tour/.test(src)) { s.setAttribute('src', 'v2-texts/v28/opt/' + src); v.load(); v.play().catch(function () {}); }
+})();
