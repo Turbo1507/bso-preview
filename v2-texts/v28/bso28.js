@@ -5,6 +5,9 @@ function bsoTypo(root) {
     if (!/\S \S/.test(n.data) || /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
     var t = n.data
       .replace(/(^|[\s\u00a0(«“])([A-Za-zА-Яа-яЁёÀ-ÿ]{1,2}|для|без|над|под|при|про|the|and|for) (?=\S)/g, '$1$2' + N)
+      .replace(/([\s\u00a0])([A-Za-zА-Яа-яЁё]{1,2}) (?=\S)/g, '$1$2' + N)
+      .replace(/([\s\u00a0])(в|к|с|у|о|и|а|на|by|to|of|in) $/, '$1$2' + N)
+      .replace(/аэропорта Нгурах/, 'аэропорта' + N + 'Нгурах')
       .replace(/(\d) (?=[A-Za-zА-Яа-яЁё²]{1,9}(?![A-Za-zА-Яа-яЁё]))/g, '$1' + N);
     if (t !== n.data) n.data = t;
   }
@@ -132,5 +135,5 @@ document.querySelectorAll('[data-lang-opt="ru"],[data-lang-opt="en"]').forEach(f
   var v = document.getElementById('heroVideo'), s = v && v.querySelector('source');
   if (!s) return;
   var src = s.getAttribute('src') || '';
-  if (/^assets\/hero-tour/.test(src)) { s.setAttribute('src', 'v2-texts/v28/opt/' + src); v.load(); v.play().catch(function () {}); }
+  if (/^assets\/hero-tour/.test(src)) { s.setAttribute('src', 'v2-texts/v28/opt/' + src.replace('-2.mp4', '-3.mp4')); v.poster = 'v2-texts/v28/opt/assets/hero-tour-poster-mobile-3.jpg'; v.load(); v.play().catch(function () {}); }
 })();

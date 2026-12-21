@@ -10,11 +10,18 @@ const T = {
 'Спальня Observatory Suite с окном в небо':'Observatory Suite bedroom with a skylight',
 'Спальня':'Bedroom','Окно в небо над кроватью':'A skylight above the bed',
 'Двор у ресепшена с площадкой для петанка':'The reception courtyard with a pétanque court','Двор у ресепшена':'Reception courtyard',
-'направлений для туризма':'travel destinations worldwide','туристов Бали Nuanu ждёт к 2030 году':'of Bali’s tourists expected in Nuanu by 2030','территории отдано под застройку':'of Nuanu’s land is allocated for building',
+'направлений для туризма':'travel destinations','Бали в':'Bali,','лучших':'best','туристов Бали Nuanu ждёт к 2030 году':'of Bali’s tourists expected in Nuanu by 2030','территории отдано под застройку':'of Nuanu’s land is allocated for building',
 'Камерный комплекс вилл в Nuanu на западном побережье Бали в стиле Desert Modernism':'An intimate villa complex in Nuanu on Bali’s west coast, designed in the Desert Modernism style',
 '. Окна в пол выходят на террасы у бассейнов, а перфорированные терракотовые панели придают фасадам узнаваемую фактуру':'. Floor-to-ceiling windows open onto poolside terraces, and perforated terracotta panels give the façades their distinctive texture',
-'Парки, арт-объекты и набережная':'Parks, art installations and the promenade','Скидки на события и рестораны':'Event and restaurant discounts',
+'Парки, арт-объекты и набережная':'Parks, art and the promenade','Скидки на события и рестораны':'Event and restaurant discounts',
 'Охрана 24/7 и шаттлы':'24/7 security and shuttles','Приоритет в школе ProEd':'Priority at ProEd school',
+"Старт стройки: февраль 2026, срок 24 месяца":"Construction start: February 2026, 24-month schedule",
+"30% после подписания договоров":"30% after the contracts are signed",
+"Невозвратный депозит бронирования $1,500 закрепляет юнит и фиксирует цену на 14 дней. Далее 30% после подписания договоров, остальное по фиксированным датам: этапы стройки на график не влияют. Старт строительства: февраль 2026, срок по договору 24 месяца. Студии передаём в апреле 2028, виллы в октябре 2028.":"The non-refundable $1,500 booking deposit secures the unit and locks the price for 14 days. Then 30% after the contracts are signed and the rest on fixed dates: construction stages do not affect the schedule. Construction start: February 2026, contract term 24 months. Studios are handed over in April 2028, villas in October 2028.",
+"Архитектор и дизайнер с 10-летним опытом коммерческих и жилых проектов в Индонезии, Франции и других странах Европы":"Architect and designer with 10 years of commercial and residential projects in Indonesia, France and elsewhere in Europe",
+"Группа":"The group",
+"ведёт весь путь, от стройки до управления арендой":"handles everything, from construction to rental management",
+'Бали в ТОП-5':'Bali in the top 5','лучших направлений для туризма':'of the best travel destinations','Гостей встречают у башни, вечером её фасад светится изнутри':'Guests are greeted by the tower, its façade glows from within at night','Подбираем формат под ваш сценарий покупки':'We match the format to your purchase plan',
 'Статус резидента Nuanu':'Nuanu resident status',
 'Парки, арт-объекты и набережная, скидки на события и в ресторанах, охрана, шаттлы и приоритет в школе ProEd':'Parks, art installations and the promenade, discounts on events and in\u00a0restaurants, security, shuttles and priority at ProEd school',
 'Отдельная вилла в терракотовой башне у входа в Black Sands Oasis':'A standalone villa in the terracotta tower at the entrance to Black Sands Oasis',
@@ -28,7 +35,7 @@ const T = {
 'Разрешение на строительство PBG получено':'PBG building permit obtained',
 'Ваш готовый актив, приносящий прибыль':'Your finished, income-generating asset',
 'Срок реализации проекта 2 года':'Project delivered in 2 years',
-'11–16% годовых':'11–16% a year','Арендный поток вилл на Бали':'Rental cash flow from Bali villas',
+'11–16% годовых':'11–16% a year','Арендный поток вилл на Бали':'Rental yield on Bali villas',
 'ТОП-5':'TOP 5','Бали в пятёрке лучших направлений для туризма':'Bali ranks among the top five travel destinations',
 '120 000+ визитов':'120,000+ visits','в месяц в Nuanu, рост 3% ежемесячно':'a month to Nuanu, up 3% every month',
 'до 10%':'≤10%','всех туристов Бали Nuanu рассчитывает принимать к 2030 году':'of all Bali tourists Nuanu expects to welcome by 2030',
@@ -111,6 +118,7 @@ h = h.replace(/>([^<>]*[А-Яа-яЁё][^<>]*)</g, (m, t) => norm(t) in T ? `>${
 h = h.replace(/\b(alt|aria-label)="([^"]*[А-Яа-яЁё][^"]*)"/g, (m, a, t) => norm(t) in T ? `${a}="${A(T[norm(t)])}"` : m);
 h = h.replace(/<html\b[^>]*>/, '<html lang="en">').replaceAll('v2-texts/v28/#', 'v2-texts/v28/en/#')
   .replace('content="ru_RU"', 'content="en_US"').replace('blacksandsoasis.com/ru/"', 'blacksandsoasis.com/"');
+h = h.replace(/[Ss]ix-meter/g, m => m.slice(0, -2) + 're').replace('The group <b class="u5">UNIT.</b>', 'The <b class="u5">UNIT.</b> group');
 mkdirSync('v2-texts/v28/en', { recursive: true });
 writeFileSync('v2-texts/v28/en/index.html', h);
 const left = [...h.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/[^<>"]*[А-Яа-яЁё][^<>"]*/g)].map(m => norm(m[0])).filter(Boolean);

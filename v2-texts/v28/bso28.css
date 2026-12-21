@@ -586,7 +586,7 @@ html body .ct-stats span b{font:inherit; font-weight:500; letter-spacing:0; colo
 
 /* 02: вторая часть лида повторяет карточки, на телефоне её заменяют сами карточки */
 @media (max-width:900px){ html body #about .ab-more{display:none} }
-@media (min-width:901px){ html body #about .lead{max-width:none} html.vh-600 body #about .ab-more{display:none} html.vh-700 .ab-grid{grid-template-rows:repeat(2, clamp(176px, calc((var(--vh)*100 - 230px) / 2), 320px))} }
+@media (min-width:901px){ html body #about .lead{max-width:none} html.vh-700 .ab-grid{grid-template-rows:repeat(2, clamp(160px, calc((var(--vh)*100 - 230px) / 2), 320px))} }
 /* 03: карточка резидента списком */
 .nu-res{gap:var(--s20)}
 .nu-res ul{display:grid; grid-template-columns:repeat(auto-fit,minmax(228px,1fr)); gap:var(--s12) var(--s16); margin:0; padding:0; list-style:none}
@@ -640,3 +640,37 @@ html body .bso3d-open:not(#_):not(#_), html body .plans-map-btn:not(#_):not(#_){
   html.vh-700 .st-list{gap:var(--s8)} html.vh-700 .st-card{padding:var(--s16) var(--s20)}
   .iv-grid .c-photo::after{background:linear-gradient(to top, rgba(11,12,11,.92) 0%, rgba(11,12,11,.72) 50%, rgba(11,12,11,0) 100%)}
 }
+/* планшеты: цифры в узкой колонке 2×2; число на одной высоте при разной длине подписи */
+@media (min-width:901px) and (max-width:1100px) and (orientation:portrait){ html body .nu-side .nu-stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:901px) and (max-width:1279px){ html body .ob-stats .c-stat{justify-content:flex-start; padding:var(--s20) var(--s16)} }
+/* планировки: табы и параметры формата не слипаются */
+@media (min-width:901px){ html body #plans .plans-tabs{margin-bottom:var(--s24)} html.vh-700 body #plans .plans-tabs{margin-bottom:var(--s16)} html body #plans .plans-viewer{height:clamp(240px, calc(var(--vh)*100 - 452px), 600px)} }
+/* 04: один общий вид, башня видна целиком */
+@media (min-width:901px){ .ob-photos{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:900px){ .ob-photos{display:grid; grid-template-columns:minmax(0,1fr)} .ob-photos .c-photo img{object-position:44% 50% !important} }
+/* 09: цифры на фото и в плитках одного порядка */
+@media (min-width:1440px){ html:not(.vh-700) body section .iv-grid h3{font-size:32px; line-height:36px} html:not(.vh-700) body .iv-facts b{font-size:44px; line-height:48px} }
+@media (min-width:1600px){ html:not(.vh-700) body section .iv-grid h3{font-size:40px; line-height:44px} html:not(.vh-700) body .iv-facts b{font-size:52px; line-height:56px} }
+/* 03: список резидента крупнее, карточка не пустует */
+@media (min-width:1440px){ html:not(.vh-700) body section .nu-res li{font-size:18px; line-height:24px; padding-left:28px} html:not(.vh-700) .nu-res ul{gap:var(--s16)} html:not(.vh-700) .nu-res{gap:var(--s24)} html:not(.vh-700) body section .nu-res h3{font-size:var(--t-h3); line-height:var(--l-h3)} }
+/* 07 в низком окне: параметры в одной строке с табами, высота уходит фото; название формата видно на активном табе */
+@media (min-width:1200px){
+  html.vh-700 body #plans .plans-info{margin-top:-56px !important; height:40px; justify-content:flex-end; align-items:center; pointer-events:none}
+  html.vh-700 body #plans .pl-name{display:none}
+  html.vh-700 body #plans .plans-viewer{height:clamp(220px, calc(var(--vh)*100 - 330px), 600px)}
+}
+@media (max-width:900px){
+  html body #plans .plans-cta-row .plans-map-btn:not(#_){width:auto; flex:0 0 auto; padding-left:14px; padding-right:14px; font-size:15px}
+  html body #plans .plans-map-btn .plans-map-l{display:inline} html body #plans .plans-map-btn .plans-map-s, html body #plans .plans-map-btn svg{display:none}
+  html body #plans .plans-cta-row .btn{flex:1 1 auto; padding-left:12px; padding-right:12px}
+}
+/* 06 телефон: посёлок крупнее, кнопка под ним */
+@media (max-width:767px){ html body .bso3d:not(.bso3d--full)::before{background-size:auto 190%; background-position:62% 42%} html body .bso3d:not(.bso3d--full) .bso3d-open{top:80%} }
+/* подвал: первая строка колонок на одной линии */
+@media (min-width:901px){ html body .site-footer .footer-in{align-items:start} html body .footer-col h4{margin-top:0} }
+@media (max-width:900px){ .iv-w{display:none} }
+@media (min-width:901px){ html body section .iv-grid .c-photo-t{gap:var(--s20)} }
+@media (min-width:1440px){ html body section .iv-grid .iv-2 h3{white-space:nowrap} }
+@media (min-width:1440px) and (max-width:1599px){ html:not(.vh-700) body .iv-facts b{font-size:48px; line-height:52px} html:not(.vh-700) body .iv-facts .c-stat{gap:var(--s24)} }
+@media (min-width:901px){ html.vh-600 body .bso3d:not(.bso3d--full){height:clamp(320px, calc(var(--vh)*100 - 220px), 420px)} }
+@media (max-width:380px){ html.vh-700 .st-card-t{gap:var(--s12)} html.vh-700 .st-head{margin-bottom:var(--s24)} }

@@ -36,7 +36,7 @@ const L = { ru: [''], en: ['en/'], all: ['', 'en/'] }[process.argv[2] || 'ru'];
         // в кнопках низ меряем по хвостам «у, д, р»: по глазу текст стоит на 1-2 px выше базовой середины
         const btn = e.matches('a,button:not(.faq-q)') && /[уурдцщфgjpqy]/.test(e.textContent) ? parseFloat(getComputedStyle(e).fontSize) * .21 : 0;
         const up = i[0] - R.top, dn = R.bottom - i[1] - btn, d = up - dn;
-        if (Math.abs(d) < 1.6) continue;
+        if (Math.abs(d) < (e.matches('.btn,.bso3d-open,.plans-map-btn') && !btn ? 4 : 1.6)) continue; // кнопка без хвостов стоит на той же строке, что и с хвостами
         const k = (e.closest('section,header,footer') || {}).id + ' ' + e.tagName.toLowerCase() + '.' + String(e.className).split(' ').slice(0, 2).join('.');
         (out[k] = out[k] || []).push(up.toFixed(1) + '/' + dn.toFixed(1) + ' «' + e.textContent.trim().slice(0, 22) + '»');
       }
