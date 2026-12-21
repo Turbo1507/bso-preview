@@ -502,3 +502,7 @@ html body .ob-stats .c-stat:last-child{grid-column:auto}
 html body .faq-a p{text-wrap:pretty}
 /* Кнопки: текст по центру на глаз (верх заглавной и низ хвостов «у», «д» на равном расстоянии), Босс 21.12 «ниже, чем нужно» */
 html body .btn:not(#_){padding-top:.06em !important}
+/* Кнопки вне секций держат свою высоту (их сплющил сброс нижнего поля, Босс 21.12 «Понятно мелкая и сжатая») */
+html body #cookieOk:not(#_){height:44px; min-height:44px; padding-left:var(--s24) !important; padding-right:var(--s24) !important; font-size:14px; line-height:18px; font-weight:500; justify-content:center}
+html body .menu-cta:not(#_){height:52px; min-height:52px; justify-content:center}
+html body .lead-modal .btn:not(#_), html body form .btn:not(#_){height:52px; min-height:52px; font-size:16px; line-height:20px; justify-content:center}
