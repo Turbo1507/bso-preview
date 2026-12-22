@@ -732,3 +732,106 @@ html body #plans .plans-toggle-panel-in svg.plan-floors-svg{width:100%; height:1
   html.vh-600 body #faq .faq-q{padding-top:var(--s12); padding-bottom:var(--s12)}
   html.vh-700 body #faq .faq-a p{padding-top:var(--s12); padding-bottom:var(--s8)}
 }
+
+/* ══ 02: Observatory Suite отдельной высокой карточкой с башней ══ */
+html body .ab-stats .c-stat:first-child{grid-column:1 / -1}
+.ab-obs img{object-position:50% 40%}
+html body section .ab-obs b{font-size:var(--t-stat-xl); line-height:var(--l-stat-xl); font-weight:500; letter-spacing:-.03em; text-box:trim-both cap alphabetic}
+@media (min-width:901px){
+  html body .ab-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1.25fr) minmax(0,.9fr) minmax(0,1.05fr)}
+  .ab-pool{grid-area:1 / 1 / span 2} .ab-stats{grid-area:1 / 2} .ab-walk{grid-area:2 / 2}
+  .ab-obs{grid-area:1 / 3 / span 2} .ab-bed{grid-area:1 / 4} .ab-court{grid-area:2 / 4}
+}
+@media (min-width:601px) and (max-width:900px){ html body .ab-stats{grid-template-columns:repeat(3,minmax(0,1fr))} html body .ab-stats .c-stat:first-child{grid-column:auto} }
+
+/* ══ 03: мастер-план занимает три четверти ширины, справа цифры и карточка резидента ══ */
+.nu-map-in img{object-position:50% 25%}
+html body .nu-side .nu-res{display:block; padding:0; min-height:216px}
+.nu-res img{object-position:50% 26%}
+html body .nu-side .nu-res.c-photo:has(.c-photo-t)::after{background:linear-gradient(to top, rgba(11,12,11,.94) 0%, rgba(11,12,11,.84) 56%, rgba(11,12,11,.3) 100%)}
+html body section .nu-res p{color:rgba(255,255,255,.86)}
+@media (min-width:901px){
+  html body .nu-grid{grid-template-columns:minmax(0,3fr) minmax(0,1fr); height:clamp(330px, calc(var(--vh)*100 - 276px), min(33vw, 595px))}
+  .nu-map, .nu-map-in{height:100%; aspect-ratio:auto}
+  html body .nu-side{height:100%; min-height:0}
+  html body .nu-side .nu-stats{grid-template-columns:repeat(2,minmax(0,1fr)); flex:none}
+  html body .nu-side .nu-stats .c-stat{padding:var(--s16) var(--s12) var(--s16) var(--s16); gap:var(--s12)}
+  html body .nu-side .nu-stats .c-stat span{font-size:14px; line-height:18px; white-space:nowrap}
+  html body .nu-side .nu-stats b{font-size:28px; line-height:32px}
+  html body .nu-side .nu-res{min-height:0}
+  .nu-res .c-photo-t{left:var(--s16); right:var(--s16); bottom:var(--s16); gap:var(--s16)}
+  html body section .nu-side .nu-res h3{font-size:18px; line-height:22px}
+  html body section .nu-side .nu-res p{font-size:14px; line-height:18px}
+}
+@media (min-width:901px) and (max-width:1279px){
+  html body .nu-side .nu-stats .c-stat{padding:var(--s12)}
+  html body .nu-side .nu-stats .c-stat span{font-size:13px; line-height:16px; letter-spacing:-.01em}
+  html body .nu-side .nu-stats b{font-size:24px; line-height:28px}
+  html body section .nu-side .nu-res h3{font-size:16px; line-height:20px}
+}
+@media (min-width:1600px){
+  html body .nu-side .nu-stats .c-stat{padding:var(--s24)}
+  html body .nu-side .nu-stats .c-stat span{font-size:16px; line-height:20px}
+  html body .nu-side .nu-stats b{font-size:40px; line-height:44px}
+  .nu-res .c-photo-t{left:var(--s24); right:var(--s24); bottom:var(--s24); gap:var(--s16)}
+  html body section .nu-side .nu-res h3{font-size:24px; line-height:28px}
+  html body section .nu-side .nu-res p{font-size:16px; line-height:20px}
+}
+
+/* ══ 07: на ноутбуке в экран встают табы, фото и плашка; заголовок остаётся выше, высота уходит фотографиям ══ */
+@media (min-width:901px){
+  html.vh-lap body #plans{scroll-margin-top:-181px} html.vh-700 body #plans{scroll-margin-top:-133px} html.vh-600 body #plans{scroll-margin-top:-109px}
+  html.vh-lap body #plans .plans-viewer, html.vh-700 body #plans .plans-viewer{height:clamp(300px, calc(var(--vh)*100 - 272px), 560px)}
+}
+
+/* ══ 04: три карточки слева, башня справа, заявка в строке заголовка ══ */
+.ot-grid{display:grid; grid-template-columns:minmax(0,1fr)}
+.ot-cards{display:grid; gap:var(--grid-gap); margin:0; padding:0; list-style:none}
+.ot-cards .c-row-ic{flex-basis:48px; width:48px; height:48px; stroke-width:1.1}
+html body section .ot-cards p{text-wrap:balance}
+html body .ot-photo.c-photo:has(.c-photo-t)::after{background:linear-gradient(to top, rgba(11,12,11,.88) 0%, rgba(11,12,11,.5) 24%, rgba(11,12,11,0) 50%)}
+@media (min-width:901px){
+  .ot-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:var(--grid-gap); grid-template-areas:"head cta" "cards photo"}
+  .ot-head{grid-area:head} .ot-cta{grid-area:cta; justify-self:end; align-self:start}
+  .ot-cards{grid-area:cards; grid-auto-rows:1fr} .ot-photo{grid-area:photo}
+  html body #observatory .ot-head{width:max-content; max-width:none}
+  .ot-cards, .ot-photo{height:clamp(328px, calc(var(--vh)*100 - 276px), min(600px, 46vw))}
+  .ot-cards .c-row{padding:var(--s16) var(--s24); gap:var(--s24)}
+}
+@media (min-width:901px) and (max-width:1279px){ .ot-cards .c-row{padding:var(--s16); gap:var(--s16)} .ot-cards .c-row-ic{flex-basis:40px; width:40px; height:40px} }
+@media (max-width:900px){
+  .ot-photo{order:1; height:clamp(200px, calc(var(--vh)*100 - 420px), 62vw); margin-bottom:var(--grid-gap)}
+  .ot-photo img{object-position:44% 50% !important}
+  .ot-cards{order:2} .ot-cards .c-row{padding:var(--s20); gap:var(--s20)} .ot-cards .c-row-ic{flex-basis:40px; width:40px; height:40px}
+  .ot-cta{order:3; margin-top:var(--s24); width:100%}
+}
+
+/* ══ добор высот: ноутбуки 720–900, большой монитор и узкий ноутбук ══ */
+@media (min-width:901px){
+  html:not(.vh-700) .ab-grid{height:clamp(440px, calc(var(--vh)*100 - 316px), 664px); grid-template-rows:repeat(2,minmax(0,1fr))}
+  html.vh-lap:not(.vh-700) .gal-wrap{--gal-h:clamp(304px, min(40vw, calc(var(--vh)*100 - 320px)), 520px)}
+  html.vh-lap:not(.vh-700) body #faq .faq-q{padding-top:var(--s20); padding-bottom:var(--s20)}
+  html:not(.vh-lap):not(.vh-700) body #plans .plans-viewer{height:clamp(300px, calc(var(--vh)*100 - 456px), 560px)}
+}
+@media (min-width:901px) and (max-width:1100px){
+  html.vh-lap body #plans .plans-viewer{height:clamp(300px, calc(var(--vh)*100 - 344px), 560px)}
+  .nu-res .c-photo-t{gap:var(--s12)}
+}
+/* у низкой карточки резидента фото остаётся фоном, заголовок не спорит с небом */
+@media (min-width:901px) and (max-width:1599px){ html body .nu-side .nu-res.c-photo:has(.c-photo-t)::after{background:linear-gradient(to top, rgba(11,12,11,.92) 0%, rgba(11,12,11,.8) 60%, rgba(11,12,11,.45) 100%)} }
+@media (min-width:1600px){
+  html body section .ot-cards h3{font-size:24px; line-height:28px}
+  html body section .ot-cards p{font-size:18px; line-height:24px}
+  .ot-cards .c-row-ic{flex-basis:64px; width:64px; height:64px; stroke-width:.9} .ot-cards .c-row{padding:var(--s24) var(--s32); gap:var(--s32)}
+}
+/* резидент на ноутбуке: над текстом видны глаза статуи; на узком ноутбуке карта и карточка выше */
+@media (min-width:901px) and (max-width:1599px){
+  .nu-res img{object-position:50% 46%}
+  html body .nu-side .nu-res.c-photo:has(.c-photo-t)::after{background:linear-gradient(to top, rgba(11,12,11,.94) 0%, rgba(11,12,11,.84) 58%, rgba(11,12,11,.12) 88%)}
+  html body .ab-grid .ab-bed.c-photo:has(.c-photo-t)::after{background:linear-gradient(to top, rgba(11,12,11,.94) 0%, rgba(11,12,11,.8) 62%, rgba(11,12,11,.1) 100%)}
+}
+@media (min-width:901px) and (max-width:1279px){ html body .nu-grid{height:clamp(330px, calc(var(--vh)*100 - 276px), 40vw)} }
+@media (min-width:1600px){
+  html body #observatory .ot-cards h3{font-size:24px; line-height:28px}
+  html body #observatory .ot-cards p{font-size:18px; line-height:24px}
+}

@@ -67,6 +67,8 @@ document.querySelectorAll('.c-track').forEach(function (track) {
     var lang = window.__bsoLang || document.documentElement.lang || 'en';
     var W = wrap.clientWidth, H = wrap.clientHeight;
     if (!W) return;
+    /* кадр 2:1 обрезан по рамке (object-fit:cover, object-position 50% 25%): точки считаем от целого снимка */
+    var iw = Math.max(W, H * 2), ih = iw / 2, CROP = .25;
     var B = window.BSO_NUANU_BADGE_PIN || { dot: [21.23, 20.8] };
     var items = [{ t: 'Black Sands Oasis', x: B.dot[0], y: B.dot[1], bso: true }].concat(NUANU_PINS.map(function (p) {
       var s = SHORT[p.en];
@@ -81,7 +83,7 @@ document.querySelectorAll('.c-track').forEach(function (track) {
       if (it.full && it.full !== it.t) e.title = it.full;
       wrap.appendChild(e);
       it.el = e; it.cw = Math.ceil(e.firstChild.offsetWidth); it.ch = e.firstChild.offsetHeight;
-      it.px = Math.round(it.x / 100 * W); it.py = Math.round(it.y / 100 * H);
+      it.px = Math.round(it.x / 100 * iw - (iw - W) / 2); it.py = Math.round(it.y / 100 * ih - (ih - H) * CROP);
     });
     var G = 4, dots = items.map(function (it) { return [it.px - 5, it.py - 5, it.px + 5, it.py + 5]; });
     function hit(a, b, g) { return a[0] < b[2] + g && b[0] < a[2] + g && a[1] < b[3] + g && b[1] < a[3] + g; }
@@ -122,9 +124,9 @@ document.querySelectorAll('.c-track').forEach(function (track) {
     });
     items.forEach(function (it, n) { if (!ok[n]) it.el.remove(); });
   }
-  var w = -1, sync = window.__bsoSyncNuanuPins;
+  var w = '', sync = window.__bsoSyncNuanuPins;
   window.__bsoSyncNuanuPins = function (l) { if (sync) sync(l); render(); };
-  function go() { if (wrap.clientWidth !== w) { w = wrap.clientWidth; render(); } }
+  function go() { var s = wrap.clientWidth + 'x' + wrap.clientHeight; if (s !== w) { w = s; render(); } }
   window.addEventListener('resize', go);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
   go();

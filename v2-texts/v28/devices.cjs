@@ -32,7 +32,7 @@ const D = [
       const over = document.documentElement.scrollWidth - innerWidth;
       if (over > 0) o.push('ВЫЛЕТ ' + over);
       // смысловые части блока помещаются в экран
-      const PART = innerWidth <= 900 ? { observatory: [['.ob-head', '.ob-photos'], ['.ob-more']], 'steps-sticky': [['.st-head', '.st-list'], ['.st-cta', '.st-facts']], nuanu: [['.b-head', '.nu-map'], ['.nu-stats']], 'unit-group': [['.b-head', '.gr-grid']] } : {};
+      const PART = innerWidth <= 900 ? { observatory: [['.ot-head', '.ot-photo'], ['.ot-cards', '.ot-cta']], 'steps-sticky': [['.st-head', '.st-list'], ['.st-cta', '.st-facts']], nuanu: [['.b-head', '.nu-map'], ['.nu-stats']], 'unit-group': [['.b-head', '.gr-grid']] } : { plans: [['.container > *:not(.b-head)']] }; // планировки: заголовок может уйти выше экрана
       for (const s of document.querySelectorAll('body section')) {
         if (!s.id || s.id === 'top' || s.id === 'faq' || land) continue;
         const parts = PART[s.id] || [['.container, .gal-wrap']];
