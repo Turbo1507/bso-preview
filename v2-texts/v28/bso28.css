@@ -866,3 +866,4 @@ html body .ot-photo.c-photo:has(.c-photo-t)::after{background:linear-gradient(to
 }
 html body section .nu-side .nu-res p{text-wrap:balance}
 @media (min-width:1800px){ html body #observatory .ot-cards h3{font-size:28px; line-height:32px} }
+#leadModal form:focus{outline:none}

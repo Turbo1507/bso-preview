@@ -192,3 +192,27 @@ document.querySelectorAll('[data-lang-opt="ru"],[data-lang-opt="en"]').forEach(f
   [btn, tabs].forEach(function (e) { e.addEventListener('click', function () { setTimeout(sync, 0); }); });
   sync();
 })();
+
+/* Клавиатура: Esc закрывает меню, фокус уходит в форму заявки и возвращается к кнопке */
+(function () {
+  var burger = document.getElementById('burger'), modal = document.getElementById('leadModal'), from = null;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && burger && document.body.classList.contains('menu-open')) { burger.click(); burger.focus(); }
+  });
+  if (!modal) return;
+  var box = modal.querySelector('form');
+  if (box) box.setAttribute('tabindex', '-1');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.js-lead-open');
+    if (a) from = a;
+  }, true);
+  var was = modal.classList.contains('is-open');
+  new MutationObserver(function () {
+    var open = modal.classList.contains('is-open');
+    if (open === was) return;
+    was = open;
+    // фокус на саму форму, а не в поле: на телефоне не выскакивает клавиатура
+    if (open) setTimeout(function () { if (box && !modal.contains(document.activeElement)) box.focus({ preventScroll: true }); }, 60);
+    else if (from && from.offsetWidth) from.focus({ preventScroll: true });
+  }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+})();
