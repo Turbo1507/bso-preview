@@ -799,7 +799,7 @@ html body .ot-photo.c-photo:has(.c-photo-t)::after{background:linear-gradient(to
 @media (min-width:901px) and (max-width:1279px){ .ot-cards .c-row{padding:var(--s16); gap:var(--s16)} .ot-cards .c-row-ic{flex-basis:40px; width:40px; height:40px} }
 @media (max-width:900px){
   .ot-photo{order:1; height:clamp(200px, calc(var(--vh)*100 - 420px), 62vw); margin-bottom:var(--grid-gap)}
-  .ot-photo img{object-position:60% 0 !important}
+  .ot-photo img{object-position:65% 0 !important}
   .ot-cards{order:2} .ot-cards .c-row{padding:var(--s20); gap:var(--s20)} .ot-cards .c-row-ic{flex-basis:40px; width:40px; height:40px}
   .ot-cta{order:3; margin-top:var(--s24); width:100%}
 }
@@ -840,7 +840,7 @@ html body .ot-photo.c-photo:has(.c-photo-t)::after{background:linear-gradient(to
   .ot-cards.c-track .c-row-t{display:contents}
   .ot-cards.c-track p{grid-column:1 / -1; align-self:start}
   .ot-dots{order:3} .ot-cta{order:4}
-  .ot-photo{height:clamp(200px, calc(var(--vh)*100 - 404px), 520px)}
+  .ot-photo{height:clamp(200px, calc(var(--vh)*100 - 404px), min(520px, 94vw))}
 }
 @media (max-width:600px){ .ab-photos > *{height:clamp(196px, calc(var(--vh)*100 - 470px), 300px)} }
 @media (min-width:601px) and (max-width:900px){
