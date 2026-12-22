@@ -216,3 +216,9 @@ document.querySelectorAll('[data-lang-opt="ru"],[data-lang-opt="en"]').forEach(f
     else if (from && from.offsetWidth) from.focus({ preventScroll: true });
   }).observe(modal, { attributes: true, attributeFilter: ['class'] });
 })();
+
+/* заявка из блока Observatory: в комментарии сразу видно, о чём она */
+(() => {
+  const cta = document.querySelector('.ot-cta'), t = document.querySelector('#leadForm textarea[name="comment"]');
+  if (cta && t) cta.addEventListener('click', () => { if (!t.value.trim()) t.value = 'Observatory Suite'; });
+})();
