@@ -173,7 +173,7 @@ document.querySelectorAll('[data-lang-opt="ru"],[data-lang-opt="en"]').forEach(f
   var v = document.getElementById('heroVideo'), s = v && v.querySelector('source');
   if (!s) return;
   var src = s.getAttribute('src') || '';
-  if (/^assets\/hero-tour/.test(src)) { s.setAttribute('src', 'v2-texts/v28/opt/' + src.replace('-2.mp4', '-3.mp4')); v.poster = 'v2-texts/v28/opt/assets/hero-tour-poster-mobile-3.jpg'; v.load(); v.play().catch(function () {}); }
+  if (/^assets\/hero-tour/.test(src)) { s.setAttribute('src', 'v2-texts/v28/opt/' + src); v.poster = 'v2-texts/v28/opt/assets/hero-tour-poster-mobile.jpg'; v.load(); v.play().catch(function () {}); }
 })();
 
 /* Планировки для скринридера: выбранный формат, что покажет кнопка, название схемы */

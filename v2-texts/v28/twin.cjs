@@ -4,7 +4,7 @@ const p = require('/Users/dima/.claude/агенты/дизайнер/qa/node_mod
 const base = process.env.BASE || 'http://localhost:8794/bso-preview/v2-texts/v28/';
 const L = { ru: [''], en: ['en/'], all: ['', 'en/'] }[process.argv[2] || 'all'];
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean).map(Number);
-const SIZES = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1280, 560], [1280, 690], [1440, 790], [1920, 945]].filter(([w]) => !ONLY.length || ONLY.includes(w));
+const SIZES = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1280, 560], [1280, 690], [1440, 606], [1440, 663], [1440, 790], [1920, 945]].filter(([w]) => !ONLY.length || ONLY.includes(w));
 const check = () => {
   const o = [], R = (e) => e.getBoundingClientRect(), T = (e) => e.textContent.replace(/\s+/g, ' ').trim();
   const vis = (e) => e && e.offsetParent && R(e).width > 0 && getComputedStyle(e).visibility !== 'hidden';

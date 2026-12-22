@@ -534,8 +534,6 @@ html body section .nu-res p{font-size:var(--t-body); line-height:var(--l-body); 
   html body .st-card--wide{grid-column:1 / -1}
   html body .st-card{min-height:clamp(104px, calc((var(--vh)*100 - 300px) / 3), 160px)}
 }
-/* подвал отделён от финального экрана своим фоном */
-html body .site-footer{background:var(--surface)}
 /* бренд внутри подписи цифры: кегль подписи, UNIT. Medium */
 html body .ct-stats span b{font:inherit; font-weight:500; letter-spacing:0; color:inherit}
 /* Nuanu: правая колонка ровно по высоте карты, карточка резидента добирает остаток */
@@ -720,3 +718,17 @@ html body #plans .plans-toggle-panel-in svg.plan-floors-svg{width:100%; height:1
   .plans-toggle-panel-in svg.plan-floors-svg text{font-size:48px}
 }
 @media (max-width:900px){ html body #observatory .ob-main::after, html body #observatory .ob-main .c-photo::after{background:linear-gradient(to top, rgba(11,12,11,.94) 0%, rgba(11,12,11,.72) 24%, rgba(11,12,11,0) 48%)} }
+/* низкое окно ноутбука (сайту видно 600–700): якорь ставит блок ближе к шапке, чтобы низ не срезался */
+@media (min-width:901px){
+  html.vh-700{scroll-padding-top:68px}
+  html.vh-700 body #plans{scroll-margin-top:0}
+  html.vh-700 .ab-grid{height:clamp(328px, calc(var(--vh)*100 - 276px), 656px); grid-template-rows:minmax(176px,1fr) minmax(136px,1fr)}
+  html.vh-700 body .ab-stats .c-stat{padding-top:var(--s8); padding-bottom:var(--s8); gap:var(--s12); justify-content:center}
+  html.vh-700 body .ab-stats b{font-size:32px; line-height:36px}
+  html.vh-700 body .bso3d:not(.bso3d--full){height:clamp(300px, calc(var(--vh)*100 - 256px), 440px)}
+  html.vh-700 body #faq .faq-q{padding-top:var(--s16); padding-bottom:var(--s16)}
+  html.vh-700 body #faq .faq-list{gap:var(--s8)}
+  html.vh-600{scroll-padding-top:44px}
+  html.vh-600 body #faq .faq-q{padding-top:var(--s12); padding-bottom:var(--s12)}
+  html.vh-700 body #faq .faq-a p{padding-top:var(--s12); padding-bottom:var(--s8)}
+}
