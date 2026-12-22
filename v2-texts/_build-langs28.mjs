@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { ORDER, ROWS, DICT, DOCS } from './_lang28.mjs';
 import { blocks, norm } from './_lang28-blocks.mjs';
 const LOC = { id: 'id_ID', fr: 'fr_FR', es: 'es_ES', uk: 'uk_UA', it: 'it_IT', tr: 'tr_TR', nl: 'nl_NL' };
-const V = '20261226';
+const V = '20261227';
 const N = '\u00a0', esc = s => s.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
 /* неразрывные пробелы: французская пунктуация, проценты, валюта, разряды, «111 + 1» */
 const nb = (s, l) => {

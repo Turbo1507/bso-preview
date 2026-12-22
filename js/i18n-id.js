@@ -96,7 +96,7 @@ window.I18N = window.I18N || {}; window.I18N.id = {
  "steps.card2.title": "Deposit",
  "steps.card2.p": "Deposit pemesanan $1.500 yang tidak dapat dikembalikan",
  "steps.card3.title": "Pembayaran pertama",
- "steps.card3.p": "30% setelah unit dipilih dan syarat pembelian dikunci",
+ "steps.card3.p": "30% setelah penandatanganan perjanjian",
  "steps.card4.title": "Pembayaran terjadwal",
  "steps.card4.p": "Tanggal tetap, tidak dipengaruhi tahapan pembangunan",
  "steps.card5.title": "Aset yang selesai",

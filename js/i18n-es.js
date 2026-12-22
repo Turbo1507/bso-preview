@@ -96,7 +96,7 @@ window.I18N = window.I18N || {}; window.I18N.es = {
  "steps.card2.title": "Depósito",
  "steps.card2.p": "Un depósito de reserva no reembolsable de 1500 $",
  "steps.card3.title": "Primer pago",
- "steps.card3.p": "30 % tras elegir la unidad y fijar las condiciones de compra",
+ "steps.card3.p": "30 % tras la firma de los contratos",
  "steps.card4.title": "Pagos según calendario",
  "steps.card4.p": "Fechas fijas que no dependen de las fases de la obra",
  "steps.card5.title": "Un activo terminado",

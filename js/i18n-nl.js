@@ -96,7 +96,7 @@ window.I18N = window.I18N || {}; window.I18N.nl = {
  "steps.card2.title": "Aanbetaling",
  "steps.card2.p": "Een aanbetaling van $ 1.500, niet terugbetaalbaar",
  "steps.card3.title": "Eerste betaling",
- "steps.card3.p": "30% na keuze van de unit en akkoord op de voorwaarden",
+ "steps.card3.p": "30% na ondertekening van de overeenkomsten",
  "steps.card4.title": "Betalen volgens schema",
  "steps.card4.p": "Vaste data, los van de bouwfasen",
  "steps.card5.title": "Een opgeleverd object",

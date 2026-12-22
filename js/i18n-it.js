@@ -96,7 +96,7 @@ window.I18N = window.I18N || {}; window.I18N.it = {
  "steps.card2.title": "Deposito",
  "steps.card2.p": "Un deposito di prenotazione non rimborsabile di 1.500 $",
  "steps.card3.title": "Primo pagamento",
- "steps.card3.p": "Il 30% dopo aver scelto e fissato le condizioni d’acquisto",
+ "steps.card3.p": "30% dopo la firma dei contratti",
  "steps.card4.title": "Pagamenti programmati",
  "steps.card4.p": "Date fisse, non legate alle fasi dei lavori",
  "steps.card5.title": "Un immobile completato",

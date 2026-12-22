@@ -96,7 +96,7 @@ window.I18N = window.I18N || {}; window.I18N.fr = {
  "steps.card2.title": "Dépôt",
  "steps.card2.p": "Un dépôt de réservation non remboursable de 1 500 $",
  "steps.card3.title": "Premier versement",
- "steps.card3.p": "30 % une fois le lot choisi et les conditions d’achat fixées",
+ "steps.card3.p": "30 % après la signature des contrats",
  "steps.card4.title": "Paiements à dates fixes",
  "steps.card4.p": "Des dates fixes, indépendantes des étapes des travaux",
  "steps.card5.title": "Un bien livré",

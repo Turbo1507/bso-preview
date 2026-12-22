@@ -160,7 +160,7 @@
   }
   function load(lang) {
     var sc = document.createElement('script');
-    sc.src = JS + 'i18n-' + lang + '.js?v=20261226';
+    sc.src = JS + 'i18n-' + lang + '.js?v=20261227';
     sc.onload = function () { if (window.BSO_LEGAL[lang]) apply(lang); };
     document.head.appendChild(sc);
   }

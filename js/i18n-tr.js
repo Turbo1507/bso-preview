@@ -96,7 +96,7 @@ window.I18N = window.I18N || {}; window.I18N.tr = {
  "steps.card2.title": "Kapora",
  "steps.card2.p": "İade edilmeyen 1.500 $ rezervasyon kaporası",
  "steps.card3.title": "İlk ödeme",
- "steps.card3.p": "Ünite seçilip alım koşulları sabitlendikten sonra %30",
+ "steps.card3.p": "Sözleşmeler imzalandıktan sonra %30",
  "steps.card4.title": "Takvime göre ödemeler",
  "steps.card4.p": "İnşaat aşamalarından etkilenmeyen sabit tarihler",
  "steps.card5.title": "Tamamlanmış bir varlık",
