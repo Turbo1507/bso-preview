@@ -888,3 +888,27 @@ html body .site-footer .footer-col a{line-height:18px}
 
 /* двор с бассейном: вода видна над текстом, темнеет только низ */
 html body .ab-grid .ab-court.c-photo:has(.c-photo-t)::after{background:linear-gradient(to top, rgba(11,12,11,.92) 0%, rgba(11,12,11,.8) 42%, rgba(11,12,11,.1) 74%, rgba(11,12,11,0) 100%)}
+/* форма: поля одной высоты, на низких окнах целиком в экран */
+html body #leadForm .lead-field input:not([type=hidden]):not([type=checkbox]), html body #leadForm .lead-field button{height:44px; min-height:44px; box-sizing:border-box}
+html body #leadForm .lead-field button{display:flex; align-items:center; padding-top:0; padding-bottom:0}
+@media (min-width:901px){
+  html.vh-700 body .lead-panel{padding-top:24px; padding-bottom:20px}
+  html.vh-700 body .lead-panel{width:min(680px, calc(100vw - 48px)); max-width:none}
+  html.vh-700 body #leadForm{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px}
+  html.vh-700 body #leadForm > *{grid-column:1/-1}
+  html.vh-700 body #leadForm .lead-field{grid-column:auto; margin-top:16px}
+  html.vh-700 body #leadForm .lead-field:has(textarea){grid-column:1/-1}
+}
+@media (max-width:900px){ html body .lead-panel{padding-top:20px; padding-bottom:12px} html body #leadForm .lead-field{margin-top:12px} }
+html body #leadForm .csel-val{margin:0; padding:0; transform:none; line-height:20px; text-box:trim-both cap alphabetic; overflow:visible}
+html body #leadForm .csel-chev{transform:none; margin:0}
+html body #leadForm .csel.is-open .csel-chev{transform:rotate(180deg)}
+html body #leadForm .lead-form-sub + .lead-field{margin-top:20px}
+@media (min-width:901px){ html.vh-700 body #leadForm .lead-form-sub ~ .lead-field:nth-of-type(-n+2){margin-top:20px} }
+/* цифры в контактах: подписи в две строки, между цифрами тонкие линии */
+.ct-stats > div{position:relative}
+.ct-ln{position:absolute; background:rgba(255,255,255,.28)}
+@media (min-width:601px){ html body .ct-stats{column-gap:var(--s40)} .ct-ln{left:-20px; top:0; bottom:0; width:1px} }
+@media (min-width:1280px){ html body .ct-stats{column-gap:var(--s80)} .ct-ln{left:-40px} }
+@media (min-width:601px) and (max-width:1023px){ html body .ct-stats > div > span{font-size:14px; line-height:18px} }
+@media (max-width:600px){ html body .ct-stats{gap:var(--s40)} .ct-ln{left:0; right:0; top:-20px; height:1px} }

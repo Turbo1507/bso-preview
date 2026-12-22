@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon-2.png">
 <!-- базовые стили общие с главной, тёмная тема своя -->
 <link rel="stylesheet" href="css/styles.css?v=20261216081310">
-<link rel="stylesheet" href="css/v2.css?v=20261216081310">
+<link rel="stylesheet" href="css/v2.css?v=20261223081310">
 <!-- Meta Pixel: грузится только после согласия, по кнопке «Понятно» в cookie-баннере
      (bso_cookie_ok=1, main.js зовёт bsoPixel()). Lead — заявка ушла, Contact — клик в WhatsApp. Ботов и headless не считаем. -->
 <script>
@@ -23,6 +23,20 @@ fbq('init','1643530640022999');fbq('track','PageView');
 };
 try{if(localStorage.getItem('bso_cookie_ok')==='1')bsoPixel()}catch(e){}
 </script>
+<style>
+.legal-page{padding:40px 0 80px}
+.legal-page .container{max-width:1600px; padding-inline:clamp(40px, calc(12.5vw - 100px), 80px)}
+.legal-page .back{display:inline-flex; align-items:center; min-height:44px}
+.legal-page .docs-wa{display:inline-flex; align-items:center; justify-content:center; height:48px; padding:0 24px; margin-top:16px; color:#131313; border:0; font-size:16px; line-height:20px; min-height:48px}
+.legal-page h1{margin-bottom:16px}
+.docs-grid{display:grid; gap:16px; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:40px}
+.docs-grid>div{padding:24px; border-radius:var(--r-lg,16px); background:#1e1e1e}
+.docs-grid h2{margin-top:0; color:#e0b64c}
+.docs-grid p, .docs-grid li{line-height:20px}
+.docs-grid :last-child{margin-bottom:0}
+@media (max-width:1000px){.docs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.legal-page{padding:16px 0 60px} .legal-page .container{padding-inline:16px} .docs-grid{grid-template-columns:1fr; margin-top:24px}}
+</style>
 </head>
 <body>
 <section class="legal-page">
@@ -34,33 +48,30 @@ try{if(localStorage.getItem('bso_cookie_ok')==='1')bsoPixel()}catch(e){}
     <h1 data-i18n="docs.h1">Documents and Permits</h1>
     <p data-i18n="docs.intro">What is already in place for Black Sands Oasis and what the contract secures.</p>
 
-    <h2 data-i18n="docs.h2_pbg">Building permit</h2>
-    <p data-i18n="docs.pbg">The PBG permit (Persetujuan Bangunan Gedung) has been obtained. It is issued by the Indonesian government and is required before any construction. Building has been under way since February 2026.</p>
-
-    <h2 data-i18n="docs.h2_land">Land rights</h2>
-    <p data-i18n="docs.land">A 35-year leasehold plus a guaranteed 20-year extension. The project is being built inside the Nuanu cluster on land provided under an agreement with Wooden Fish Village (Nuanu).</p>
-
-    <h2 data-i18n="docs.h2_warranty">Warranties</h2>
+    <div class="docs-grid">
+    <div><h2 data-i18n="docs.h2_pbg">Building permit</h2>
+    <p data-i18n="docs.pbg">The PBG permit (Persetujuan Bangunan Gedung) has been obtained. It is issued by the Indonesian government and is required before any construction. Building has been under way since February 2026.</p></div>
+    <div><h2 data-i18n="docs.h2_land">Land rights</h2>
+    <p data-i18n="docs.land">A 35-year leasehold plus a guaranteed 20-year extension. The project is being built inside the Nuanu cluster on land provided under an agreement with Wooden Fish Village (Nuanu).</p></div>
+    <div><h2 data-i18n="docs.h2_warranty">Warranties</h2>
     <ul>
       <li data-i18n="docs.w1">25 years on the structure</li>
       <li data-i18n="docs.w2">5 years on internal utilities</li>
       <li data-i18n="docs.w3">1 year on finishes and appliances</li>
-    </ul>
-
-    <h2 data-i18n="docs.h2_deal">Contracts</h2>
+    </ul></div>
+    <div><h2 data-i18n="docs.h2_deal">Contracts</h2>
     <ul>
       <li data-i18n="docs.deal1">Reservation: a $1,500 deposit secures the unit and fixes the price for 14 days. The deposit is non-refundable.</li>
       <li data-i18n="docs.deal2">Purchase: 30% after the contracts are signed, the rest on fixed dates. Unit specifications, timelines and terms are set out in the contract.</li>
-    </ul>
-
-    <h2 data-i18n="docs.h2_dev">Developer</h2>
-    <p><span data-i18n="docs.dev_before">PT. UNIT NUANU PROPERTY, a limited liability company registered in Indonesia. Address and details are on the page </span><a href="legal-info.html" data-i18n="docs.dev_link">Company Legal Information</a></p>
-
-    <h2 data-i18n="docs.h2_copy">Copies of documents</h2>
-    <p><span data-i18n="docs.copy_before">To view the documents, message the manager on </span><a href="https://wa.me/628133917731" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+    </ul></div>
+    <div><h2 data-i18n="docs.h2_dev">Developer</h2>
+    <p><span data-i18n="docs.dev_before">PT. UNIT NUANU PROPERTY, a limited liability company registered in Indonesia. Address and details are on the page </span><a href="legal-info.html" data-i18n="docs.dev_link">Company Legal Information</a></p></div>
+    <div><h2 data-i18n="docs.h2_copy">Copies of documents</h2>
+    <p><span data-i18n="docs.copy_before">A manager will show you the permit, the contracts and the unit specifications</span></p><p><a class="btn btn-clay docs-wa" href="https://wa.me/628133917731" target="_blank" rel="noopener noreferrer">WhatsApp</a></p></div>
+    </div>
   </div>
 </section>
 <script src="js/langs.js?v=20261216081310"></script>
-<script src="js/legal.js?v=20261223"></script>
+<script src="js/legal.js?v=20261223b"></script>
 </body>
 </html>

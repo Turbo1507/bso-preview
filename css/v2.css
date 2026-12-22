@@ -913,7 +913,7 @@ h2{font-family:'Prata',Georgia,'Times New Roman',serif; font-weight:400; line-he
 /* стили собраны здесь, в теме, а не инлайном в самих файлах */
 .legal-page{padding:calc(var(--sp-3xl) + 60px) 0 var(--sp-3xl)}
 .legal-head{display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:var(--sp-lg)}
-.legal-page h1{font-family:'Prata',Georgia,serif; font-size:clamp(30px,4vw,48px); font-weight:400;
+.legal-page h1{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:clamp(30px,4vw,48px); font-weight:500;
   line-height:1.06; letter-spacing:-.005em; margin:0 0 var(--sp-lg)}
 /* подзаголовки юрстраницы — Helvetica, а не Prata: у Prata только вес 400,
    на 500 браузер синтезировал бы псевдожир */
