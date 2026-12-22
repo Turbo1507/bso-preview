@@ -929,3 +929,14 @@ html body #leadForm .lead-form-sub + .lead-field{margin-top:20px}
 #baliWeatherWrap:has(#baliTemp:empty){display:none}
 /* заголовки карточек в переводах встают в две строки: строки ближе, чем отступ до текста */
 @media (min-width:1440px){ html:not(:lang(ru)):not(:lang(en)) body #observatory .c-row-t h3{line-height:1.07} html:not(:lang(ru)):not(:lang(en)) body section .c-photo-t h3{line-height:1.1} }
+/* плашка cookies: текст со ссылкой, под ним две равные кнопки */
+html body .cookie-note:not(#_){width:min(400px,calc(100vw - 32px)); padding:var(--s24); border-radius:12px}
+html body .cookie-note p:not(#_){padding-right:var(--s24); font-size:14px; line-height:18px; text-wrap:pretty}
+html body .cookie-note p a{color:var(--gold); white-space:nowrap; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:rgba(201,169,97,.45); transition:text-decoration-color .3s}
+@media (hover:hover){ html body .cookie-note p a:hover{text-decoration-color:currentColor} }
+html body .cookie-note-row:not(#_){display:grid; grid-template-columns:1fr 1fr; gap:var(--s8); margin-top:var(--s16)}
+html body .cookie-note-row .btn:not(#_){width:100%; min-width:0; height:44px; min-height:44px; padding:0 var(--s12) !important; font-size:14px; line-height:18px; font-weight:500; justify-content:center; text-align:center}
+@media (max-width:600px){ html body .cookie-note:not(#_){left:16px; right:16px; bottom:16px; width:auto; padding:20px} }
+@media (min-width:601px) and (max-width:860px){ html body .cookie-note:not(#_){left:auto; right:24px; bottom:24px} }
+html body .cookie-x:not(#_){top:15px; right:13px}
+@media (max-width:600px){ html body .cookie-x:not(#_){top:11px; right:9px} }

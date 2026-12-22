@@ -1097,12 +1097,12 @@ if (window.setLang) window.setLang(document.documentElement.lang || 'en');
 
 /* ---------- уведомление про куки/локальное хранилище ----------
    В браузере хранятся язык (куки bso_lang), тема (bsoTheme) и факт согласия.
-   «Понятно» = согласие на Meta Pixel, до клика пиксель не грузится. Баннер
+   «Принять» = согласие на Meta Pixel, до клика пиксель не грузится. Баннер
    показывается один раз, ждёт пару секунд, чтобы не перебивать первый экран,
    и уступает модалке заявки. */
 const cookieNote = document.getElementById('cookieNote');
 if (cookieNote) {
-  // '1' согласился, '0' закрыл крестиком: пиксель не грузим, плашку больше не показываем
+  // '1' согласился, '0' отклонил или закрыл крестиком: пиксель не грузим, плашку больше не показываем
   let answered = false;
   try { answered = localStorage.getItem('bso_cookie_ok') !== null; } catch (e) {}
   if (!answered) {
@@ -1114,6 +1114,8 @@ if (cookieNote) {
     };
     const okBtn = document.getElementById('cookieOk');
     if (okBtn) okBtn.addEventListener('click', () => answer('1'));
+    const noBtn = document.getElementById('cookieNo');
+    if (noBtn) noBtn.addEventListener('click', () => answer('0'));
     const xBtn = document.getElementById('cookieX');
     if (xBtn) {
       xBtn.addEventListener('click', () => answer('0'));
