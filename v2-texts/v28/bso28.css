@@ -374,7 +374,7 @@ html body section p, html body footer p{text-wrap:pretty}
 
 /* невысокое окно телефона: блок целиком на экране, поля карточек не меньше 16 */
 @media (max-width:900px){
-  html body .bso3d{height:clamp(300px, calc(var(--vh)*100 - 214px), min(118vw, 560px))}
+  html body .bso3d:not(.bso3d--full){height:clamp(300px, calc(var(--vh)*100 - 214px), min(118vw, 560px))}
   html.vh-700 .b-head{margin-bottom:var(--s24)}
   html.vh-700 .st-list{gap:var(--s8)} html.vh-700 .st-card{padding:var(--s20)}
   html.vh-700 .gr-grid{gap:var(--s20)} html.vh-700 .gr-item img{height:80px}
@@ -398,7 +398,7 @@ html body section p, html body footer p{text-wrap:pretty}
 /* телефон боком: содержимое важнее высоты экрана */
 @media (max-width:960px) and (orientation:landscape) and (max-height:430px){
   .ab-photos > *{height:240px} .tr-photo{height:300px} .fi-card{height:320px} .iv-grid{grid-template-columns:5fr 3fr 5fr; grid-auto-rows:240px} .iv-1{grid-column:auto}
-  html body .bso3d{height:280px} .ob-main{height:260px} .ob-small .c-photo{height:200px}
+  html body .bso3d:not(.bso3d--full){height:280px} .ob-main{height:260px} .ob-small .c-photo{height:200px}
   html body #plans .plans-viewer{height:220px !important}
   html body section .gal-slide{flex-basis:44%} html body section .gal-slide img{max-height:none; height:260px; aspect-ratio:auto}
   .ct{padding-top:80px}
@@ -651,7 +651,6 @@ html body .bso3d-open:not(#_):not(#_), html body .plans-map-btn:not(#_):not(#_){
   html.vh-600 body .bso3d:not(.bso3d--full){height:clamp(320px, calc(var(--vh)*100 - 220px), 420px)}
 }
 @media (max-width:380px){
-  html.vh-700 .st-card-t{gap:var(--s12)}
   html.vh-700 .st-head{margin-bottom:var(--s24)}
 }
 
@@ -815,7 +814,6 @@ html body .ot-photo.c-photo:has(.c-photo-t)::after{background:linear-gradient(to
 }
 @media (min-width:901px) and (max-width:1100px){
   html.vh-lap body #plans .plans-viewer{height:clamp(300px, calc(var(--vh)*100 - 344px), 560px)}
-  .nu-res .c-photo-t{gap:var(--s12)}
 }
 /* у низкой карточки резидента фото остаётся фоном, заголовок не спорит с небом */
 @media (min-width:901px) and (max-width:1599px){ html body .nu-side .nu-res.c-photo:has(.c-photo-t)::after{background:linear-gradient(to top, rgba(11,12,11,.92) 0%, rgba(11,12,11,.8) 60%, rgba(11,12,11,.45) 100%)} }
@@ -834,4 +832,24 @@ html body .ot-photo.c-photo:has(.c-photo-t)::after{background:linear-gradient(to
 @media (min-width:1600px){
   html body #observatory .ot-cards h3{font-size:24px; line-height:28px}
   html body #observatory .ot-cards p{font-size:18px; line-height:24px}
+}
+
+/* Телефон и планшет: Observatory лентой карточек, резидент рядом с цифрами, «О проекте» целиком в экран */
+@media (max-width:900px){
+  .ot-cards.c-track{display:flex; margin:0 calc(var(--edge-m)*-1); padding:0 var(--edge-m)}
+  .ot-cards.c-track .c-row{flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:var(--s20); padding:var(--s20)}
+  .ot-dots{order:3} .ot-cta{order:4}
+  .ot-photo{height:clamp(200px, calc(var(--vh)*100 - 468px), 520px)}
+}
+@media (max-width:600px){ .ab-photos > *{height:clamp(196px, calc(var(--vh)*100 - 470px), 300px)} }
+@media (min-width:601px) and (max-width:900px){
+  html body .nu-side{display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .nu-side .nu-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .nu-side .nu-res{min-height:232px}
+}
+@media (max-width:359px){
+  html body #plans .plans-stat:not(#planPriceStat){padding-left:var(--s8); padding-right:var(--s8)}
+  html body #plans .plans-stat:not(#planPriceStat) > div{gap:var(--s4)}
+  html body #plans .plans-stat:not(#planPriceStat) .k{font-size:12px}
+  html body #plans .plans-stat:not(#planPriceStat) .v{font-size:14px}
 }
