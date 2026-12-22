@@ -6,7 +6,7 @@ const D = window.I18N.en;
 const T = {
 "Бали в рейтинге Tripadvisor 2026":"Bali in Tripadvisor’s 2026 ranking","Менее 30%":"Under 30%","территории Nuanu отдано под застройку":"of Nuanu’s land is given to buildings",
 "Камерный комплекс вилл в стиле Desert Modernism в Nuanu, в 3 минутах от океана":"An intimate Desert Modernism villa complex in Nuanu, 3 minutes from the ocean",
-"Парки, арт‑объекты и набережная бесплатно, шаттлы и охрана 24/7, скидки в ресторанах, приоритет в школу ProEd":"Free parks, art and promenade, shuttles and 24/7 security, restaurant discounts, priority at ProEd school",
+"Парки и набережная бесплатно, шаттлы и охрана 24/7, скидки, приоритет в школу ProEd":"Free parks and promenade, shuttles, 24/7 security, discounts, priority at ProEd school",
 "Вилла внутри терракотовой башни":"A villa inside a terracotta tower","Арт‑объект в парке Nuanu":"Art installation in a Nuanu park","Башня Observatory Suite вечером":"Observatory Suite tower in the evening","Комплекс вилл в культурном кластере Nuanu, западное побережье Бали":"A villa complex in the Nuanu cultural cluster on Bali’s west coast",
 "Свободный вход в парки, к арт‑объектам и на набережную, шаттлы и охрана 24/7. Скидки на события и в ресторанах, приоритет при зачислении в школу ProEd":"Free entry to the parks, art installations and promenade, shuttles and 24/7 security. Discounts on events and in restaurants, priority admission to ProEd school",
 "Вилла на четырёх уровнях внутри 15‑метровой терракотовой башни":"A four-level villa inside a 15‑metre terracotta tower",

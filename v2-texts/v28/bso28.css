@@ -853,3 +853,16 @@ html body .ot-photo.c-photo:has(.c-photo-t)::after{background:linear-gradient(to
   html body #plans .plans-stat:not(#planPriceStat) .k{font-size:12px}
   html body #plans .plans-stat:not(#planPriceStat) .v{font-size:14px}
 }
+
+/* башня в кадре целиком, с верхним краем; подписи на фото читаются */
+.ab-obs img{object-position:50% 0}
+@media (max-width:600px){ html body .ot-photo.c-photo:has(.c-photo-t)::after{background:linear-gradient(to top, rgba(11,12,11,.92) 0%, rgba(11,12,11,.72) 30%, rgba(11,12,11,0) 64%)} }
+@media (min-width:901px) and (max-width:1439px){ .nu-res img{object-position:50% 40%} }
+/* широкий экран: карточки уже и крупнее, фото забирает остаток */
+@media (min-width:1600px){
+  .ot-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+  html body #observatory .ot-cards h3{font-size:28px; line-height:32px}
+  html body #observatory .ot-cards p{font-size:20px; line-height:26px}
+  .ot-cards .c-row{padding:var(--s24); gap:var(--s24)}
+}
+html body section .nu-side .nu-res p{text-wrap:balance}
