@@ -25,6 +25,7 @@ const T = {
 "Пальмы и сад у терракотовой стены":"Palms and a garden by a terracotta wall",
 "&lt;30% застройки":"&lt;30% built up",
 "Больше 70% территории Nuanu свободно от домов":"More than 70% of Nuanu’s land stays free of buildings",
+"Вилла со своим садом и бассейном":"A villa with its own garden and pool","Документы и разрешения":"Documents and permits",
 "Запросить детали Observatory Suite":"Request Observatory Suite details","Зелёные холмы вокруг комплекса":"Green hills around the complex",
 "Строим 83 виллы, 20 студий, 8 пентхаусов и Observatory Suite внутри башни":"We are building 83 villas, 20 studios, 8 penthouses and the Observatory Suite inside the tower",
 "35+ объектов в Nuanu":"35+ facilities in Nuanu","Инфраструктура города уже открыта и доступна резидентам":"The city’s infrastructure is already open to residents",

@@ -222,3 +222,9 @@ document.querySelectorAll('[data-lang-opt="ru"],[data-lang-opt="en"]').forEach(f
   const cta = document.querySelector('.ot-cta'), t = document.querySelector('#leadForm textarea[name="comment"]');
   if (cta && t) cta.addEventListener('click', () => { if (!t.value.trim()) t.value = 'Observatory Suite'; });
 })();
+
+/* форму открыли снова: старое «Спасибо» или ошибка не висят */
+document.querySelectorAll('.js-lead-open').forEach(el => el.addEventListener('click', () => {
+  const s = document.querySelector('#leadForm [data-status]');
+  if (s) { s.textContent = ''; s.className = 'lead-status'; }
+}));

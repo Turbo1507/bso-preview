@@ -885,3 +885,6 @@ html body .site-footer :is(.footer-brand p, .footer-col a, .footer-bottom, .foot
 html body .site-footer .footer-col a{line-height:18px}
 @media (min-width:1000px) and (max-width:1100px){ html body .site-footer .footer-col a:has(.u5){white-space:nowrap} }
 @media (min-width:1600px){ html body #observatory .ot-cards p:not(#_){font-size:20px; line-height:24px} }
+
+/* двор с бассейном: вода видна над текстом, темнеет только низ */
+html body .ab-grid .ab-court.c-photo:has(.c-photo-t)::after{background:linear-gradient(to top, rgba(11,12,11,.92) 0%, rgba(11,12,11,.8) 42%, rgba(11,12,11,.1) 74%, rgba(11,12,11,0) 100%)}
