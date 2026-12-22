@@ -914,3 +914,18 @@ html body #leadForm .lead-form-sub + .lead-field{margin-top:20px}
 @media (max-width:600px){ html body .ct-stats{gap:var(--s40)} .ct-ln{left:0; right:0; top:-20px; height:1px} }
 /* низкий телефон: заголовок формы в одну строку, комментарий ростом с остальные поля, иначе форма прокручивается */
 @media (max-width:600px){ html.vh-700 body #leadForm h3{font-size:18px; line-height:24px; letter-spacing:-.01em} html.vh-700 body #leadForm .lead-field textarea{height:44px; min-height:44px} }
+/* узкий ноутбук: у формата с длинной подписью кнопки уходят во второй ряд, ряды держим ближе */
+@media (min-width:901px) and (max-width:1365px){ html body #plans .plans-info{gap:var(--s16) var(--s24)} }
+/* длинные слова переводов в половинных плитках */
+@media (max-width:600px){ html:is(:lang(id),:lang(fr),:lang(es),:lang(it),:lang(tr),:lang(nl)) body section .iv-grid :is(.iv-2,.iv-4) h3{font-size:17px; line-height:22px; white-space:nowrap} }
+/* подписи цифр в контактах на телефоне держим в две строки на всех языках */
+@media (max-width:600px){ html body .ct-stats > div > span{max-width:288px} }
+@media (min-width:601px) and (max-width:1023px){ html:lang(es) body .ct-stats > div > b{font-size:18px; letter-spacing:-.02em; white-space:nowrap} }
+/* «Как купить» на низком телефоне: пять шагов помещаются в экран целиком */
+@media (max-width:600px){ html.vh-700 body section .st-card-t{gap:var(--s12)} html.vh-700 body .st-card{padding-top:var(--s16); padding-bottom:var(--s16)} }
+@media (max-width:359px){ html:not(:lang(ru)):not(:lang(en)) body section .iv-grid :is(.iv-2,.iv-4) h3{font-size:15px; line-height:20px; letter-spacing:-.03em} }
+@media (min-width:601px) and (max-width:743px){ html:lang(es) body .ct-stats > div > b{font-size:15px} }
+/* запятая перед погодой не висит, пока температура не пришла */
+#baliWeatherWrap:has(#baliTemp:empty){display:none}
+/* заголовки карточек в переводах встают в две строки: строки ближе, чем отступ до текста */
+@media (min-width:1440px){ html:not(:lang(ru)):not(:lang(en)) body #observatory .c-row-t h3{line-height:1.07} html:not(:lang(ru)):not(:lang(en)) body section .c-photo-t h3{line-height:1.1} }

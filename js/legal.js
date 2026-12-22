@@ -2,6 +2,7 @@
    Свой маленький словарь, а не общий i18n.js: тот синхронизирует планировки
    и пины Nuanu, здесь это не нужно. <title> всегда на английском. */
 (function () {
+  var JS = document.currentScript.src.replace(/[^/]*$/, '');
   var DICT = {
     ru: {
       "legal.back": "← Вернуться на сайт Black Sands Oasis",
@@ -154,12 +155,12 @@
       if (v != null) el.textContent = v;
     });
     var back = document.getElementById('legalBack');
-    if (back) back.href = (/^\/bso-preview\//.test(location.pathname) ? '/bso-preview/v2-texts/v28/' + (lang === 'ru' ? '' : 'en/') : window.bsoLang ? window.bsoLang.url(lang) : '/') + '#footer';
+    if (back) back.href = (/^\/bso-preview\//.test(location.pathname) ? '/bso-preview/v2-texts/v28/' + (lang === 'ru' ? '' : lang + '/') : window.bsoLang ? window.bsoLang.url(lang) : '/') + '#footer';
     if (window.bsoLangSync) window.bsoLangSync(lang);
   }
   function load(lang) {
     var sc = document.createElement('script');
-    sc.src = '/js/i18n-' + lang + '.js';
+    sc.src = JS + 'i18n-' + lang + '.js?v=20261225';
     sc.onload = function () { if (window.BSO_LEGAL[lang]) apply(lang); };
     document.head.appendChild(sc);
   }
@@ -167,8 +168,9 @@
   /* язык: выбор в куки, иначе адрес, с которого пришли (/fr/ → fr), иначе EN */
   var lang = window.bsoLang && window.bsoLang.get();
   if (!lang) {
-    var m = /^\/([a-z]{2})\//.exec(document.referrer ? (new URL(document.referrer, location.href)).pathname : '');
+    var m = /(?:^|\/v28)\/([a-z]{2})\//.exec(document.referrer ? (new URL(document.referrer, location.href)).pathname : '');
     if (m && CODES.indexOf(m[1]) >= 0 && document.referrer.indexOf(location.host) >= 0) lang = m[1];
+    else if (/\/v2-texts\/v28\/(index\.html)?([?#]|$)/.test(document.referrer) && document.referrer.indexOf(location.host) >= 0) lang = 'ru';
   }
   /* consent → legal-info: адрес уже без языка, держим его на время вкладки */
   try { if (!lang) lang = sessionStorage.getItem('bso_legal_lang'); if (lang) sessionStorage.setItem('bso_legal_lang', lang); } catch (e) {}

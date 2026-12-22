@@ -1,7 +1,7 @@
 // Текст по центру плашки: поле сверху (до заглавной) против поля снизу (до базовой линии).
 // node v2-texts/v28/center.cjs [ru|en|all]
 const p = require('/Users/dima/.claude/агенты/дизайнер/qa/node_modules/puppeteer-core');
-const L = { ru: [''], en: ['en/'], all: ['', 'en/'] }[process.argv[2] || 'ru'];
+const L = (process.env.LANGS ? process.env.LANGS.split(',').map((x) => x + '/') : null) || { ru: [''], en: ['en/'], all: ['', 'en/'] }[process.argv[2] || 'ru'];
 (async () => {
   const b = await p.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
   let n = 0;

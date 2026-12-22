@@ -2,7 +2,7 @@
 // node v2-texts/v28/twin.cjs [ru|en|all] ; ONLY=390,1440 — только эти ширины. Вкладки идут по три, прогон около минуты.
 const p = require('/Users/dima/.claude/агенты/дизайнер/qa/node_modules/puppeteer-core');
 const base = process.env.BASE || 'http://localhost:8794/bso-preview/v2-texts/v28/';
-const L = { ru: [''], en: ['en/'], all: ['', 'en/'] }[process.argv[2] || 'all'];
+const L = (process.env.LANGS ? process.env.LANGS.split(',').map((x) => x + '/') : null) || { ru: [''], en: ['en/'], all: ['', 'en/'] }[process.argv[2] || 'all'];
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean).map(Number);
 const SIZES = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1280, 560], [1280, 690], [1440, 606], [1440, 663], [1440, 790], [1920, 945]].filter(([w]) => !ONLY.length || ONLY.includes(w));
 const check = () => {

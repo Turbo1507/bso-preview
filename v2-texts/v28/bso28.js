@@ -4,11 +4,11 @@ function bsoTypo(root) {
   while ((n = w.nextNode())) {
     if (!/\S \S/.test(n.data) || /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
     var t = n.data
-      .replace(/(^|[\s\u00a0(«“])([A-Za-zА-Яа-яЁёÀ-ÿ]{1,2}|для|без|над|под|при|про|the|and|for) (?=\S)/g, '$1$2' + N)
-      .replace(/([\s\u00a0])([A-Za-zА-Яа-яЁё]{1,2}) (?=\S)/g, '$1$2' + N)
+      .replace(/(^|[\s\u00a0(«“])([A-Za-zА-Яа-яЁёІіЇїЄєҐґÀ-ÿĞğİıŞş]{1,2}|для|без|над|под|при|про|від|між|the|and|for|les|des|une|sur|par|los|las|del|con|por|para|gli|dei|del|per|een|het|van|met|voor|dan|di) (?=\S)/g, '$1$2' + N)
+      .replace(/([\s\u00a0])([A-Za-zА-Яа-яЁёІіЇїЄєҐґÀ-ÿĞğİıŞş]{1,2}) (?=\S)/g, '$1$2' + N)
       .replace(/([\s\u00a0])(в|к|с|у|о|и|а|на|by|to|of|in) $/, '$1$2' + N)
       .replace(/аэропорта Нгурах/, 'аэропорта' + N + 'Нгурах')
-      .replace(/(\d) (?=[A-Za-zА-Яа-яЁё²]{1,9}(?![A-Za-zА-Яа-яЁё]))/g, '$1' + N);
+      .replace(/(\d) (?=[A-Za-zА-Яа-яЁёІіЇїЄєҐґÀ-ÿĞğİıŞş²]{1,9}(?![A-Za-zА-Яа-яЁёІіЇїЄєҐґÀ-ÿĞğİıŞş]))/g, '$1' + N);
     if (t !== n.data) n.data = t;
   }
 }
@@ -67,12 +67,13 @@ document.querySelectorAll('.c-track').forEach(function (track) {
     var lang = window.__bsoLang || document.documentElement.lang || 'en';
     var W = wrap.clientWidth, H = wrap.clientHeight;
     if (!W) return;
+    var L7 = { 'International School, Kindergarten, Children’s Creativity Village': 'pins.school', 'Art Venue for Events': 'pins.art', 'Pool in the Utopia Cave': 'pins.pool' };
     /* кадр 2:1 обрезан по рамке (object-fit:cover, object-position 50% 25%): точки считаем от целого снимка */
     var iw = Math.max(W, H * 2), ih = iw / 2, CROP = .25;
     var B = window.BSO_NUANU_BADGE_PIN || { dot: [21.23, 20.8] };
     var items = [{ t: 'Black Sands Oasis', x: B.dot[0], y: B.dot[1], bso: true }].concat(NUANU_PINS.map(function (p) {
       var s = SHORT[p.en];
-      return { t: s && lang === 'ru' ? s[0] : s && lang === 'en' ? s[1] : pinName(p, lang), full: pinName(p, lang), x: p.dot[0], y: p.dot[1] };
+      return { t: s && lang === 'ru' ? s[0] : s && (lang === 'en' || !L7[p.en]) ? s[1] : L7[p.en] ? window.bsoT(L7[p.en]) || pinName(p, lang) : pinName(p, lang), full: pinName(p, lang), x: p.dot[0], y: p.dot[1] };
     }));
     wrap.innerHTML = '';
     items.forEach(function (it) {
@@ -165,9 +166,10 @@ if (typeof COLLAGE_LAYOUTS !== 'undefined') {
   renderPlan('studio', window.__bsoLang || document.documentElement.lang || 'en');
 }
 
-/* в превью готовы RU и EN, список языков ведёт на их адреса */
-document.querySelectorAll('[data-lang-opt="ru"],[data-lang-opt="en"]').forEach(function (a) {
-  a.href = '/bso-preview/v2-texts/v28/' + (a.getAttribute('data-lang-opt') === 'en' ? 'en/' : '');
+/* в превью у языков свои адреса, русский в корне v28 */
+document.querySelectorAll('[data-lang-opt]').forEach(function (a) {
+  var l = a.getAttribute('data-lang-opt');
+  a.href = '/bso-preview/v2-texts/v28/' + (l === 'ru' ? '' : l + '/');
 });
 
 /* Лёгкое видео хиро на телефоне: v2.js ставит общий ролик, подменяем на ужатую копию */

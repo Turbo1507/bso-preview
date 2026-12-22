@@ -13,17 +13,19 @@ const D = [
 ];
 (async () => {
   const b = await p.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
-  const langs = process.argv[2] === 'en' ? ['en/'] : process.argv[2] === 'all' ? ['', 'en/'] : [''];
+  const langs = process.env.LANGS ? process.env.LANGS.split(',').map((x) => x + '/') : process.argv[2] === 'en' ? ['en/'] : process.argv[2] === 'all' ? ['', 'en/'] : [''];
   let total = 0;
-  for (const path of langs) for (const [name, w, h, dpr] of D) {
-    if (process.argv[3] && !name.includes(process.argv[3])) continue;
+  // вкладки идут пачкой по шесть, вывод по порядку
+  const jobs = langs.flatMap((path) => D.filter(([n]) => !process.argv[3] || n.includes(process.argv[3])).map((d) => [path, ...d])), out = [];
+  let next = 0;
+  const run = async (path, name, w, h, dpr, n) => {
     const touch = w < 1200 && !/Mac|Win/.test(name);
     const pg = await (await b.createBrowserContext()).newPage();
     const errs = [];
     pg.on('pageerror', (e) => errs.push('JS ' + e.message));
     await pg.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await pg.setViewport({ width: w, height: h, deviceScaleFactor: Math.min(dpr, 2), isMobile: touch, hasTouch: touch });
-    await pg.goto(base + path, { waitUntil: 'networkidle2', timeout: 60000 }).catch((e) => errs.push(e.message));
+    await pg.goto(base + path, { waitUntil: 'load', timeout: 60000 }).catch((e) => errs.push(e.message));
     await pg.addStyleTag({ content: '.reveal{opacity:1!important;transform:none!important}' });
     await new Promise((r) => setTimeout(r, 500));
     const m = await pg.evaluate((touch) => {
@@ -100,9 +102,11 @@ const D = [
     }, touch);
     const all = [...m, ...errs.filter((e) => !/503/.test(e))];
     total += all.length;
-    console.log((path ? 'EN ' : 'RU ') + name + ' ' + w + '×' + h + ': ' + (all.length ? all.join(' | ') : 'ок'));
+    out[n] = ((path ? path.slice(0, 2).toUpperCase() + ' ' : 'RU ') + name + ' ' + w + '×' + h + ': ' + (all.length ? all.join(' | ') : 'ок'));
     await pg.browserContext().close();
-  }
+  };
+  await Promise.all(Array.from({ length: 6 }, async () => { while (next < jobs.length) { const n = next++; await run(...jobs[n], n); } }));
+  console.log(out.join('\n'));
   console.log('всего', total);
   await b.close();
 })();

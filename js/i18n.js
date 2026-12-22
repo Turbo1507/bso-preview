@@ -258,7 +258,7 @@ window.I18N = {
     "plans.cta": "Purchase",
     "steps.title": "How to buy a villa",
     "steps.card1.title": "Choosing a unit",
-    "steps.card1.p": "A personal selection of the format that matches how you plan to use it",
+    "steps.card1.p": "A format selected for how you plan to use it",
     "steps.card2.title": "Deposit",
     "steps.card2.p": "A non-refundable $1,500 booking deposit",
     "steps.card3.title": "First payment",
