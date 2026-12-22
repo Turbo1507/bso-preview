@@ -912,3 +912,5 @@ html body #leadForm .lead-form-sub + .lead-field{margin-top:20px}
 @media (min-width:1280px){ html body .ct-stats{column-gap:var(--s80)} .ct-ln{left:-40px} }
 @media (min-width:601px) and (max-width:1023px){ html body .ct-stats > div > span{font-size:14px; line-height:18px} }
 @media (max-width:600px){ html body .ct-stats{gap:var(--s40)} .ct-ln{left:0; right:0; top:-20px; height:1px} }
+/* низкий телефон: заголовок формы в одну строку, комментарий ростом с остальные поля, иначе форма прокручивается */
+@media (max-width:600px){ html.vh-700 body #leadForm h3{font-size:18px; line-height:24px; letter-spacing:-.01em} html.vh-700 body #leadForm .lead-field textarea{height:44px; min-height:44px} }
