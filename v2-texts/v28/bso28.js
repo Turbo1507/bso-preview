@@ -230,3 +230,23 @@ document.querySelectorAll('.js-lead-open').forEach(el => el.addEventListener('cl
   const s = document.querySelector('#leadForm [data-status]');
   if (s) { s.textContent = ''; s.className = 'lead-status'; }
 }));
+
+/* цифры в контактах: колонка по ширине своего текста, иначе линия липнет к следующей цифре */
+(() => {
+  const box = document.querySelector('.ct-stats'); if (!box) return;
+  const cols = [...box.children], r = document.createRange();
+  const fit = () => {
+    box.style.gridTemplateColumns = ''; box.style.columnGap = '';
+    if (innerWidth <= 767) return;
+    const left = cols.map((c) => c.getBoundingClientRect().left);
+    const w = cols.map((c, i) => Math.ceil(Math.max(...[...c.querySelectorAll(':scope > b, :scope > span')].map((e) => { r.selectNodeContents(e); return r.getBoundingClientRect().right - left[i]; }))) + 1);
+    const gap = Math.floor((box.clientWidth - w.reduce((a, b) => a + b, 0)) / (cols.length - 1));
+    if (gap < 40) return;
+    box.style.gridTemplateColumns = w.map((x) => x + 'px').join(' ');
+    box.style.columnGap = gap + 'px';
+    box.style.setProperty('--ln', -Math.round(gap / 2) + 'px');
+  };
+  let was = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== was) { was = innerWidth; fit(); } });
+  fit(); addEventListener('load', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();

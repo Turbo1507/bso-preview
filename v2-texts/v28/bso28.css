@@ -940,3 +940,5 @@ html body .cookie-note-row .btn:not(#_){width:100%; min-width:0; height:44px; mi
 @media (min-width:601px) and (max-width:860px){ html body .cookie-note:not(#_){left:auto; right:24px; bottom:24px} }
 html body .cookie-x:not(#_){top:15px; right:13px}
 @media (max-width:600px){ html body .cookie-x:not(#_){top:11px; right:9px} }
+@media (min-width:601px){ html body .ct-stats .ct-ln{left:var(--ln,-20px)} }
+@media (min-width:601px) and (max-width:767px){ html body .ct-stats:not(#_){grid-template-columns:1fr; gap:var(--s40)} html body .ct-stats .ct-ln:not(#_){left:0; right:0; top:-20px; bottom:auto; width:auto; height:1px} html body .ct-stats:not(#_) > div > b{font-size:20px} html body .ct-stats:not(#_) > div > span{max-width:288px} }
