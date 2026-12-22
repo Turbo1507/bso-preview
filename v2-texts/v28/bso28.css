@@ -861,8 +861,8 @@ html body .ot-photo.c-photo:has(.c-photo-t)::after{background:linear-gradient(to
 /* широкий экран: карточки уже и крупнее, фото забирает остаток */
 @media (min-width:1600px){
   .ot-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
-  html body #observatory .ot-cards h3{font-size:28px; line-height:32px}
   html body #observatory .ot-cards p{font-size:20px; line-height:24px}
   .ot-cards .c-row{padding:var(--s24); gap:var(--s24)}
 }
 html body section .nu-side .nu-res p{text-wrap:balance}
+@media (min-width:1800px){ html body #observatory .ot-cards h3{font-size:28px; line-height:32px} }
