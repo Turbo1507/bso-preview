@@ -26,7 +26,7 @@ const T = {
 "&lt;30% застройки":"&lt;30% built up",
 "Больше 70% территории Nuanu свободно от домов":"More than 70% of Nuanu’s land stays free of buildings",
 "Вилла со своим садом и бассейном":"A villa with its own garden and pool","Документы и разрешения":"Documents and permits",
-"Запросить детали Observatory Suite":"Request Observatory Suite details","Зелёные холмы вокруг комплекса":"Green hills around the complex",
+"Узнать больше об Observatory Suite":"Learn more about Observatory Suite","Зелёные холмы вокруг комплекса":"Green hills around the complex",
 '83 виллы, 20 студий, 8 пентхаусов и Observatory Suite':'83 villas, 20 studios, 8 penthouses and Observatory Suite',
 "35+ объектов в Nuanu":"35+ facilities in Nuanu","Инфраструктура города уже открыта и доступна резидентам":"The city’s infrastructure is already open to residents",
 "108 юнитов сдано":"108 units delivered","Работают под управлением":"Past projects, now run by",
